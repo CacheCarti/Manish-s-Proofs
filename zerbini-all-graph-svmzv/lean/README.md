@@ -2,7 +2,7 @@
 
 Lean 4 / Mathlib formalization accompanying:
 
-> **Manish Kumbham**, *Proof of Zerbini's All-Graph Single-Valued Multiple Zeta Value Conjecture for Genus-One Modular Graph Forms in the Strict Power-Counting Class* (December 2026).
+> **Manish Kumbham**, *Single-Valued Multiple Zeta Values in the Cusp Laurent Polynomials of Genus-One Modular Graph Forms in the Strict Power-Counting Class* (December 2026).
 
 - **Toolchain:** `leanprover/lean4:v4.37.0` (`Lake 5.0.0`, `mathlib4 @ v4.37.0`)
 - **Size:** 29 `.lean` files, 5,169 lines of code

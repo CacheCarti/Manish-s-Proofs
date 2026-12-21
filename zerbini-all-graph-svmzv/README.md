@@ -4,9 +4,9 @@
 
 This directory contains the manuscript, companion Lean 4 formalization, and symbolic/arbitrary-precision regression scripts for:
 
-> *Proof of Zerbini's All-Graph Single-Valued Multiple Zeta Value Conjecture for Genus-One Modular Graph Forms in the Strict Power-Counting Class*
+> *Single-Valued Multiple Zeta Values in the Cusp Laurent Polynomials of Genus-One Modular Graph Forms in the Strict Power-Counting Class*
 
-We prove that every coefficient $c_k$ of the cusp Laurent polynomial $L(C_\Gamma; T)$ ($T = \pi \operatorname{Im}\tau \to \infty$) of any balanced genus-one Modular Graph Form $C_\Gamma(\tau)$ satisfying the strict power-counting condition $\sum_{e\in E(\gamma)}(a_e+b_e) > 2h(\gamma)$ belongs strictly to Brown's $\mathbb{Q}$-algebra $\mathbb{Q}[\zeta^{\mathrm{sv}}]$ of single-valued multiple zeta values (with zero $\zeta(2)$ contamination), together with the filtered weight bound $c_k \in \sum_{w \le A-k}\mathbb{Q}[\zeta^{\mathrm{sv}}]_w$, strict homogeneity $c_k \in \mathbb{Q}[\zeta^{\mathrm{sv}}]_{A-k}$ for all-mixed graphs, and a noncanonical motivic lift into $\mathcal{P}^{\mathfrak{m},\mathrm{sv}}(\mathsf{MT}(\mathbb{Z}))$.
+We prove the cusp Laurent-polynomial ($d_{0,0}^{(k)}$) part of Zerbini's conjecture (and D'Hoker–Green–Gürdoğan–Vanhove §6.1) for every balanced genus-one Modular Graph Form $C_\Gamma(\tau)$ satisfying the strict power-counting condition $\sum_{e\in E(\gamma)}(a_e+b_e) > 2h(\gamma)$ (a class containing all ordinary Modular Graph Functions): every coefficient $c_k$ of the cusp Laurent polynomial $L(C_\Gamma; T)$ ($T = \pi \operatorname{Im}\tau \to \infty$) belongs to Brown's $\mathbb{Q}$-algebra $\mathbb{Q}[\zeta^{\mathrm{sv}}]$ of single-valued multiple zeta values (admitting a representation using single-valued MZVs alone, without $\zeta(2)$), with exponentially small error $O_\Gamma(e^{-cT})$ uniformly in $\operatorname{Re}\tau$, together with the filtered weight bound $c_k \in \sum_{w \le A-k}\mathbb{Q}[\zeta^{\mathrm{sv}}]_w$, strict homogeneity $c_k \in \mathbb{Q}[\zeta^{\mathrm{sv}}]_{A-k}$ for all-mixed graphs, and a noncanonical motivic lift into the coaction-stable ambient algebra $\mathcal{P}^{\mathfrak{m},\mathrm{sv}}(\mathsf{MT}(\mathbb{Z}))$.
 
 ## Repository Layout
 

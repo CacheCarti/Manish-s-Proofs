@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Proof of Zerbini's All-Graph Single-Valued Multiple Zeta Value Conjecture for Genus-One Modular Graph Forms in the Strict Power-Counting Class"
+title: "Single-Valued Multiple Zeta Values in the Cusp Laurent Polynomials of Genus-One Modular Graph Forms in the Strict Power-Counting Class"
 message: "If you use this manuscript, Lean 4 formalization, or verification code, please cite it as below."
 type: software
 authors:
