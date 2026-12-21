@@ -1,0 +1,770 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\Impart}{\operatorname{Im}}
+\newcommand{\Repart}{\operatorname{Re}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\Hsv}{\mathcal{H}^{\mathrm{sv}}}
+\newcommand{\Rsv}{\mathcal{R}^{\mathrm{sv}}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\Bell}{\mathcal{B}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\title[Proof of Zerbini's All-Graph svMZV Conjecture]{Proof of Zerbini's All-Graph Single-Valued Multiple Zeta Value Conjecture for Genus-One Modular Graph Forms in the Strict Power-Counting Class}
+\author{Manish Kumbham}
+\date{December 2026}
+
+\makeatletter
+\def\@setauthors{%
+  \begingroup
+  \def\thanks{\protect\thanks@warning}%
+  \trivlist
+  \centering\footnotesize \@topsep30\p@\relax
+  \advance\@topsep by -\baselineskip
+  \item\relax
+  \author@andify\authors
+  \def\\{\protect\linebreak}%
+  \MakeUppercase{\authors}%
+  \par\vspace{0.4em}%
+  {\normalfont\small New York University, New York, NY 10012, USA}\par\vspace{0.15em}%
+  {\normalfont\small\href{mailto:mk9654@stern.nyu.edu}{\texttt{mk9654@stern.nyu.edu}}}%
+  \endtrivlist
+  \endgroup
+}
+\makeatother
+
+\subjclass[2020]{Primary 11M32, 81T30; Secondary 11F03, 32G20}
+\keywords{Modular graph forms, single-valued multiple zeta values, Zerbini's conjecture, single-valued hyperlogarithms, genus-one string amplitudes, cosmic Galois coaction}
+
+\begin{document}
+\begin{abstract}
+We prove Zerbini's conjecture that every coefficient of the cusp Laurent polynomial $L(C_\Gamma; T)$ ($T := \pi\Impart\tau \to \infty$) of any balanced genus-one Modular Graph Form $C_\Gamma(\tau)$ in the strict power-counting class on an arbitrary connected multigraph $\Gamma = (V,E)$ ($N := |V| \ge 2$) lies strictly in Brown's $\Q$-algebra $\Q[\zeta^{\mathrm{sv}}]$ of single-valued multiple zeta values, free of all $\zeta(2)$ contamination. Our proof relies only on Brown and Vanhove--Zerbini's single-valued hyperlogarithm fibration on $\M_{0,m}$ and is completely independent of $\nabla_\tau$ differential equations, Tsunogai's derivation algebra, and Brown's equivariant iterated Eisenstein integral conjecture. It rests on four pillars of Finite Orbit-Lattice Decomposition (FOLD):
+(i)~a universal single-valued cusp propagator merging the $m \neq 0$ Poisson pole sum with the unique Bernoulli wraparound kink of the $L^1$ torus propagator $G_{a,b}(z;x+iy)$ so that $\pi^{-W}G_{a,b}^{\mathrm{cusp}}(w;T) \in \Q(i)[(1-w)^{-1},(1-\bar{w})^{-1}]\otimes\Hsv_{\C}(\C\setminus\{0,1\})[T^{\pm 1}]$ for all $a,b \ge 0$, $a+b \ge 1$;
+(ii)~minimum-spanning-tree Hepp-sector $L^1$ collision regularity with polynomial-in-scale bounds;
+(iii)~parameterized moving-puncture arithmetic closure for fiberwise single-valued Stokes integration on $\M_{0,n}$ (combining unitriangular $x_j'$-inversion, KZ differential jet recursions, and M\"obius inversion at $\infty$) coupled with a hereditary dyadic-shell $L^1$ tail theorem proved via a tight-path difference-constraint forest across all iterated cluster integrations; and
+(iv)~an exact Bell-number Cantor-window cluster partition $(T^2)^{N-1} = \bigsqcup_{\Pi\in\Pi_N} R_\Pi$ with clusterwise real lifts $\widehat{t}_v = t_{a_\alpha} + s_v$ maintaining $r_{\max}(\Pi) < R_{\min}(\Pi)$ globally.
+As corollaries, we establish the filtered weight bound $c_k \in \sum_{w \le A-k}\Q[\zeta^{\mathrm{sv}}]_w$ (with strict homogeneity $c_k \in \Q[\zeta^{\mathrm{sv}}]_{A-k}$ for all-mixed graphs $a_e,b_e \ge 1$, including all Modular Graph Functions, and sharp weight drop proved explicitly for $C[(3,0),(0,2),(0,1)]$) and a noncanonical motivic lift into the coaction-stable algebra $\mathcal{P}^{\mathfrak{m},\mathrm{sv}}(\mathsf{MT}(\Z))$.
+\end{abstract}
+\maketitle
+
+\tableofcontents
+\newpage
+\section{Introduction and Architecture of the Proof}\label{sec:intro}
+
+\subsection{Genus-One Modular Graph Forms and Strict Power-Counting Convergence}\label{subsec:mgf-def}
+In the low-energy ($\alpha'$) expansion of genus-one closed superstring perturbation theory, the coefficients of higher-derivative gravitational and gauge couplings are governed by Modular Graph Functions and Forms (MGFs)~\cite{DHokerGreenVanhove2015,DHokerGreenVanhove2016}. Let $\Gamma = (V,E)$ be a connected loopless multigraph with vertex set $V = \{0,1,\dots,N-1\}$ of cardinality $N := |V| \ge 2$ (allowing parallel edges; self-loops factor out trivially), where each directed edge $e = (i_e \to j_e) \in E$ carries integer holomorphic and antiholomorphic weights $(a_e,b_e) \in \Z_{\ge 0}^2$ with $W_e := a_e + b_e \ge 1$. Throughout this paper we assume the \emph{balancing condition}
+\begin{equation}\label{eq:balancing}
+\sum_{e\in E} a_e = \sum_{e\in E} b_e = A \in \Z_{\ge 1}.
+\end{equation}
+For $\tau = x + iy \in \HH$ ($y > 0$) and $\Lambda' := (\Z\tau+\Z)\setminus\{0\}$, the momentum-space lattice sum associated with $\Gamma$ is defined by
+\begin{equation}\label{eq:mgf-def}
+C_\Gamma(\tau) := \left(\frac{y}{\pi}\right)^{\!A} \sum_{\{p_e \in \Lambda'\}_{e\in E}} \prod_{e\in E} p_e^{-a_e}\bar{p}_e^{-b_e} \prod_{v\in V} \delta\!\left(\sum_{e \sim v} \varepsilon_{v,e} p_e\right),
+\end{equation}
+where $\varepsilon_{v,e} \in \{\pm 1, 0\}$ is the signed vertex--edge incidence matrix and $\delta(p) := \mathbf{1}_{p=0}$ enforces momentum conservation at every vertex.
+
+\begin{definition}[Strict Power-Counting Class]\label{def:abs-conv}
+We say that $\Gamma = (V,E)$ belongs to the \emph{strict power-counting class} if every subgraph $\gamma = (V(\gamma), E(\gamma)) \subseteq \Gamma$ with $E(\gamma) \neq \emptyset$ satisfies
+\begin{equation}\label{eq:abs-conv}
+\sum_{e\in E(\gamma)} (a_e + b_e) > 2 h(\gamma) := 2\bigl(|E(\gamma)| - |V(\gamma)| + c(\gamma)\bigr),
+\end{equation}
+where $h(\gamma)$ is the first Betti number (loop order) and $c(\gamma)$ is the number of connected components of $\gamma$.
+\end{definition}
+
+Condition~\eqref{eq:abs-conv} is strictly sufficient for absolute convergence of~\eqref{eq:mgf-def} (though not necessary in the presence of bridges, since a bridge forces zero momentum and makes $C_\Gamma \equiv 0$ identically even if another subgraph fails~\eqref{eq:abs-conv}): sorting dyadic momentum scales $|p_e| \asymp 2^{n_e}$ in descending order $n_1 \ge \dots \ge n_{|E|} \ge 0$ (after rescaling $\Lambda'$ so $\min_{p\in\Lambda'}|p| \ge 1$) and choosing a greedy spanning tree from largest to smallest edge, the number of chords among the first $j$ edges equals their cycle rank $h_j$; chord momenta determine tree momenta uniquely and each chord at scale $n_i$ admits $O(2^{2n_i})$ lattice choices, bounding the sector sum by $C(\tau)\sum_{n_1\ge\dots\ge n_{|E|}\ge 0} 2^{-\sum_{j=1}^{|E|}(n_j - n_{j+1})(W_{\le j} - 2h_j)}$ ($n_{|E|+1}:=0$), where every $W_{\le j} - 2h_j \ge 1$ by~\eqref{eq:abs-conv}, guaranteeing geometric convergence.
+
+For $(a,b) \in \Z_{\ge 0}^2$ with $W = a+b \ge 1$ and $\tau = x+iy \in \HH$, we first construct the $L^1(T^2)$ torus propagator $G_{a,b}(z;\tau)$ directly on the open strip $0 < u < 1$ ($z = u\tau + v \in T^2$) as the normally convergent two-sided Poisson image sum
+\begin{equation}\label{eq:prop-def}
+G_{a,b}(u\tau+v;\tau) := -\frac{(-2\pi i)^W}{W!}B_W(u) + \sum_{m \neq 0} e^{2\pi i m v}\sum_{k\in\Z} \widehat{\psi}_{a,b}(u+k; m\tau),
+\qquad
+\widehat{\psi}_{a,b}(\xi; m\tau) := \int_{\R} \frac{e^{-2\pi i t\xi}}{(t+m\tau)^a(t+m\bar{\tau})^b}\,dt,
+\end{equation}
+extended $1$-periodically in $u$ (where for $(1,0)$ and $(0,1)$ the Fourier integral $\widehat{\psi}_{a,b}(\xi;m\tau)$ is taken in the principal-value / contour sense, yielding $\frac{(-2\pi i)^a}{(a-1)!}\xi^{a-1}e^{2\pi i m\tau\xi}\mathbf{1}_{m\xi > 0}$ for $b=0$ and its $(-1)^b$-conjugate for $a=0$). On every compact subinterval of $(0,1)$, the $(m,k)$-sum converges normally at exponential rate $O(e^{-2\pi|m|y|u+k|})$, and as shown explicitly in Theorem~\ref{thm:universal-prop} below, $G_{a,b}(z;\tau)$ extends continuously across $u=0$ on $T^2\setminus\{0\}$ with local collision envelope $|G_{a,b}(z;\tau)| \le C(\tau) d_{T^2}(z,0)^{-1}$ for $W=1$, $C(\tau)(1+|\ln d_{T^2}(z,0)|)$ for $(1,1)$, and $L^\infty(T^2)$ for $(2,0),(0,2)$ and all $W \ge 3$---hence $G_{a,b}(\cdot;\tau) \in L^1(T^2)$ unconditionally. Computing its $2\mathrm{D}$ Fourier coefficients on $T^2$ by Fubini's theorem (integrating in $v$ on $0<u<1$, then in $u$ via the $1\mathrm{D}$ Fourier series of $B_W(u)$ and the $L^2(\R)$ Fourier inversion of $\widehat{\psi}_{a,b}$, noting $u=0$ has measure zero) shows that $\widehat{G}_{a,b}(m,n) = p^{-a}\bar{p}^{-b}$ for $p = m\tau+n \in \Lambda'$ and $\widehat{G}_{a,b}(0,0) = 0$. Therefore, for every $\varepsilon > 0$, the smooth heat-regularized sum
+\begin{equation}\label{eq:prop-heat}
+G_{a,b}^{(\varepsilon)}(z;\tau) := \sum_{p = m\tau + n \in \Lambda'} e^{-\varepsilon|p|^2}\frac{e^{2\pi i(mv - nu)}}{p^a \bar{p}^b} = \bigl(G_{a,b}(\cdot;\tau) * K_\varepsilon(\cdot;\tau)\bigr)(z)
+\end{equation}
+coincides identically with the convolution of $G_{a,b} \in L^1(T^2)$ against the positive, unit-mass periodized Gaussian heat kernel $K_\varepsilon(z;\tau) = \sum_{p\in\Lambda} e^{-\varepsilon|p|^2} e^{2\pi i(mv-nu)}$ by uniqueness of Fourier coefficients in $L^1(T^2)$. In particular, $G_{a,b}^{(\varepsilon)}(z;\tau) \to G_{a,b}(z;\tau)$ as $\varepsilon \to 0^+$ at every continuity point $z \in T^2\setminus\{0\}$ (approximate identity). Splitting the convolution integral at half the distance $d := d_{T^2}(z,0)$---using the Gaussian tail $O(\varepsilon^{-1}e^{-c d^2/\varepsilon})$ away from $0$ and local disk integrals $O(d)$ (for $W=1$) and $O(d^2(1+|\ln d|))$ (for $(1,1)$) near $0$---yields the uniform domination $|G_{1,0}^{(\varepsilon)}|, |G_{0,1}^{(\varepsilon)}| \le C(\tau) d_{T^2}(z,0)^{-1}$, $|G_{1,1}^{(\varepsilon)}| \le C(\tau)(1+|\ln d_{T^2}(z,0)|)$, and $\|G_{a,b}^{(\varepsilon)}\|_{L^\infty} \le \|G_{a,b}\|_{L^\infty}$ for $(2,0),(0,2)$ and $W \ge 3$ uniformly for $\varepsilon \in (0,1]$. For every $\varepsilon > 0$, absolute summability justifies Fubini's theorem, equating the mollified sum $C_\Gamma^{(\varepsilon)}(\tau)$ to $(y/\pi)^A \int_{(T^2)^{N-1}}\prod_{e\in E} G_{a_e,b_e}^{(\varepsilon)}(z_{i_e}-z_{j_e};\tau)\prod_{k=1}^{N-1}\frac{d^2 z_k}{y}$ ($z_0 := 0$). Passing $\varepsilon \to 0^+$ on~\eqref{eq:mgf-def} by~\eqref{eq:abs-conv} and on the worldsheet integral by Lebesgue's dominated convergence theorem (the dominating envelope lies in $L^1((T^2)^{N-1})$ by the MST Hepp-sector proof of Lemma~\ref{lem:L1} below) establishes the worldsheet representation
+\begin{equation}\label{eq:mgf-worldsheet}
+C_\Gamma(\tau) = \left(\frac{y}{\pi}\right)^{\!A} \int_{(T^2)^{N-1}} \prod_{e\in E} G_{a_e,b_e}(z_{i_e} - z_{j_e}; \tau) \prod_{k=1}^{N-1} \frac{d^2 z_k}{y}.
+\end{equation}
+Note that reversing an edge orientation multiplies $G_{a,b}(z;\tau)$ by $(-1)^{a+b}$, which preserves~\eqref{eq:mgf-worldsheet} up to an overall sign. When $a_e = b_e$ for every edge, $C_\Gamma(\tau)$ is an $\mathrm{SL}(2,\Z)$-invariant \emph{Modular Graph Function}; in general, $C_\Gamma(\tau)$ is a non-holomorphic modular form of weight $(0,0)$ under~\eqref{eq:balancing}.
+
+\subsection{Zerbini's Conjecture and Prior Literature}\label{subsec:lit}
+As $y \to \infty$ ($T := \pi y$), every convergent balanced MGF admits a cusp expansion into a finite Laurent polynomial $L(C_\Gamma; T) = \sum_{k} c_k T^k$ plus exponentially small corrections~\cite{Zerbini2015,DHokerGreenVanhove2016,GerkenKleinschmidtSchlotterer2020}:
+\begin{equation}\label{eq:cusp-exp}
+C_\Gamma(x+iy) = L(C_\Gamma; T) + O\bigl(e^{-c_1 T^\delta}\bigr) \qquad (\delta > 0,\text{ uniformly in } x \in \R),
+\end{equation}
+(for Modular Graph Functions, the known Fourier expansion further yields $O(e^{-2\pi c y})$ decay and support $k \in [1-A, A]$; Theorem~\ref{thm:main} below directly proves~\eqref{eq:cusp-exp} for a finite Laurent polynomial $L(C_\Gamma;T) \in \Q[\zeta^{\mathrm{sv}}][T^{\pm 1}]$ for every graph in the strict power-counting class). Using iterated integration and cyclotomic polylogarithms, Zerbini~\cite{Zerbini2015} proved that every Laurent coefficient $c_k$ lies in the algebra of cyclotomic multiple zeta values and conjectured that all non-level-$1$ roots of unity and all even-zeta factors $\zeta(2m) \propto \pi^{2m}$ cancel identically.
+
+\begin{conjecture}[Zerbini~\cite{Zerbini2015}]\label{conj:zerbini}
+For every convergent balanced Modular Graph Form $C_\Gamma(\tau)$, every coefficient $c_k$ of the cusp Laurent polynomial $L(C_\Gamma; T)$ belongs to Brown's $\Q$-algebra $\Q[\zeta^{\mathrm{sv}}]$ of single-valued multiple zeta values~\cite{Brown2014} (with zero $\zeta(2)$ contamination).
+\end{conjecture}
+
+Prior to the present work, complete proofs of Conjecture~\ref{conj:zerbini} (originally formulated for Modular Graph Functions in~\cite{Zerbini2015} and extended here to balanced MGFs) had been established for two-vertex and star-collapsible families:
+\begin{itemize}
+\item $3$-edge ($2$-loop) dihedral graphs $C_{a,b,c}$ via differential identities and Zagier's single-valued polylogarithms~\cite{DHokerGreenVanhove2015,DHokerDuke2018};
+\item two-vertex unit-edge melon graphs $D_\ell(\tau) = C_{1,\dots,1}(\tau)$~\cite{DHokerGreen2019,ZagierZerbini2020,VanhoveZerbini2018}; and
+\item arbitrary asymmetric two-vertex sunsets and star-collapsible topologies via $C^{W-2}$ Fourier smoothness~\cite{KumbhamSunset2026}.
+\end{itemize}
+In a conceptual direction, Brown~\cite{Brown2017} constructed equivariant iterated Eisenstein integrals whose cusp expansions lie in $\Q[\zeta^{\mathrm{sv}}]$, and the generating series program~\cite{GerkenKleinschmidtSchlotterer2020,SchlottererSohnleTao2025} studied MGFs via $\nabla_\tau$ differential equations and Tsunogai's derivation algebra. However, proving that \emph{every} MGF lies inside Brown's equivariant iterated Eisenstein integral algebra remains open.
+
+\subsection{Why Direct \texorpdfstring{$N \ge 3$}{N >= 3} Worldsheet Reductions Fail Without Staggered Scales}\label{subsec:obstructions}
+Our proof works directly on the worldsheet integral~\eqref{eq:mgf-worldsheet} at $\tau = x + iy$ ($T = \pi y$), rescaling $t_k := 2T u_k \in [-T, T]$ and $w_k^{(x)} := e^{-t_k + 2\pi i(v_k+xu_k)} \in \C^\times$. At $N = 2$ (a single relative coordinate $w_1$), combining the $m = 0$ Bernoulli kink with the $m \neq 0$ Poisson pole sum produces a single-valued cusp propagator $G_{a,b}^{\mathrm{cusp}}(w_1; T)$, after which integrating over the single annulus $e^{-T} < |w_1| < e^T$ yields $\Q[\zeta^{\mathrm{sv}}][T^{\pm 1}]$ in five lines via Vanhove--Zerbini genus-zero single-valued integration~\cite{VanhoveZerbini2018}.
+
+Extending this direct mechanism to $N \ge 3$ encounters two fundamental obstructions that motivated our FOLD architecture:
+\begin{enumerate}
+\item \emph{Wraparound kinks in naive cluster decompositions.} If one expands $\prod_{e\in E}(G_e^{(0)} + G_e^{(m\neq 0)})$ and integrates a macroscopic cluster center $U \in [0,1]$ across the collision $U = 0$ (as occurs in the $2$-cluster sector of the $3$-vertex graph $\mathrm{Tri}(2,2,1)$), the resulting polynomial develops non-smooth $|t_1|^3$ and $|t_1|^5$ wraparound kinks. These kinks inject spurious $\zeta(6)$ and $\zeta(8)$ terms into the $2$-cluster sector that cancel only against the $1$-cluster sector.
+\item \emph{Corner overlaps under uniform radial cutoffs.} If one instead replaces all propagators by $G_{a,b}^{\mathrm{cusp}}(w_i/w_j;T)$ on a uniform box $\{e^{-\Lambda} < |w_k| < e^{\Lambda}\}_{k=1}^{N-1}$ ($1 \ll \Lambda \ll T$), then near the corners $|w_1| \approx |w_2| \approx e^{\pm\Lambda}$ the ratio $w_1/w_2$ remains $O(1)$ rather than approaching $0$ or $\infty$, preventing one-variable-at-a-time asymptotic boundary expansion.
+\end{enumerate}
+
+\subsection{Architecture of the Proof}\label{subsec:architecture}
+We eliminate \emph{both} obstructions simultaneously using staggered mesoscopic scales $1 \ll \Lambda_M \ll \dots \ll \Lambda_1 \ll T$ ($\Lambda_j = c_j T^{\alpha_j}$ with $0 < \alpha_j < 1$ and independent free parameters $c_j \in (\frac{1}{2},2)$):
+\begin{enumerate}
+\item \emph{Universal Cusp Propagators (Section~\ref{sec:propagators}).} Theorem~\ref{thm:universal-prop} merges the $m=0$ Bernoulli kink and $m\neq 0$ Poisson sum for \emph{all} weights $(a,b) \in \Z_{\ge 0}^2$ ($a+b \ge 1$) so that $\pi^{-W}G_{a,b}^{\mathrm{cusp}} \in \Rsv(\M_{0,4})[T^{\pm 1}]$, with exact Sobolev collision regularity and uniform exponential decay of the remainder after subtracting the end polynomial on $|w|^{\pm 1} \ge e^R$.
+\item \emph{MST Hepp-Sector $L^1$ Regularity (Section~\ref{sec:hepp}).} Lemma~\ref{lem:L1} uses unit logarithmic tiling and MST Hepp-sector blow-up along nested cluster merge trees to prove $F_K \in L^1(B_K(\mathbf{R}))$ with polynomial scale growth $(1+\max R_j)^D$ whenever~\eqref{eq:abs-conv} holds.
+\item \emph{Parameterized Moving-Puncture Stokes and Hereditary $L^1$ Tail Bounds (Sections~\ref{sec:lemmaA-alg}--\ref{sec:hereditary}).} Lemma~\ref{lem:lemmaA-alg} establishes exact moving-puncture fiberwise single-valued Stokes integration on $\M_{0,n}$ (via unitriangular $x_j'$-inversion, KZ differential jet recursions, and M\"obius inversion at $\infty$) with rational $\pm\frac{1}{2}$ prefactors, filtered weight closure, and derivative-tail representation~\eqref{eq:tail-deriv}. Because iterated partial fractions from weight-$1$ rational poles can generate new denominators $(w_2 - w_3)^{-1}$ in $N \ge 4$ clusters, Theorem~\ref{thm:hereditary} proves an inductive hereditary $L^1$ tail bound across all $k = 1, \dots, |K|-1$ integrations using overlapping dyadic shells $[R_s, 3R_s]$, dummy outer scales, and a tight-path difference-constraint forest on real-line Cantor-window chambers.
+\item \emph{Bell-Number Partition and $\boldsymbol{\Lambda}$-Cancellation (Section~\ref{sec:main}).} Lemma~\ref{lem:lemmaB} partitions $(T^2)^{N-1}$ bijectively into $\Bell_N$ strata $R_\Pi(\boldsymbol{\Lambda})$ satisfying $r_{\max}(\Pi) < R_{\min}(\Pi)$. Inside every stratum, clusterwise real lifts $\widehat{t}_v = t_{a_\alpha}+s_v$ and lifted shears $\widehat{v}_v = v_v + x \widehat{u}_v \pmod{1}$ remove $x = \Repart\tau$ up to $O(e^{-c_1 T^\delta})$ without branch-cut seam artifacts, inter-cluster edges become smooth kink-free polynomials, and intra-cluster integrals reduce to $\Q(i)[\zeta^{\mathrm{sv}}][T^{\pm 1},\boldsymbol{\Lambda}]$ via Theorem~\ref{thm:hereditary}. Varying $(c_1,\dots,c_M) \in (\frac{1}{2},2)^M$ cancels all $\boldsymbol{\Lambda}$-monomials identically, and reality $C_\Gamma(iy) \in \R$ (Lemma~\ref{lem:reality}) locks $L(C_\Gamma;T)$ into $\Q[\zeta^{\mathrm{sv}}][T^{\pm 1}]$.
+\end{enumerate}
+The structural corollaries (filtered transcendental weight bound and noncanonical motivic lift) appear in Section~\ref{sec:corollaries}, explicit $N=2,3,4,5$ benchmarks in Section~\ref{sec:verify}, and a complete Index of Notation and Main Results in Appendix~\ref{app:index}.
+
+\section{Single-Valued Hyperlogarithms, Reality, and Universal Cusp Propagators}\label{sec:propagators}
+
+\subsection{Single-Valued Hyperlogarithms, Fibration Rings, and Zagier Polylogarithms}\label{subsec:hsv}
+Following Brown~\cite{Brown2004} and Vanhove--Zerbini~\cite[\S 2, \S 6]{VanhoveZerbini2018}, for any finite puncture set $\Sigma = \{0, 1, \sigma_2, \dots, \sigma_r\} \subset \C$ ($r \ge 1$) with associated formal alphabet $X = \{x_0, x_1, \dots, x_r\}$, let $\mathcal{L}_X(z) = L_X(z)\widetilde{\overline{L_{X'}}}(z)$ be Brown's single-valued hyperlogarithm generating series on $D := \C\setminus\Sigma$, uniquely characterized~\cite[\S 2.5]{VanhoveZerbini2018} by
+\begin{equation}\label{eq:kz-sv}
+\frac{\partial}{\partial z}\mathcal{L}_X(z) = \sum_{i=0}^{r}\frac{x_i}{z-\sigma_i}\mathcal{L}_X(z),
+\qquad
+\frac{\partial}{\partial \bar{z}}\mathcal{L}_X(z) = \mathcal{L}_X(z)\sum_{i=0}^{r}\frac{x_i'}{\bar{z}-\bar{\sigma}_i},
+\qquad
+\mathcal{L}_X(z) \sim e^{x_0\ln|z|^2}\;(z\to 0),
+\end{equation}
+with regularized special values $\mathcal{L}_w(\sigma_j)$ generating the $\Q$-algebra $\mathcal{S}^{\mathrm{sv}}_{X,\Q}$ ($1 \le j \le r$). By~\cite[\S 2.7]{VanhoveZerbini2018}, every modified letter satisfies $x_j' = x_j + \sum_{|u|\ge 2}(x_j'|u)\,u$ with $(x_j'|u) \in \mathcal{S}^{\mathrm{sv}}_{X,\Q}$ of homogeneous weight $|u|-1$ (and $x_0'=x_0$). Parametrizing $\M_{0,m}$ ($m \ge 3$) by $(w_1,\dots,w_{m-3}) \in (\C\setminus\{0,1\})^{m-3}$ ($w_i \neq w_j$, with $\Sigma_{m-3} := \{0,1,w_2,\dots,w_{m-3}\}$), we define the \emph{ordered fibration algebra} $\Hsv_{\Q}(\M_{0,m})$ inductively by $\Hsv_{\Q}(\M_{0,3}) := \Q[\zeta^{\mathrm{sv}}]$ and
+\begin{equation}\label{eq:Hsv-fib}
+\Hsv_{\Q}(\M_{0,m}) := \operatorname{span}_{\mathcal{S}^{\mathrm{sv}}_{\Sigma_{m-3},\Q}}\!\bigl\{\mathcal{L}_w(w_1) : w \in \Sigma_{m-3}^*\bigr\}, \qquad \Hsv_{\C}(\M_{0,m}) := \Q(i) \otimes_\Q \Hsv_{\Q}(\M_{0,m}).
+\end{equation}
+\begin{lemma}[Fibration Ring Equality, Graded Collision Regularization, Scaling Pullback, and Shifted Alphabets]\label{lem:fib-compat}
+For every $m \ge 4$ with puncture set $\Sigma_{m-3} = \{0,1,w_2,\dots,w_{m-3}\}$:
+\begin{enumerate}
+\item \emph{Exact ordered base-ring equality and homogeneous weight:} Eliminating the \emph{next} variable $w_2$ yields an exact equality of $\Q$-algebras
+\begin{equation}\label{eq:base-eq}
+\mathcal{S}^{\mathrm{sv}}_{\Sigma_{m-3},\Q} = \Hsv_{\Q}(\M_{0,m-1})
+\end{equation}
+(with $\M_{0,m-1}$ parametrized by $(w_2,\dots,w_{m-3})$), preserving homogeneous weight: every special value $\mathcal{L}_w(\sigma_j) \in \mathcal{S}^{\mathrm{sv}}_{\Sigma_{m-3},\Q}$ is a finite sum $\sum_u c_u \mathcal{L}_u(w_2)$ with $c_u \in \mathcal{S}^{\mathrm{sv}}_{\Sigma_{m-3}\setminus\{w_2\},\Q}$ of homogeneous weight $|w|-|u|$.
+\item \emph{Moving-parameter scaling pullback:} For every $a \in \Sigma_{m-3}\setminus\{0\}$, keeping the formal letters $\{x_0,x_1\}$ identified with $\{x_0,x_a\} \subseteq \Sigma_{m-3}$,
+\begin{equation}\label{eq:scaling-pullback}
+\mathcal{L}_{\{0,1\}}(w_1/a) = \mathcal{L}_{\{0,a\}}(w_1)\,\exp\bigl(-x_0\ln|a|^2\bigr),
+\end{equation}
+preserving homogeneous weight $|w|$. Consequently, every pullback $f(w_i/w_j)$ ($1 \le i \neq j \le m-3$, or $w_0 := 1$) of any weight-$d$ element $f \in \Hsv_{\C}(\C\setminus\{0,1\})$ belongs to $\Hsv_{\C}(\M_{0,m})$ of homogeneous weight $d$.
+\item \emph{Shifted-alphabet closure:} For every $\sigma_j \in \Sigma_{m-3}\setminus\{0\}$, the shifted alphabet $\Sigma^{(j)} := \{\sigma_j - \sigma_\ell : \sigma_\ell \in \Sigma_{m-3}\}$ satisfies $\mathcal{L}_{X,\phi_j}(\sigma_j - \sigma_\ell) = \mathcal{L}_X(\sigma_\ell)\,\mathcal{L}_X(\sigma_j)^{-1}$, so every special value and modified letter $(x_\ell'|u)$ of $\Sigma^{(j)}$ belongs to $\mathcal{S}^{\mathrm{sv}}_{\Sigma_{m-3},\Q} = \Hsv_{\Q}(\M_{0,m-1})$ of homogeneous weight $|u|-1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{Part~(1).} Deleting the letter $x_{w_2}$ (setting $x_{w_2} = 0$ in~\eqref{eq:kz-sv}) is functorial by uniqueness of the single-valued solution, so $\mathcal{S}^{\mathrm{sv}}_{\Sigma_{m-3}\setminus\{w_2\},\Q} \subseteq \mathcal{S}^{\mathrm{sv}}_{\Sigma_{m-3},\Q}$; moreover, every word $\mathcal{L}_u(w_2)$ ($u \in (\Sigma_{m-3}\setminus\{w_2\})^*$) is the regularized value at $z = w_2$ of $\mathcal{L}_u(z)$ in the enlarged alphabet $\Sigma_{m-3}$. Shuffle closure gives $\Hsv_{\Q}(\M_{0,m-1}) \subseteq \mathcal{S}^{\mathrm{sv}}_{\Sigma_{m-3},\Q}$. Conversely, applying~\cite[\S 6.2]{VanhoveZerbini2018} to eliminate $\sigma_i := w_2$ gives $\mathcal{L}_w(\sigma_j) = \sum_{\tau,u}\mu_{\tau,u}\mathcal{L}_{\tau u}(w_2) + f$, where $\mu_{\tau,u}$ has homogeneous weight $|w|-|u|-1$ by~\cite[\S 6.2]{VanhoveZerbini2018} and induction on $|w|$, and $f = \Reg_{w_2 \to 0}\mathcal{L}_w(\sigma_j) \in \mathcal{S}^{\mathrm{sv}}_{\Sigma_{m-3}\setminus\{w_2\},\Q}$. To prove homogeneity of $f$, compare the macroscopic ($z$ fixed, $w_2 \to 0$: $\frac{x_0}{z}+\frac{x_{w_2}}{z-w_2}\to\frac{x_0+x_{w_2}}{z}$, giving $\mathcal{L}_X(z) \sim \pi_0(\mathcal{L}_{X\setminus\{w_2\}}(z))C(w_2)$ with degree-preserving $\pi_0(x_0)=x_0+x_{w_2}$, $\pi_0(x_\tau)=x_\tau$) and microscopic ($z=w_2\zeta$: $\mathcal{L}_X(w_2\zeta) \sim \mathcal{L}_{\{0,1\}}(\zeta)e^{x_0\ln|w_2|^2}$ by~\eqref{eq:scaling-pullback}) regimes on $|w_2|\ll|z|\ll 1$. Using $\mathcal{L}_{\{0,1\}}(\zeta) \sim e^{(x_0+x_{w_2})\ln|\zeta|^2}\mathcal{L}_{\{0,1\}}(\infty)$ (homogeneous weight $|v|$ in $\Q[\zeta^{\mathrm{sv}}]$) yields $C(w_2) = e^{-(x_0+x_{w_2})\ln|w_2|^2}\mathcal{L}_{\{0,1\}}(\infty)e^{x_0\ln|w_2|^2}$, whose $(\ln|w_2|^2)^0$ term gives $\Reg_{w_2\to 0}\mathcal{L}_X(\sigma_j) = \pi_0(\mathcal{L}_{X\setminus\{w_2\}}(\sigma_j))\mathcal{L}_{\{0,1\}}(\infty)$ ($\sigma_j \neq w_2$) and $\Reg_{w_2\to 0}\mathcal{L}_X(w_2) = \mathcal{L}_{\{0,1\}}(1)$, both strictly homogeneous of weight $|w|$.
+
+\emph{Part~(2).} Both $\mathcal{L}_{\{0,1\}}(w_1/a)$ and $\mathcal{L}_{\{0,a\}}(w_1)$ satisfy $\partial_{w_1} F = (\frac{x_0}{w_1} + \frac{x_a}{w_1-a})F$ on $\C\setminus\{0,a\}$. Their quotient $Q(w_1) := \mathcal{L}_{\{0,a\}}(w_1)^{-1}\mathcal{L}_{\{0,1\}}(w_1/a)$ is single-valued, annihilated by $\partial_{w_1}$, and logarithmically bounded on $\mathbb{P}^1$, hence constant by Riemann's removable singularity theorem and Liouville's theorem; comparing regularized $w_1 \to 0$ asymptotics gives~\eqref{eq:scaling-pullback}. Since $\ln|a|^2 = \mathcal{L}_{x_0}(a) \in \mathcal{S}^{\mathrm{sv}}_{\Sigma_{m-3},\Q}$ has weight~$1$, $f(w_1/a) \in \Hsv_{\C}(\M_{0,m})$ has weight $d$; for $f(w_i/w_j)$ ($2 \le i \neq j \le m-3$), induction on $m$ and~\eqref{eq:base-eq} place $f(w_i/w_j) \in \Hsv_{\C}(\M_{0,m-1}) = \mathcal{S}^{\mathrm{sv}}_{\Sigma_{m-3},\C} \subseteq \Hsv_{\C}(\M_{0,m})$, and inversion $w_j/w_i = (w_i/w_j)^{-1}$ follows from $\mathcal{L}_{\{0,1\}}(1/z) = \psi(\mathcal{L}_{\{0,1\}}(z))\mathcal{L}_{\{0,1\}}(\infty)$.
+
+\emph{Part~(3).} By~\cite[\S 2.7]{VanhoveZerbini2018}, $\mathcal{L}_{X,\phi_j}(\zeta) = \mathcal{L}_X(\sigma_j - \zeta)\,\mathcal{L}_X(\sigma_j)^{-1}$. Since $\zeta \mapsto \sigma_j - \zeta$ has unit derivative $-1$, $\ln|\zeta - (\sigma_j - \sigma_\ell)|^2 = \ln|z - \sigma_\ell|^2$ carries zero additive shift, so $\mathcal{L}_{X,\phi_j}(\sigma_j - \sigma_\ell) = \mathcal{L}_X(\sigma_\ell)\,\mathcal{L}_X(\sigma_j)^{-1}$ and its modified letters $(x_\ell'|u)$ lie in $\mathcal{S}^{\mathrm{sv}}_{\Sigma_{m-3},\Q} = \Hsv_{\Q}(\M_{0,m-1})$ with homogeneous weight.
+\end{proof}
+In particular, on $\M_{0,4} \cong \C\setminus\{0,1\}$, comparing holomorphic parts of fixed word length~\cite[\S 2.5]{VanhoveZerbini2018} shows that $\Hsv_{\C}(\C\setminus\{0,1\})$ contains $\ln|w|$ and Zagier's single-valued polylogarithms ($B_1 = -\frac{1}{2}$):
+\begin{align}
+P_m^{\Repart}(w) &:= \Repart\!\left(\sum_{j=0}^{m-1}\frac{2^j B_j}{j!}(\ln|w|)^j \Li_{m-j}(w)\right) \qquad (m \ge 1 \text{ odd}), \label{eq:zagier-re} \\
+P_m^{\Impart}(w) &:= \Impart\!\left(\sum_{j=0}^{m-1}\frac{2^j B_j}{j!}(\ln|w|)^j \Li_{m-j}(w)\right) \qquad (m \ge 2 \text{ even}). \label{eq:zagier-im}
+\end{align}
+On $\C\setminus\{0,1\}$, these functions are single-valued, real-analytic, free of $\arg(1-w)$ monodromy, and satisfy $P_m^{\Repart}(1/w) = P_m^{\Repart}(w)$ ($m \ge 3$) and $P_m^{\Impart}(1/w) = -P_m^{\Impart}(w)$ ($m \ge 2$). For $m=1$, $P_1^{\Repart}(w) = \Repart\Li_1(w) = -\ln|1-w|$, so the combination
+\begin{equation}\label{eq:P1-inv}
+2 P_1^{\Repart}(w) + \ln|w| = \ln|w| - 2\ln|1-w|
+\end{equation}
+\noindent is invariant under $w \mapsto 1/w$, while $P_2^{\Impart}(w) = \Impart\Li_2(w) + \arg(1-w)\ln|w| = D_2(w)$ is the Bloch--Wigner dilogarithm. Writing $\mathcal{O}_{n+2} := \Q(i)\bigl[w_i^{\pm 1}, (1-w_i)^{-1}\;(1 \le i \le n-1),\; (w_i-w_j)^{-1}\;(1 \le i < j \le n-1)\bigr]$, we define the rational extension
+\begin{equation}\label{eq:Rsv-def}
+\Rsv(\M_{0,n+2}) := \mathcal{O}_{n+2} \otimes_{\Q(i)} \overline{\mathcal{O}_{n+2}} \otimes_{\Q(i)} \Hsv_{\C}(\M_{0,n+2}),
+\end{equation}
+equipped with the weight filtration $\mathcal{F}_d\Rsv(\M_{0,n+2})$ spanned by products of rational factors (weight~$0$) with elements of $\Hsv_{\C}(\M_{0,n+2})$ of total word-plus-special-value weight $\le d$.
+
+\subsection{Reality on the Imaginary Axis}\label{subsec:reality}
+\begin{lemma}[Reality on $\tau = iy$]\label{lem:reality}
+For any balanced MGF $C_\Gamma(\tau)$ ($\sum_{e\in E} a_e = \sum_{e\in E} b_e = A$) in the strict power-counting class~\eqref{eq:abs-conv}, the value $C_\Gamma(iy)$ on the imaginary axis is strictly real for all $y > 0$.
+\end{lemma}
+\begin{proof}
+On $\tau = iy$, the lattice involution $p_e = n_e + i m_e y \mapsto -n_e + i m_e y = -\bar{p}_e$ preserves momentum conservation $\sum_{e\sim v}\varepsilon_{v,e}p_e = 0$ and maps
+\[
+\prod_{e\in E} p_e^{-a_e}\bar{p}_e^{-b_e}
+\;\longmapsto\;
+(-1)^{\sum (a_e+b_e)} \prod_{e\in E} \bar{p}_e^{-a_e} p_e^{-b_e}
+= (-1)^{2A}\, \overline{\prod_{e\in E} p_e^{-a_e}\bar{p}_e^{-b_e}}
+= \overline{\prod_{e\in E} p_e^{-a_e}\bar{p}_e^{-b_e}}.
+\]
+Summing over all momentum configurations shows $C_\Gamma(iy) = \overline{C_\Gamma(iy)} \in \R$.
+\end{proof}
+
+\subsection{Universal Single-Valued Cusp Propagator}\label{subsec:cusp-prop}
+Let $\tau = x + iy \in \HH$ ($T := \pi y$) and rescale the worldsheet torus coordinates near the cusp by
+\begin{equation}\label{eq:w-coord}
+t_k := 2Tu_k = 2\pi y u_k \in [-T, T], \qquad w_k^{(x)} := e^{-t_k + 2\pi i (v_k + x u_k)} \in \C^\times, \qquad w_k := w_k^{(0)} = e^{-t_k + 2\pi i v_k},
+\end{equation}
+so that $u_k = -\frac{\ln|w_k^{(x)}|}{2T}$ and $\frac{d^2 z_k}{y} = du_k\,dv_k = \frac{d\mu(w_k)}{2T}$, where $d\mu(w) := \frac{d^2 w}{2\pi |w|^2}$ ($d^2 w := d(\Repart w)\,d(\Impart w)$). Define the kink-free Bernoulli polynomial
+\begin{equation}\label{eq:Bsmooth}
+B_a^{\mathrm{smooth}}(u) := B_a(u) + \frac{a}{2} u^{a-1} \qquad (a \ge 1),
+\end{equation}
+which removes the $B_a(1+u)-B_a(u) = a u^{a-1}$ slope jump across $u=0$ and satisfies $B_a^{\mathrm{smooth}}(-u) = (-1)^a B_a^{\mathrm{smooth}}(u)$ (by $B_a(1-u) = (-1)^a B_a(u)$).
+
+\begin{theorem}[Universal Single-Valued Cusp Propagator]\label{thm:universal-prop}
+Let $a,b \ge 0$ with $W = a+b \ge 1$, and fix any cutoff $\Lambda \ll T$. Uniformly for all $x \in \R$ and all $z = u\tau+v \in T^2\setminus\{0\}$ ($w^{(x)} \neq 1$) with signed representative $|t| < \Lambda$ ($t = 2Tu$),
+\begin{equation}\label{eq:prop-cusp-approx}
+G_{a,b}(z; x+iy) = G_{a,b}^{\mathrm{cusp}}\bigl(w^{(x)}; T\bigr) + O\bigl(e^{-(2T-\Lambda)}\bigr),
+\end{equation}
+where $G_{a,b}^{\mathrm{cusp}}(w;T)$ satisfies exact inversion parity $G_{a,b}^{\mathrm{cusp}}(1/w;T) = (-1)^W G_{a,b}^{\mathrm{cusp}}(w;T)$ and takes the closed form:
+\begin{enumerate}
+\item \emph{Mixed edges ($a \ge 1, b \ge 1$, $W \ge 2$):}
+\begin{equation}\label{eq:Gab-cusp}
+G_{a,b}^{\mathrm{cusp}}(w;T) = \pi^W\Bigl[\widetilde{G}_{a,b}^{\mathrm{smooth}}(\ln|w|;T) + 2 T^{1-W}\Phi_{a,b}(w)\Bigr] \in \pi^W \Hsv_{\C}(\C\setminus\{0,1\})[T^{\pm 1}],
+\end{equation}
+where $\widetilde{G}_{a,b}^{\mathrm{smooth}}(\ln|w|;T) := -\frac{(-2i)^W}{W!}B_W^{\mathrm{smooth}}\!\left(-\frac{\ln|w|}{2T}\right)$ and $\Phi_{a,b}(w) \in \operatorname{span}_{\Q(i)}\{(\ln|w|)^k P_m^{\Repart/\Impart}(w),\, (\ln|w|)^{W-1}\}$ has zero $\arg(1-w)$ leakage and at most logarithmic singularities at $w=1$.
+\item \emph{Holomorphic/antiholomorphic edges ($a \ge 1, b = 0$; defined via the $L^1$ row kernel~\eqref{eq:prop-def}--\eqref{eq:prop-heat}):}
+\begin{equation}\label{eq:Ga0-cusp}
+G_{a,0}^{\mathrm{cusp}}(w;T) = -\frac{(-2\pi i)^a}{a!}B_a^{\mathrm{smooth}}\!\left(-\frac{\ln|w|}{2T}\right) + \frac{(-2\pi i)^a}{(a-1)!}\left(-\frac{\ln|w|}{2T}\right)^{\!a-1}\frac{1+w}{2(1-w)},
+\end{equation}
+and
+\begin{equation}\label{eq:G0b-cusp}
+G_{0,b}^{\mathrm{cusp}}(w;T) = (-1)^b\,\overline{G_{b,0}^{\mathrm{cusp}}(w;T)}.
+\end{equation}
+\end{enumerate}
+Furthermore, near $w = 1$, $G_{a,b}^{\mathrm{cusp}}$ is continuous for $W \ge 3$, bounded ($L^\infty_{\mathrm{loc}}$) for $(2,0)$ and $(0,2)$, logarithmic ($L^p_{\mathrm{loc}}$, $\forall p < \infty$) for $(1,1)$, and has a simple rational pole $O(|1-w|^{-1})$ ($L^1_{\mathrm{loc}}$) solely for $(1,0)$ and $(0,1)$. On $|w| \ge e^R$ or $|w| \le e^{-R}$ ($R \ge 1$), $G_{a,b}^{\mathrm{cusp}}(w;T)$ equals a smooth polynomial in $(\ln|w|, T^{\pm 1})$ plus an error bounded uniformly by $C_{a,b}(1+|\ln|w||)^{W-1} e^{-R}$.
+\end{theorem}
+\begin{proof}
+First observe how $\tau = x + iy$ enters the image sum~\eqref{eq:prop-def}: for every $m \neq 0$ and $k \in \Z$, shifting $t \mapsto t - mx$ in $\widehat{\psi}_{a,b}(u+k; m\tau) = \int_{\R} e^{-2\pi i t(u+k)}(t+mx+imy)^{-a}(t+mx-imy)^{-b}\,dt$ multiplies the $x=0$ integral by $e^{2\pi i m x(u+k)}$. Thus for $u \in (-\Lambda/(2T), \Lambda/(2T))$, the leading $k = 0$ mode (for both $u > 0$ and $u < 0$) simply replaces $e^{2\pi i m v}$ by $e^{2\pi i m(v+xu)}$, i.e.\ $w \mapsto w^{(x)}$, while all $|k| \ge 1$ wraparound terms remain $O(e^{-(2T-\Lambda)})$ uniformly in $x \in \R$. It therefore suffices to evaluate $G_{a,b}^{\mathrm{cusp}}(w;T)$ at $x = 0$.
+
+For \emph{Part~(1)} ($x = 0$), the $m=0$ mode equals $-\frac{(-2\pi i)^W}{W!}B_W(\{u\}) = -\frac{(-2\pi i)^W}{W!}B_W^{\mathrm{smooth}}(u) + \frac{(-2\pi i)^W}{2(W-1)!}u^{W-1}\operatorname{sgn}(u)$ for $|u| < \frac{1}{2}$. For $m \neq 0$, Poisson summation over $n \in \Z$ expresses $f_{a,b}(u; my)$ up to $O(e^{-2\pi|m|y(1-|u|)})$ as $y^{1-W}|m|^{1-W} I_{a,b}(2\pi m y u)$ (for $m > 0$) and $y^{1-W}|m|^{1-W} I_{b,a}(2\pi |m| y u)$ (for $m < 0$), where
+\[
+I_{a,b}(x) := \int_{\R} \frac{e^{-ixt}}{(t+i)^a(t-i)^b}\,dt.
+\]
+Closing the contour in $\mp\Impart t > 0$ gives $I_{a,b}^+(x) = e^{-x}p_{a,b}^-(x)$ ($x > 0$, $\deg p_{a,b}^- \le a-1$) and $I_{a,b}^-(x) = e^{x}p_{a,b}^+(x)$ ($x < 0$, $\deg p_{a,b}^+ \le b-1$). Moreover, substituting $t \mapsto -t$ gives $I_{b,a}^+(x) = (-1)^W I_{a,b}^-(-x)$, so $p_{b,a}^-(x) = (-1)^W p_{a,b}^+(-x)$.
+
+For $0 < u < \Lambda/(2T)$ ($x = -\ln|w| = 2\pi y u > 0$), set $\varphi_{a,b}^{\Repart}(x) := \frac{1}{2}(p_{a,b}^-(x)+p_{b,a}^-(x))$ and $\varphi_{a,b}^{\Impart}(x) := \frac{1}{2i}(p_{a,b}^-(x)-p_{b,a}^-(x))$, so the $m \neq 0$ sum equals $2 y^{1-W}\sum_{m\ge 1} m^{1-W}\bigl[\varphi_{a,b}^{\Repart}(mx)\Repart(w^m) - \varphi_{a,b}^{\Impart}(mx)\Impart(w^m)\bigr]$. Using $\sum_{j\ge 0}\frac{2^j B_j}{j!}(-x)^j = \frac{-2x}{e^{-2x}-1} = x\coth x + x$ ($B_1 = -\frac{1}{2}$) with reciprocal $\frac{\sinh x}{x}e^{-x}$, define
+\[
+A_{a,b}^{\Repart}(x) := \frac{\sinh x}{x}e^{-x}\varphi_{a,b}^{\Repart}(x) = \frac{\sinh x}{2x}\bigl(I_{a,b}^+(x) + (-1)^W I_{a,b}^-(-x)\bigr),
+\qquad
+A_{a,b}^{\Impart}(x) := \frac{\sinh x}{2ix}\bigl(I_{a,b}^+(x) - (-1)^W I_{a,b}^-(-x)\bigr).
+\]
+Because $(t+i)^{-a}(t-i)^{-b}t^k \in L^1(\R)$ for $0 \le k \le W-2$, $I_{a,b}$ is $C^{W-2}$-smooth at $x=0$. Consequently, $A_{a,b}^{\Repart}(x)$ has only powers $x^k$ with $k \equiv W-2 \pmod{2}$ and $A_{a,b}^{\Impart}(x)$ only powers $k \equiv W-1 \pmod{2}$ modulo $x^{W-1}$. Re-expanding $\varphi_{a,b}^{\Repart/\Impart}(x) \equiv (x\coth x + x)A_{a,b}^{\Repart/\Impart}(x) \pmod{x^{W-1}}$ expresses the $m \neq 0$ sum as $\pi y^{1-W}$ times a $\Q(i)$-linear combination of $(\ln|w|)^k P_{W-1-k}^{\Repart/\Impart}(w)$ ($0 \le k \le W-2$): here $P_2^{\Impart}$ already absorbs the top $(\ln|w|)^{W-2}\Impart\Li_1(w)$ slot for $W \ge 3$ (and $\varphi_{1,1}^{\Impart} = 0$ at $W=2$), eliminating any unpaired $\arg(1-w)$ leakage.
+
+To verify exact $u=0$ kink cancellation, note that $t^{W-1}(t+i)^{-a}(t-i)^{-b} - (t+i)^{-1} \in L^1(\R)$ implies the exact $(W-1)$-st derivative jump $\Delta I(x) := I_{a,b}^+(x) - I_{a,b}^-(x) = \frac{2\pi(-i)^W}{(W-1)!}x^{W-1} + O(x^W)$. Expanding $4x A_{a,b}^{\Repart}(x) = [p_{a,b}^-(x) + (-1)^W p_{a,b}^+(-x)] - e^{-x}[I_{a,b}^+(x) + (-1)^W I_{a,b}^-(-x)]$ and using $\deg p_{a,b}^\pm \le W-2$, $e^{-x}I_{a,b}^-(x) = p_{a,b}^+(x)$, and $e^{-x}I_{a,b}^-(-x) = p_{a,b}^-(-x) - e^{-x}\Delta I(-x)$ gives
+\[
+4[x^{W-2}]A_{a,b}^{\Repart} = -[x^{W-1}]\Delta I(x) + (-1)^W[x^{W-1}]\Delta I(-x) = -2[x^{W-1}]\Delta I(x)
+\;\implies\; [x^{W-2}]A_{a,b}^{\Repart} = -\frac{(-i)^W \pi}{(W-1)!}.
+\]
+The $m=0$ kink $\frac{(-2\pi i)^W}{2(W-1)!}u^{W-1}\operatorname{sgn}(u) = \frac{(-i)^W\pi}{(W-1)!}(t/y)^{W-1}\operatorname{sgn}(t)$ pairs identically with $2 y^{1-W}[x^{W-2}]A_{a,b}^{\Repart}\,t^{W-2}P_1^{\Repart}(w)$ into $-\frac{(-i)^W\pi}{(W-1)!}y^{1-W}t^{W-2}(2P_1^{\Repart}(w)+\ln|w|)$ ($t = -\ln|w|$). By~\eqref{eq:P1-inv} and the parity laws of $P_m^{\Repart/\Impart}$, $\Phi_{a,b}(1/w) = (-1)^W\Phi_{a,b}(w)$ holds on $\C\setminus\{0,1\}$. Since $G_{a,b}(-z;iy) = (-1)^W G_{a,b}(z;iy)$ and $G_{a,b}^{\mathrm{cusp}}(1/w;T) = (-1)^W G_{a,b}^{\mathrm{cusp}}(w;T)$, the $O(e^{-(2T-\Lambda)})$ bound transfers verbatim from $0 < u < \Lambda/(2T)$ to $-\Lambda/(2T) < u < 0$, and to $u = 0$ ($w \neq 1$) by continuity of the heat-regularized limit~\eqref{eq:prop-def}.
+
+For \emph{Part~(2)}, $B_a(1+u)-B_a(u)=a u^{a-1}$ gives $B_a(\{u\})=B_a^{\mathrm{smooth}}(u)-\frac{a}{2}u^{a-1}\operatorname{sgn}(u)$. For $0<u<\Lambda/(2T)$, Poisson summation over $n\in\Z$ closes in the lower half-plane, picking up only $m>0$ via $\int_{\R}e^{-2\pi ixu}(x+imy)^{-a}\,dx = \frac{(-2\pi i)^a}{(a-1)!}u^{a-1}e^{-2\pi myu}$; summing over $m\ge 1$ yields $\frac{(-2\pi i)^a}{(a-1)!}u^{a-1}\frac{w}{1-w}$, which merges with $+\frac{1}{2}u^{a-1}$ from $m=0$ via $\frac{1}{2}+\frac{w}{1-w}=\frac{1+w}{2(1-w)}$. For $-\Lambda/(2T)<u<0$, closing in the upper half-plane picks up $m<0$ and yields $-\sum_{j\ge 1}w^{-j} = +\frac{1}{1-w}$ (multiplied by $\frac{(-2\pi i)^a}{(a-1)!}u^{a-1}$), which merges with $-\frac{1}{2}u^{a-1}$ via $-\frac{1}{2} + \frac{1}{1-w} = \frac{1+w}{2(1-w)}$ into the identical formula~\eqref{eq:Ga0-cusp}. For $(0,b)$, conjugating~\eqref{eq:prop-def} at $\tau = iy$ and re-indexing $(m,n) \mapsto (-m,-n)$ gives
+\[
+\overline{G_{b,0}(z;iy)} = \sum'_{(m,n)}\frac{e^{-2\pi i(mv-nu)}}{(n-imy)^b} = \sum'_{(m,n)}\frac{e^{2\pi i(mv-nu)}}{(-n+imy)^b} = (-1)^b G_{0,b}(z;iy),
+\]
+proving~\eqref{eq:G0b-cusp}. Finally, $\ln|w|=O(|1-w|)$ as $w\to 1$ implies $(\ln|w|)^{a-1}/(1-w)=O(|1-w|^{a-2})$, and on $|w|^{\pm 1} \ge e^R$ ($R \ge 1$) the $|m|\ge 1$ terms decay as $|w|^{\mp m} \le e^{-mR}$.
+\end{proof}
+
+\subsection{Explicit Low-Weight Cusp Propagators and Sobolev Classification}\label{subsec:prop-examples}
+Table~\ref{tab:sobolev} summarizes the local singularity class at $w=1$ across all propagator weights $(a,b)$. The explicit low-weight formulas illustrate how Theorem~\ref{thm:universal-prop} merges Bernoulli kinks with polylogarithms and rational poles:
+
+\begin{example}[Low-Weight Cusp Propagators]\label{ex:low-weight}
+Let $u = -\ln|w|/(2T)$ and $D_2(w) = \Impart\Li_2(w) + \arg(1-w)\ln|w|$:
+\begin{align*}
+G_{1,1}^{\mathrm{cusp}}(w;T) &= \pi^2\Bigl[\frac{1}{3} + \frac{(\ln|w|)^2}{2T^2} + \frac{1}{T}\bigl(\ln|w| - 2\ln|1-w|\bigr)\Bigr], \\
+G_{2,1}^{\mathrm{cusp}}(w;T) &= -4\pi^3 i\Bigl[\frac{u^3}{3} + \frac{u}{6} + \frac{1}{8T^2}\bigl(-(\ln|w|)^2 + 2\ln|w|\ln|1-w| + 2i D_2(w)\bigr)\Bigr], \\
+G_{2,2}^{\mathrm{cusp}}(w;T) &= \frac{\pi^4}{T^3}\Bigl[-\frac{2}{3}T^3 B_4^{\mathrm{smooth}}(u) + P_3^{\Repart}(w) - \frac{(\ln|w|)^2}{6}\bigl(2P_1^{\Repart}(w)+\ln|w|\bigr)\Bigr], \\
+G_{1,0}^{\mathrm{cusp}}(w;T) &= 2\pi i u - \pi i \frac{1+w}{1-w} = -\frac{\pi i}{T}\ln|w| - \pi i \frac{1+w}{1-w}, \\
+G_{2,0}^{\mathrm{cusp}}(w;T) &= 2\pi^2\Bigl(u^2 + \frac{1}{6}\Bigr) - 4\pi^2 u\frac{1+w}{2(1-w)} = \pi^2\Bigl[\frac{(\ln|w|)^2}{2T^2} + \frac{1}{3} + \frac{\ln|w|}{T}\frac{1+w}{1-w}\Bigr].
+\end{align*}
+In $G_{2,1}^{\mathrm{cusp}}$, the Bloch--Wigner term $2i D_2(w)$ cancels the branch cut of $\arg(1-w)\ln|w|$; in $G_{2,0}^{\mathrm{cusp}}$, the factor $\ln|w| = O(|1-w|)$ cancels the pole $(1-w)^{-1}$, leaving $G_{2,0}^{\mathrm{cusp}}$ bounded ($L^\infty_{\mathrm{loc}}$) at $w=1$.
+\end{example}
+
+\begin{table}[ht]
+\centering
+\caption{Local regularity of $\pi^{-W}G_{a,b}^{\mathrm{cusp}}(w;T)$ near $w=1$ and its algebraic class.}
+\label{tab:sobolev}
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Weight $(a,b)$} & \textbf{Behavior as $w \to 1$} & \textbf{Local Space} & \textbf{Algebraic Class of $\pi^{-W}G_{a,b}^{\mathrm{cusp}}$} \\
+\midrule
+$(1,0)$ or $(0,1)$ & Simple pole $O(|1-w|^{-1})$ & $L^1_{\mathrm{loc}}$ (not $L^2_{\mathrm{loc}}$) & $\Q(i)[(1-w)^{-1},(1-\bar{w})^{-1}]\otimes\Hsv_{\C}[T^{\pm 1}]$ \\
+$(1,1)$ & Logarithmic $O(|\ln|1-w||)$ & $L^p_{\mathrm{loc}}$ ($\forall p<\infty$) & $\Hsv_{\C}(\C\setminus\{0,1\})[T^{\pm 1}]$ \\
+$(2,0)$ or $(0,2)$ & Bounded angular limit $O(1)$ & $L^\infty_{\mathrm{loc}}$ (discontinuous) & $\Q(i)[(1-w)^{-1},(1-\bar{w})^{-1}]\otimes\Hsv_{\C}[T^{\pm 1}]$ \\
+$W = a+b \ge 3$ & Continuous ($O(|w-1|^{W-2})$ or $C^0$) & $C^0_{\mathrm{loc}}$ & $\Rsv(\M_{0,4})[T^{\pm 1}]$ ($\Hsv_{\C}[T^{\pm 1}]$ if $a,b\ge 1$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Hepp-Sector \texorpdfstring{$L^1$}{L1} Regularity and Polynomial Scale Bounds}\label{sec:hepp}
+Before integrating over staggered annuli, we establish unconditional $L^1$ integrability of every cluster integrand $F_K$ on arbitrary boxes $B_K(\mathbf{R})$, resolving multi-vertex nested sub-collisions via Hepp-sector decomposition.
+
+\begin{lemma}[Hepp-Sector Absolute $L^1$ Collision Regularity and Scale Bound]\label{lem:L1}
+Let $\Gamma = (V,E)$ belong to the strict power-counting class~\eqref{eq:abs-conv}, let $K \subseteq V$ ($|K| = m+1 \ge 2$, anchored at $w_0 = 1$) be any vertex subset, and let $B_K(\mathbf{R}) := \{|\ln|w_j|| < R_j,\; 1 \le j \le m\}$ ($R_j \ge 1$). For any polynomial $Q(\ln|w_1|,\dots,\ln|w_m|)$, the cusp cluster integrand
+\[
+F_K(\mathbf{w}) := Q(\ln|\mathbf{w}|)\prod_{e\in E(K)} G_{a_e,b_e}^{\mathrm{cusp}}\!\left(\frac{w_{i_e}}{w_{j_e}};T\right)
+\]
+satisfies $F_K \in L^1\bigl(B_K(\mathbf{R}), \prod_{j=1}^m d\mu(w_j)\bigr)$, with polynomial scale bound
+\begin{equation}\label{eq:L1-poly}
+\|F_K\|_{L^1(B_K(\mathbf{R}))} \le C_{\Gamma,Q}(T)\bigl(1 + \max_j R_j\bigr)^{D},
+\end{equation}
+for constants $D = D(\Gamma,Q) \ge 0$ and $C_{\Gamma,Q}(T) = O(T^M + T^{-M})$ ($T \ge 1$, $M = M(\Gamma,Q)$) independent of $\mathbf{R}$.
+\end{lemma}
+\begin{proof}
+Identify $\C^\times$ with the cylinder $\R_t \times (\R/\Z)_v$ via $w = e^{-t+2\pi i v}$ equipped with the flat metric $d_{\mathrm{cyl}}((t,v),(t',v')) := \sqrt{(t-t')^2 + (2\pi d_{\R/\Z}(v,v'))^2}$, and set $\varepsilon := (16|K|)^{-1}$. For each $n \in \Z$, the unit cylinder $[n, n+1] \times (\R/\Z)$ is covered by a fixed finite number $M_0 = M_0(|K|)$ of overlapping open $d_{\mathrm{cyl}}$-disks of radius $\varepsilon$. Taking Cartesian products over $j = 1, \dots, m$ covers $B_K(\mathbf{R})$ by at most $\prod_{j=1}^m M_0(2R_j + 3) = O\bigl((1 + \max_j R_j)^m\bigr)$ open product sets $\mathcal{U} = \prod_{j=1}^m D_j$ (with $D_0 := \{(0,0)\}$ and centers $c_j \in \R \times (\R/\Z)$).
+
+Fix one product open set $\mathcal{U} = \prod_{j=1}^m D_j$ with $\max_j |t(c_j)| \le \max_j R_j + 1$. Form the auxiliary graph on $K$ linking $i, j \in K$ whenever $d_{\mathrm{cyl}}(c_i, c_j) < 4\varepsilon$, and partition $K$ into its connected components $C_1, \dots, C_q$. By the triangle inequality:
+\begin{itemize}
+\item For any $i, j$ in distinct components $C_\alpha \neq C_\beta$ and any $(w_1,\dots,w_m) \in \mathcal{U}$, $d_{\mathrm{cyl}}(z_i, z_j) \ge 4\varepsilon - 2\varepsilon = 2\varepsilon$, so $|1 - w_i/w_j|$ is bounded away from $0$; by Theorem~\ref{thm:universal-prop}, $|G_{a_e,b_e}^{\mathrm{cusp}}(w_i/w_j;T)| \le C''(T)(1 + \max_j R_j)^{W_e}$ uniformly on $\mathcal{U}$.
+\item Within any single component $C_\alpha$, every pair $i, j \in C_\alpha$ satisfies $d_{\mathrm{cyl}}(z_i, z_j) < |C_\alpha|\cdot 4\varepsilon + 2\varepsilon < \frac{3}{8} < \frac{1}{2}$ on $\mathcal{U}$, so all points of $C_\alpha$ lie inside a single open chart $z_j = \ln w_j \in \C$ where $|1 - w_i/w_j| \asymp |z_i - z_j|$ and $d\mu(w_j) = \frac{1}{2\pi} d^2 z_j$.
+\end{itemize}
+For each component $C_\alpha$ with $|C_\alpha| \ge 2$, choose a reference vertex $j_\alpha \in C_\alpha$ (taking $j_\alpha = 0$ if $0 \in C_\alpha$); if $0 \notin C_\alpha$, the center-of-mass coordinate $z_{j_\alpha}$ varies over $D_{j_\alpha}$ with bounded measure $\int_{D_{j_\alpha}} d^2 z_{j_\alpha} = \pi\varepsilon^2$ while all intra-component propagators depend solely on the $|C_\alpha|-1$ relative differences $z_j - z_{j_\alpha}$ ($j \in C_\alpha\setminus\{j_\alpha\}$).
+
+Decompose the relative domain $\{|z_i - z_j| < \frac{1}{2}\}$ of each $C_\alpha$ into finitely many \emph{Hepp sectors} ordering all pairwise distances $|z_i - z_j|$ and fix the resulting minimum spanning tree (MST) $\mathcal{T}_\alpha$ on $C_\alpha$ with edges ordered by increasing length $\ell_1 \le \ell_2 \le \dots \le \ell_{|C_\alpha|-1} < \frac{1}{2}$. Use the oriented complex MST edge differences $\zeta_r = \ell_r e^{i\theta_r}$ as relative coordinates on $C_\alpha$ (unit real Jacobian: $\prod_{j \in C_\alpha\setminus\{j_\alpha\}} d^2(z_j - z_{j_\alpha}) = \prod_{r=1}^{|C_\alpha|-1} \ell_r\,d\ell_r\,d\theta_r$). Adding the MST edges in increasing order produces a rooted binary merge tree $\mathcal{N} = \{S\}$ of nested vertex subsets ($|S| \ge 2$) whose root edge length is $\ell_S$. Define independent scale ratios $\rho_S := \ell_S / \ell_{\mathrm{parent}(S)} \in (0, 1]$ (with $\rho_{\mathrm{root}} := 2\ell_{\mathrm{root}} \in (0,1]$). By the MST exchange property and the triangle inequality, for every pair $\{i, j\} \subseteq C_\alpha$ whose lowest common ancestor in $\mathcal{N}$ is $S_{ij}$,
+\[
+\frac{1}{|S_{ij}|-1}\,|z_i - z_j| \;\le\; \ell_{S_{ij}} \;\le\; |z_i - z_j|
+\qquad\text{where}\qquad
+\ell_{S_{ij}} = \frac{1}{2}\prod_{S \in \mathcal{N}:\, S \supseteq S_{ij}} \rho_S.
+\]
+Hence every weight-$1$ edge $e \in E_1(C_\alpha)$ satisfies $|z_{i_e} - z_{j_e}|^{-1} \le \ell_{S_e}^{-1} = 2\prod_{S \supseteq \{i_e,j_e\}} \rho_S^{-1}$, every $W_e \ge 2$ edge is bounded by $C_e\prod_{S \supseteq \{i_e,j_e\}}(1 + |\ln\rho_S|)^{M_e}$ (by Table~\ref{tab:sobolev}), and retaining all angular variables $\theta_r \in [0, 2\pi]$ over the enlarged domain $\rho_S \in (0, 1]$ transforms the Jacobian into $\prod_{r=1}^{|C_\alpha|-1}\ell_r\,d\ell_r = c_\alpha \prod_{S\in\mathcal{N}} \rho_S^{2(|S|-1)-1}\,d\rho_S$ (since each subtree $S$ contains $|S|-1$ MST edges). Collecting powers of each independent $\rho_S$ yields
+\[
+\int_{\mathcal{U} \cap \text{sector}} |F_K|\,\prod_{j=1}^m d\mu(w_j)
+\;\lesssim\; C'''(T)\bigl(1 + \max_j R_j\bigr)^{D'} \prod_{S\in\mathcal{N}} \int_0^1 \rho_S^{2(|S|-1) - 1 - |E_1(S)|} (1 + |\ln\rho_S|)^{M_S}\,d\rho_S,
+\]
+where $E_1(S)$ is the set of weight-$1$ edges with both endpoints in $S$. If $E_1(S) = \emptyset$, the radial exponent is $2(|S|-1)-1 \ge 1 > -1$ trivially. If $E_1(S) \neq \emptyset$, applying~\eqref{eq:abs-conv} to the non-empty weight-$1$ subgraph $\gamma_1(S) = (S, E_1(S))$ gives
+\[
+|E_1(S)| > 2\bigl(|E_1(S)| - |S| + c(\gamma_1(S))\bigr) \ge 2(|E_1(S)| - |S| + 1)
+\;\implies\;
+|E_1(S)| \le 2(|S|-1) - 1.
+\]
+Hence every radial exponent satisfies $2(|S|-1) - 1 - |E_1(S)| \ge 0 > -1$, so every $\rho_S$-integral converges unconditionally. Summing over the finitely many Hepp sectors and the $O((1+\max R_j)^m)$ product open sets $\mathcal{U}$ yields~\eqref{eq:L1-poly}.
+\end{proof}
+
+\begin{example}[Hepp-Sector Resolution of the Weight-$1$ Triangle $S = \{0,1,2\}$]\label{ex:hepp-tri}
+When $S = \{0,1,2\}$ carries three weight-$1$ edges $(0,1)$, $(0,2)$, $(1,2)$ ($|E_1(S)| = 3 < 2(3-1) = 4$), a single-scale radial bound $\rho^{-3}$ misses the blow-up of $\frac{1}{|z_1||z_2||z_1-z_2|}$ along $z_1=0$, $z_2=0$, and $z_1=z_2$ on $S^3$. In the Hepp sector $|z_1| \le |z_2| \le |z_1-z_2|$, substituting $z_1 = \rho_S \rho_{\{0,1\}} e^{i\theta_1}$ and $z_2 = \rho_S e^{i\theta_2}$ yields $|z_1 - z_2| = \rho_S |1 - \rho_{\{0,1\}} e^{i(\theta_1-\theta_2)}|$ with $|1 - \rho_{\{0,1\}} e^{i(\theta_1-\theta_2)}| \ge \frac{1}{2}$, separating the sector integral into $\int_0^1 \rho_S^{4 - 1 - 3}\,d\rho_S \int_0^1 \rho_{\{0,1\}}^{2 - 1 - 1}\,d\rho_{\{0,1\}} = \int_0^1 d\rho_S \int_0^1 d\rho_{\{0,1\}} < \infty$.
+\end{example}
+
+\section{Algebraic Fiberwise Single-Valued Stokes on \texorpdfstring{$\M_{0,n}$}{M\_\{0,n\}}}\label{sec:lemmaA-alg}
+For $n \ge 2$, parametrize $\M_{0,n+2}$ by $(w_1,\mathbf{w}') = (w_1,w_2,\dots,w_{n-1}) \in (\C\setminus\{0,1\})^{n-1}$ ($w_i \neq w_j$, with $\mathbf{w}' = \emptyset$ for $n=2$), puncture set $\Sigma = \{0,1,w_2,\dots,w_{n-1}\}$, and $\Sigma' = \Sigma\setminus\{0\}$. In this section we prove the algebraic fiberwise Stokes lemma for a single variable $w_1$ at fixed generic $\mathbf{w}'$, establishing the exact polynomial expansion in $R$, rational $\pm\frac{1}{2}$ Stokes prefactors, and derivative-tail formula needed for the multi-variable induction of Section~\ref{sec:hereditary}.
+
+\begin{lemma}[Parameterized Moving-Puncture Single-Valued Stokes and Weight Closure on $\M_{0,n}$]\label{lem:lemmaA-alg}
+Fix $n \ge 2$ and let $F(w_1;\mathbf{w}') \in \mathcal{F}_d\Rsv(\M_{0,n+2})$ (defined over the fibration algebra~\eqref{eq:Hsv-fib}--\eqref{eq:Rsv-def}) be locally $L^1$-integrable in $w_1$ near every $\sigma \in \Sigma'$ for a.e.\ $\mathbf{w}' \in \M_{0,n+1}$, and assume $\operatorname{Avg}_\theta F(e^{\pm R+i\theta};\mathbf{w}') := \int_0^{2\pi} F(e^{\pm R+i\theta};\mathbf{w}')\,\frac{d\theta}{2\pi}$ grows at most polynomially in $R$ as $R \to \infty$ for a.e.\ $\mathbf{w}'$. Set $R_*(\mathbf{w}') := \max_{\sigma\in\Sigma'}|\ln|\sigma||$ ($R_* := 0$ for $n=2$). Then for a.e.\ $\mathbf{w}' \in \M_{0,n+1}$ and all $R > R_*(\mathbf{w}')$,
+\begin{equation}\label{eq:lemmaA-alg}
+I(\mathbf{w}'; R) := \int_{e^{-R} < |w_1| < e^{R}} F(w_1;\mathbf{w}')\,d\mu(w_1)
+= \sum_{j=0}^{K} g_j(\mathbf{w}') R^j + E(\mathbf{w}'; R),
+\end{equation}
+where every $g_j(\mathbf{w}') \in \mathcal{F}_{d+1-j}\Rsv(\M_{0,n+1})$ (free of $\zeta(2)$), $E(\mathbf{w}';R) \to 0$ exponentially as $R \to \infty$, and
+\begin{equation}\label{eq:tail-deriv}
+E(\mathbf{w}'; R) = -\int_{R}^{\infty}\Bigl(\operatorname{Avg}_\theta F(e^{+r+i\theta};\mathbf{w}') + \operatorname{Avg}_\theta F(e^{-r+i\theta};\mathbf{w}') - \sum_{j=1}^{K} j g_j(\mathbf{w}') r^{j-1}\Bigr)\,dr.
+\end{equation}
+Moreover, if $F \in \Hsv_{\C}(\M_{0,n+2})$ is pure of homogeneous weight $d$ (no rational poles), then the canonical pure-logarithmic primitive $P \in \Hsv_{\C}(\M_{0,n+2})$ constructed in Step~1 has homogeneous weight $d+1$ and zero puncture residues, and every $g_j(\mathbf{w}') \in \Hsv_{\C}(\M_{0,n+1})$ is pure of homogeneous weight $d + 1 - j$.
+\end{lemma}
+\begin{proof}
+\emph{Step 1 (Moving-letter $\partial_{\bar{w}_1}$-primitive in $\mathcal{F}_{d+1}\Rsv(\M_{0,n+2})$).} Expand $F(w_1;\mathbf{w}')/\bar{w}_1$ in partial fractions in $\bar{w}_1$ over $\Sigma = \{0,1,w_2,\dots,w_{n-1}\}$. Every term is a holomorphic rational factor $q(w_1;\mathbf{w}') \in \mathcal{O}_{n+2}$ (annihilated by $\partial_{\bar{w}_1}$, so pulled strictly outside the primitive!) times a base factor in $\overline{\mathcal{O}_{n+1}} \otimes \mathcal{S}^{\mathrm{sv}}_{\Sigma,\Q}$ times one of: (a)~$\bar{w}_1^k \mathcal{L}_w(w_1)$ ($k \ge 0$), (b)~$(\bar{w}_1-\bar{\sigma}_j)^{-m} \mathcal{L}_w(w_1)$ ($m \ge 2$), or (c)~$(\bar{w}_1-\bar{\sigma}_j)^{-1}\mathcal{L}_w(w_1)$. By~\eqref{eq:kz-sv} and~\cite[\S 2.7]{VanhoveZerbini2018}, $\partial_{\bar{w}_1}\mathcal{L}_w(w_1) = \sum_{\ell=0}^{n-1}(\bar{w}_1-\bar{\sigma}_\ell)^{-1}\sum_{vu=w}(x_\ell'|u)\mathcal{L}_v(w_1)$ has homogeneous total weight $|w|-1$ with $|v| < |w|$ and $(x_\ell'|u) \in \mathcal{S}^{\mathrm{sv}}_{\Sigma,\Q}$:
+\begin{itemize}
+\item For simple poles $(\bar{w}_1-\bar{\sigma}_j)^{-1}\mathcal{L}_w(w_1)$, we construct a canonical primitive $P_{w,j}(w_1) \in \Hsv_{\Q}(\M_{0,n+2})$ of \emph{homogeneous weight $|w|+1$} by induction on $|w| \ge 0$. Taking the coefficient of the word $w x_j$ in~\eqref{eq:kz-sv} yields $\partial_{\bar{w}_1}\mathcal{L}_{w x_j}(w_1) = \frac{\mathcal{L}_w(w_1)}{\bar{w}_1-\bar{\sigma}_j} + \sum_{\ell=0}^{n-1}\frac{1}{\bar{w}_1-\bar{\sigma}_\ell}\sum_{vu=wx_j,\,|u|\ge 2}(x_\ell'|u)\mathcal{L}_v(w_1)$. Because $|u| \ge 2 \implies |v| \le |w|-1 < |w|$ strictly, the unitriangular recursion
+\begin{equation}\label{eq:unitri-prim}
+P_{w,j}(w_1) := \mathcal{L}_{w x_j}(w_1) - \sum_{\ell=0}^{n-1}\sum_{\substack{vu = w x_j \\ |u| \ge 2}} (x_\ell'|u)\,P_{v,\ell}(w_1) \;\in\; \Hsv_{\Q}(\M_{0,n+2})
+\end{equation}
+satisfies $\partial_{\bar{w}_1} P_{w,j} = \frac{\mathcal{L}_w(w_1)}{\bar{w}_1-\bar{\sigma}_j}$ identically and has homogeneous weight $(|u|-1)+(|v|+1) = |w|+1$.
+\item For polynomial terms ($k \ge 0$), $\int \bar{w}_1^k \mathcal{L}_w\,d\bar{w}_1 = \frac{\bar{w}_1^{k+1}}{k+1}\mathcal{L}_w - \frac{1}{k+1}\int \bar{w}_1^{k+1}(\partial_{\bar{w}_1}\mathcal{L}_w)\,d\bar{w}_1$ lowers $|w|$ by~$1$ (after expanding $\frac{\bar{w}_1^{k+1}}{\bar{w}_1-\bar{\sigma}_\ell}$ into polynomial plus simple pole) and produces total weight $\le |w|$ (since $\partial_{\bar{w}_1}\mathcal{L}_w$ has weight $|w|-1$, whose primitive has weight $\le |w|$).
+\item For higher poles ($m \ge 2$), integration by parts
+\begin{equation}\label{eq:ibp}
+\int \frac{\mathcal{L}_w(w_1)}{(\bar{w}_1-\bar{\sigma}_j)^m}\,d\bar{w}_1
+= -\frac{\mathcal{L}_w(w_1)}{(m-1)(\bar{w}_1-\bar{\sigma}_j)^{m-1}} + \frac{1}{m-1}\int \frac{\partial_{\bar{w}_1}\mathcal{L}_w(w_1)}{(\bar{w}_1-\bar{\sigma}_j)^{m-1}}\,d\bar{w}_1
+\end{equation}
+reduces algebraically inside $\mathcal{F}_{|w|}\Rsv(\M_{0,n+2})$ by lexicographic induction on $(m, |w|)$ to simple poles of weight $\le |w|$ (hence total weight $\le |w| < |w|+1$).
+\end{itemize}
+Summing produces $P(w_1;\mathbf{w}') \in \mathcal{F}_{d+1}\Rsv(\M_{0,n+2})$ with $\partial_{\bar{w}_1} P = F/\bar{w}_1$; when $F \in \Hsv_{\C}(\M_{0,n+2})$ is pure of weight $d$, only $j=0$ simple poles occur and~\eqref{eq:unitri-prim} produces a pure homogeneous primitive $P \in \Hsv_{\C}(\M_{0,n+2})$ of weight $d+1$.
+
+\emph{Step 2 (Stokes on the punctured annulus).} Since $d\mu(w_1) = \frac{i}{4\pi}\frac{dw_1}{w_1}\wedge\frac{d\bar{w}_1}{\bar{w}_1}$ and $d(P\frac{dw_1}{w_1}) = -F\frac{dw_1}{w_1}\wedge\frac{d\bar{w}_1}{\bar{w}_1}$, Stokes' theorem (cf.\ Schnetz~\cite[\S 2.8]{Schnetz2014} and Vanhove--Zerbini~\cite[\S 6.3]{VanhoveZerbini2018}) on $A_\varepsilon(R) := \{e^{-R}\le|w_1|\le e^{R}\}\setminus\bigcup_{\sigma\in\Sigma'} D_\varepsilon(\sigma)$ gives
+\begin{equation}\label{eq:stokes-annulus}
+\int_{A_\varepsilon(R)} F\,d\mu(w_1) = -\frac{i}{4\pi}\left(\oint_{|w_1|=e^{R}} P\,\frac{dw_1}{w_1} - \oint_{|w_1|=e^{-R}} P\,\frac{dw_1}{w_1} - \sum_{\sigma\in\Sigma'} \oint_{|w_1-\sigma|=\varepsilon} P\,\frac{dw_1}{w_1}\right).
+\end{equation}
+
+\emph{Step 3 (KZ jet closure at $0$, $\sigma_j \in \Sigma'$, and $\infty$; boundary circles $|w_1| = e^{\pm R}$).} We prove that every Laurent--log coefficient $c_{m,r,k}$ of every $\mathcal{L}_w(w_1)$ ($w \in \Sigma^*$) at $0$, $\sigma_j \in \Sigma'$, and $\infty$ lies in $\mathcal{F}_{|w|-k}\Rsv(\M_{0,n+1})$ (with $(m,r)=(0,0)$ pure of weight $|w|-k$ in $\Hsv_{\Q}(\M_{0,n+1})$):
+\begin{itemize}
+\item \emph{At $w_1 = 0$:} Write $\mathcal{L}_w(w_1) = \sum_{k=0}^{|w|}\sum_{m,r\ge 0} c_{m,r,k}^{(0)}(w)\,w_1^m\bar{w}_1^r(\ln|w_1|^2)^k$. By~\eqref{eq:kz-sv}, $c_{0,0,k}^{(0)}(w) = \mathbf{1}_{w=x_0^k}/k! \in \Q$. Multiplying the holomorphic KZ equation~\eqref{eq:kz-sv} by $w_1$ and extracting $[w_1^m\bar{w}_1^r(\ln|w_1|^2)^k]$ for $m \ge 1$ gives (with $\frac{w_1}{w_1-\sigma_\ell} = -\sum_{s\ge 1}\sigma_\ell^{-s}w_1^s$ for $\ell \ge 1$):
+\begin{equation}\label{eq:kz-jet-holo}
+c_{m,r,k}^{(0)}(w) = \frac{1}{m}\Bigl[-(k+1)c_{m,r,k+1}^{(0)}(w) + \mathbf{1}_{w=x_0 v}c_{m,r,k}^{(0)}(v) - \sum_{\ell=1}^{n-1}\mathbf{1}_{w=x_\ell v}\sum_{s=1}^{m}\sigma_\ell^{-s}c_{m-s,r,k}^{(0)}(v)\Bigr],
+\end{equation}
+and multiplying the antiholomorphic KZ equation by $\bar{w}_1$ at $m=0, r \ge 1$ gives
+\begin{equation}\label{eq:kz-jet-anti}
+c_{0,r,k}^{(0)}(w) = \frac{1}{r}\Bigl[-(k+1)c_{0,r,k+1}^{(0)}(w) + \sum_{vu=w}(x_0'|u)c_{0,r,k}^{(0)}(v) - \sum_{\ell=1}^{n-1}\sum_{vu=w}(x_\ell'|u)\sum_{s=1}^{r}\bar{\sigma}_\ell^{-s}c_{0,r-s,k}^{(0)}(v)\Bigr].
+\end{equation}
+By ascending induction on $|w|$ and descending induction on $k = |w|,\dots,0$ (noting $|v| \le |w|-1$ and $(x_\ell'|u) \in \mathcal{S}^{\mathrm{sv}}_{\Sigma,\Q} \subseteq \Hsv_\Q(\M_{0,n+1})$ of weight $|u|-1$), every $c_{m,r,k}^{(0)}(w)$ lies in $\mathcal{F}_{|w|-k}\Rsv(\M_{0,n+1})$.
+\item \emph{At every finite puncture $\sigma_j \in \Sigma'$:} By Lemma~\ref{lem:fib-compat}(3), $\mathcal{L}_X(\sigma_j - \zeta) = \mathcal{L}_{X,\phi_j}(\zeta)\,\mathcal{L}_X(\sigma_j)$ where every modified letter $(x_\ell'|u)$ of the shifted alphabet $\Sigma^{(j)} = \{\sigma_j - \sigma_\ell\}$ lies in the original base algebra $\mathcal{S}^{\mathrm{sv}}_{\Sigma,\Q} = \Hsv_\Q(\M_{0,n+1})$ of homogeneous weight $|u|-1$. Applying~\eqref{eq:kz-jet-holo}--\eqref{eq:kz-jet-anti} at $\zeta = 0$ on $\Sigma^{(j)}$ and multiplying on the right by $\mathcal{L}_X(\sigma_j)$ places every $(m,r,k)$ jet at $\sigma_j$ in $\mathcal{F}_{|w|-k}\Rsv(\M_{0,n+1})$.
+\item \emph{At $w_1 = \infty$:} Setting $u = 1/w_1$ gives $\partial_u\mathcal{L}_X(1/u) = \bigl(\frac{-\sum_{i=0}^{n-1} x_i}{u} + \sum_{i=1}^{n-1}\frac{x_i}{u-\sigma_i^{-1}}\bigr)\mathcal{L}_X(1/u)$. Let $\widetilde{X} = \{\tilde{x}_0,\dots,\tilde{x}_{n-1}\}$ be the formal alphabet for the inverted puncture set $\widetilde{\Sigma} = \{0,1,w_2^{-1},\dots,w_{n-1}^{-1}\}$, and let $\psi : \C\langle\!\langle\widetilde{X}\rangle\!\rangle \to \C\langle\!\langle X\rangle\!\rangle$ be the continuous degree-preserving involution $\psi(\tilde{x}_0) := -\sum_{i=0}^{n-1} x_i$, $\psi(\tilde{x}_i) := x_i$ ($i \ge 1$). Then $\psi(\mathcal{L}_{\widetilde{X}}(u))$ and $\mathcal{L}_X(1/u)$ satisfy the identical holomorphic KZ equation on $\C\setminus\widetilde{\Sigma}$, so $H(u) := \psi(\mathcal{L}_{\widetilde{X}}(u))^{-1}\mathcal{L}_X(1/u)$ is single-valued on $\C\setminus\widetilde{\Sigma}$, annihilated by $\partial_u$ (hence antiholomorphic), and logarithmically bounded at every puncture of $\mathbb{P}^1$; by Riemann's removable singularity theorem and Liouville's theorem on $\mathbb{P}^1$, $H(u)$ is independent of both $u$ and $\bar{u}$. Evaluating at $u = 1$ (regularized; $\ln|1/u-1|^2 = \ln|u-1|^2-\ln|u|^2$ carries zero constant at $1$) gives $\mathcal{L}_X(1/u) = \psi(\mathcal{L}_{\widetilde{X}}(u))\,\psi(\mathcal{L}_{\widetilde{X}}(1))^{-1}\mathcal{L}_X(1)$. Inductively on $m \ge 3$, $\Hsv_\Q(\M_{0,m})$ is invariant under simultaneous inversion $(w_1,\dots,w_{m-3}) \mapsto (w_1^{-1},\dots,w_{m-3}^{-1})$: the base $m=3$ is trivial ($\Q[\zeta^{\mathrm{sv}}]$), and for $m \ge 4$ the identity $\mathcal{L}_{\widetilde{\Sigma}_{m-3}}(1/w_1) = \psi^{-1}(\mathcal{L}_{\Sigma_{m-3}}(w_1))\,\psi^{-1}(\mathcal{L}_{\Sigma_{m-3}}(1))^{-1}\mathcal{L}_{\widetilde{\Sigma}_{m-3}}(1)$ expresses the inverted fiber words over $\mathcal{S}^{\mathrm{sv}}_{\widetilde{\Sigma}_{m-3},\Q} = \Hsv_\Q(\M_{0,m-1})(w_2^{-1},\dots,w_{m-3}^{-1}) = \Hsv_\Q(\M_{0,m-1})(w_2,\dots,w_{m-3}) = \mathcal{S}^{\mathrm{sv}}_{\Sigma_{m-3},\Q}$ by Lemma~\ref{lem:fib-compat}(1) (using both inclusions in~\eqref{eq:base-eq}!) and induction on $m-1$. Hence $\mathcal{L}_X(\infty) := \psi(\mathcal{L}_{\widetilde{X}}(1))^{-1}\mathcal{L}_X(1)$ has homogeneous weight-$|w|$ entries in $\Hsv_\Q(\M_{0,n+1})$, and applying~\eqref{eq:kz-jet-holo}--\eqref{eq:kz-jet-anti} at $u=0$ places every $(m,r,k)$ jet at $\infty$ in $\mathcal{F}_{|w|-k}\Rsv(\M_{0,n+1})$ (with $(0,0,k)$ pure of weight $|w|-k$).
+\end{itemize}
+Multiplying by the rational factors of $P \in \mathcal{F}_{d+1}\Rsv(\M_{0,n+2})$ (whose Laurent coefficients at $0,\infty$ lie in $\mathcal{O}_{n+1}\otimes\overline{\mathcal{O}_{n+1}}$ of weight~$0$), every Laurent--log coefficient of $P$ at $0$ and $\infty$ lies in $\mathcal{F}_{d+1-k}\Rsv(\M_{0,n+1})$. With $dw_1/w_1 = i\,d\theta$, the prefactor is $(-\frac{i}{4\pi})(2\pi i) = +\frac{1}{2} \in \Q$: all $m \neq r$ modes integrate to $0$, and polynomial growth of $\partial_R I(\mathbf{w}';R)$ forces all exponentially growing diagonal modes ($m = r \le -1$ at $0$ and in $w_1^{-1}$ at $\infty$) to cancel identically, leaving $\sum_{j=0}^K g_j(\mathbf{w}')R^j$ with $g_j \in \mathcal{F}_{d+1-j}\Rsv(\M_{0,n+1})$ plus the decaying $m=r\ge 1$ tail $E(\mathbf{w}';R) \to 0$.
+
+\emph{Step 4 (Excised puncture circles and derivative-tail identity).} Near each $\sigma \in \Sigma'$, choose independent excision radii $\varepsilon_\sigma > 0$, expand $P(w_1;\mathbf{w}')/w_1$ in $(w_1-\sigma)^p(\bar{w}_1-\bar{\sigma})^q(\ln|w_1-\sigma|)^j$ (all coefficients in $\mathcal{F}_{d+1-j}\Rsv(\M_{0,n+1})$ by Step~3), and integrate over $w_1-\sigma = \varepsilon_\sigma e^{i\varphi}$; angular averaging selects $q = p+1$ ($\varepsilon_\sigma^{2p+2}(\ln\varepsilon_\sigma)^j$). Local $L^1$ integrability of $F$ near each individual $\sigma \in \Sigma'$ forces all divergent ($p \le -2$, or $p=-1, j \ge 1$) terms to vanish identically as $\varepsilon_\sigma \to 0^+$, leaving solely the finite $R$-independent residue $-\frac{1}{2}\Res_{w_1=\sigma}^{\mathrm{sv}}[P(w_1;\mathbf{w}')/w_1] \in \mathcal{F}_{d+1}\Rsv(\M_{0,n+1})$ (absorbed into $g_0(\mathbf{w}')$). When $F \in \Hsv_{\C}(\M_{0,n+2})$ is pure of weight $d$, the canonical primitive $P \in \Hsv_{\C}(\M_{0,n+2})$ from~\eqref{eq:unitri-prim} has only $p,q \ge 0$ at $\sigma \in \Sigma'$, so its puncture residue vanishes identically and every $g_j \in \Hsv_{\C}(\M_{0,n+1})$ is pure of weight $d+1-j$. Differentiating~\eqref{eq:lemmaA-alg} in $R$ and integrating from $R$ to $\infty$ using $E(\mathbf{w}';\infty)=0$ yields~\eqref{eq:tail-deriv}.
+\end{proof}
+
+\begin{example}[Explicit Excised-Disk Rational-Pole Stokes]\label{ex:excised-stokes}
+Consider $F(w_1;w_2) = \frac{1+w_1}{1-w_1}\,\Phi_1(w_1/w_2)$, where $\Phi_1(u) = \ln|u|-2\ln|1-u|$ has explicit single-valued $\partial_{\bar{u}}$-primitive $P_{\Phi_1}(u) = (\ln|u|)^2 - 2\ln|u|\ln|1-u| - 2i D_2(u)$ satisfying $\partial_{\bar{u}} P_{\Phi_1}(u) = \Phi_1(u)/\bar{u}$. Because $\frac{1+w_1}{1-w_1}$ is holomorphic in $w_1$, $P(w_1;w_2) = \frac{1+w_1}{1-w_1}\,P_{\Phi_1}(w_1/w_2)$ satisfies $\partial_{\bar{w}_1} P = F/\bar{w}_1$. For $R > |\ln|w_2||$:
+\begin{itemize}
+\item On $|w_1| = e^{-R}$, $\frac{1+w_1}{1-w_1} \to +1$ and $P_{\Phi_1}(w_1/w_2) \to +(R+\ln|w_2|)^2$, while on $|w_1| = e^{+R}$, $\frac{1+w_1}{1-w_1} \to -1$ and $P_{\Phi_1}(w_1/w_2) = (\ln|w_1/w_2|)^2 - 2(\ln|w_1/w_2|)^2 + O(Re^{-R}) \to -(R-\ln|w_2|)^2$; thus $P \to +(R+\ln|w_2|)^2$ at $e^{-R}$ and $P \to +(R-\ln|w_2|)^2$ at $e^{+R}$, giving boundary contribution $\frac{1}{2}(R-\ln|w_2|)^2 - \frac{1}{2}(R+\ln|w_2|)^2 = -2R\ln|w_2|$.
+\item At the excised simple pole $w_1 = 1$, $-\frac{1}{2}\Res_{w_1=1}^{\mathrm{sv}}[P(w_1;w_2)/w_1] = -\frac{1}{2}(-2)\,P_{\Phi_1}(1/w_2) = +P_{\Phi_1}(1/w_2)$.
+\end{itemize}
+Hence $\int_{e^{-R}<|w_1|<e^R} \frac{1+w_1}{1-w_1}\Phi_1(w_1/w_2)\,d\mu(w_1) = -2R\ln|w_2| + P_{\Phi_1}(1/w_2) + O(e^{-(R-|\ln|w_2||)})$ with zero $\zeta(2)$ leakage.
+\end{example}
+
+\section{The Hereditary Dyadic-Shell \texorpdfstring{$L^1$}{L1} Tail Theorem}\label{sec:hereditary}
+To iterate Lemma~\ref{lem:lemmaA-alg} across all variables $(w_1,\dots,w_m)$ of a cluster $K = \{0,1,\dots,m\}$, two analytic subtleties must be resolved:
+\begin{enumerate}
+\item Abstract functions in $\Rsv(\M_{0,n+2})$ (such as $w_2^N \frac{\bar{w}_1}{1-w_1}\frac{w_1}{1-\bar{w}_1/\bar{w}_2}$) can fail exponential $L^1$ tail decay unless $w_2$-growth is bounded polynomially in scale.
+\item Even for genuine graph integrands $F_K$, when $m \ge 3$ ($N \ge 4$) and vertex $1$ carries multiple weight-$1$ edges---for instance $(0,1),(1,2),(1,3)$---integrating out $w_1$ introduces rational denominators $(w_2 - w_3)^{-1}$ in $g_j^{(1)}(w_2,w_3)$, so at step $k \ge 2$ the coefficients $g_{\mathbf{j}}^{(k-1)}$ are no longer mere products of propagators of $\Gamma\setminus\{1,\dots,k-1\}$ and their Laurent coefficients $c_{m,m,k}^{(0)}(\mathbf{w}')$ possess poles on the inner box $B_{m-k}$.
+\end{enumerate}
+Theorem~\ref{thm:hereditary} bypasses Laurent coefficient bounds completely by extracting $g_{\mathbf{j}}^{(k-1)}$ via fixed-multiplier Vandermonde inversion on overlapping dyadic shells $[R_s, 3R_s]$, separating vertex $k$ on $\R^{k-1}$ via a real-line Cantor-window tree, and matching polynomials across adjacent shells.
+
+\begin{theorem}[Hereditary Dyadic-Shell $L^1$ Tail Theorem for Normalized Cluster Integrands]\label{thm:hereditary}
+Let $\Gamma = (V,E)$ belong to the strict power-counting class~\eqref{eq:abs-conv}, let $K = \{0,1,\dots,m\} \subseteq V$ ($m \ge 1$, $w_0 := 1$), and let $Q \in \Q(i)[T^{\pm 1}, \ln|w_1|,\dots,\ln|w_m|]$ be a polynomial over $\Q(i)[T^{\pm 1}]$. Define the $\pi$-normalized cluster integrand
+\[
+\widetilde{F}_K(\mathbf{w}; T) := \pi^{-W(K)} Q(\ln|\mathbf{w}|; T)\prod_{e\in E(K)} G_{a_e,b_e}^{\mathrm{cusp}}\!\left(\frac{w_{i_e}}{w_{j_e}};T\right) = \sum_{p} \widetilde{F}_{K,p}(\mathbf{w})\,T^p \;\in\; \Rsv(\M_{0,m+3})[T^{\pm 1}],
+\]
+where $W(K) := \sum_{e\in E(K)}(a_e+b_e)$. For $0 \le k \le m$ and staggered scales $\Lambda_1 > \Lambda_2 > \dots > \Lambda_m \ge 1$ with $\Lambda_r - \Lambda_{r+1} \ge 4$ ($\Lambda_{m+1} := 0$), define the $k$-fold iterated integral on $B_{m-k}(\boldsymbol{\Lambda}_{>k}) := \{|\ln|w_j|| < \Lambda_j,\; k+1 \le j \le m\}$ for each fixed $T$-coefficient $F := \widetilde{F}_{K,p} \in \Rsv(\M_{0,m+3})$ by
+\[
+J_k(\mathbf{w}^{(k)}; \Lambda_1,\dots,\Lambda_k) := \int_{|\ln|w_k||<\Lambda_k} \cdots \int_{|\ln|w_1||<\Lambda_1} F(w_1,\dots,w_m)\,\prod_{r=1}^{k} d\mu(w_r) \qquad (\mathbf{w}^{(k)} := (w_{k+1},\dots,w_m)).
+\]
+Then for every $0 \le k \le m$, there exist finite index sets $\mathcal{J}_k \subset \Z_{\ge 0}^k$ (independent of $\boldsymbol{\Lambda}$), functions $g_{\mathbf{j}}^{(k)} \in \Rsv(\M_{0,m-k+3}) \cap L^1(B_{m-k})$ (independent of $\Lambda_1,\dots,\Lambda_k$, free of $\zeta(2)$), and constants $D_k, c_k, C_k > 0$ depending only on $(\Gamma|_K, Q, p)$ such that
+\begin{equation}\label{eq:Hk}
+J_k(\mathbf{w}^{(k)}; \Lambda_1,\dots,\Lambda_k) = \sum_{\mathbf{j}\in\mathcal{J}_k} g_{\mathbf{j}}^{(k)}(\mathbf{w}^{(k)})\,\Lambda_1^{j_1}\cdots\Lambda_k^{j_k} + E^{(k)}(\mathbf{w}^{(k)}; \Lambda_1,\dots,\Lambda_k),
+\end{equation}
+with integrated $L^1$ remainder bound
+\begin{equation}\label{eq:Hk-err}
+\|E^{(k)}(\cdot;\Lambda_1,\dots,\Lambda_k)\|_{L^1(B_{m-k}(\boldsymbol{\Lambda}_{>k}))}
+\le C_k\,(1 + \Lambda_1)^{D_k} \sum_{r=1}^{k} e^{-c_r(\Lambda_r - \Lambda_{r+1})}.
+\end{equation}
+Furthermore, if $F \in \mathcal{F}_d\Rsv(\M_{0,m+3})$, then every $g_{\mathbf{j}}^{(k)} \in \mathcal{F}_{d + k - |\mathbf{j}|}\Rsv(\M_{0,m-k+3})$ (and is pure of homogeneous weight $d + k - |\mathbf{j}|$ whenever $F \in \Hsv_{\C}$ is pure of weight $d$). Recombining the finite $T$-sum at $k = m$ ($B_0 = \{\mathrm{pt}\}$) yields $\pi^{-W(K)} I(B_K;\boldsymbol{\Lambda}) = \widetilde{P}_K(\boldsymbol{\Lambda};T) + O\bigl((T^M+T^{-M})(1+\Lambda_1)^{D_m}\sum_{r=1}^m e^{-c_r(\Lambda_r-\Lambda_{r+1})}\bigr)$ with $\widetilde{P}_K \in \Q(i)[\zeta^{\mathrm{sv}}][T^{\pm 1},\Lambda_1,\dots,\Lambda_m]$.
+\end{theorem}
+
+\begin{proof}
+We induct on $k = 0, 1, \dots, m$. For $k = 0$, every edge factor $\pi^{-W_e}G_{a_e,b_e}^{\mathrm{cusp}}(w_{i_e}/w_{j_e};T)$ lies in $\Rsv(\M_{0,m+3})[T^{\pm 1}]$ (preserving exact weight homogeneity for all-mixed edges) by Theorem~\ref{thm:universal-prop} and the scaling pullback Lemma~\ref{lem:fib-compat}(2); hence $J_0 = F \in \Rsv(\M_{0,m+3}) \cap L^1(B_m)$ by Lemma~\ref{lem:L1} (applied to each individual $T$-coefficient, which satisfies the same collision envelope as $G_{a,b}^{\mathrm{cusp}}$), with $E^{(0)} \equiv 0$. Assume~\eqref{eq:Hk}--\eqref{eq:Hk-err} hold for $k-1$ ($1 \le k \le m$).
+
+Integrating~\eqref{eq:Hk} at $k-1$ over $w_k \in \{e^{-\Lambda_k} < |w_k| < e^{\Lambda_k}\}$ for $\mathbf{w}^{(k)} \in B_{m-k}(\boldsymbol{\Lambda}_{>k})$, Fubini's theorem and~\eqref{eq:Hk-err} at $k-1$ bound the integrated previous remainder immediately:
+\begin{equation}\label{eq:prev-err}
+\left\|\int_{|\ln|w_k||<\Lambda_k} E^{(k-1)}(w_k,\cdot;\Lambda_1,\dots,\Lambda_{k-1})\,d\mu(w_k)\right\|_{L^1(B_{m-k})}
+\le C_{k-1}(1+\Lambda_1)^{D_{k-1}}\sum_{r=1}^{k-1} e^{-c_r(\Lambda_r-\Lambda_{r+1})}.
+\end{equation}
+It remains to integrate $g_{\mathbf{j}}^{(k-1)}(w_k,\mathbf{w}^{(k)})$ over $|\ln|w_k|| < \Lambda_k$ for each $\mathbf{j} \in \mathcal{J}_{k-1}$. Set $d_0 := 0$ when $k=1$ (empty outer grid) and $d_0 := \max_{\mathbf{j}\in\mathcal{J}_{k-1}}\max_r j_r$ for $k \ge 2$, with $M := 4(d_0+2)$.
+
+\emph{Step A (Dyadic-shell Vandermonde extraction and Fatou polynomial-growth bound).} For each $s \ge 0$, define the overlapping dyadic shell $S_s := [R_s, 3R_s]$ with $R_s := 2^s \Lambda_k$. On $S_s$, fix constant dummy outer scales $\widetilde{\Lambda}_r^{(s)}(\mathbf{a}) := a_r M^{k-r}(3R_s)$ ($1 \le r \le k-1$) for multipliers $\mathbf{a} = (a_1,\dots,a_{k-1}) \in \{1,2,\dots,d_0+1\}^{k-1}$ (for $k=1$, take the singleton trivial sum $g^{(0)} = J_0$). Then $\widetilde{\Lambda}_r^{(s)} - \widetilde{\Lambda}_{r+1}^{(s)} \ge 9 R_s$ and $\widetilde{\Lambda}_{k-1}^{(s)} - 3R_s \ge 9 R_s$ uniformly across $S_s$. Inverting the fixed $(d_0+1)^{k-1}\times(d_0+1)^{k-1}$ Vandermonde matrix in $\mathbf{a}$ yields
+\begin{equation}\label{eq:vand-shell}
+g_{\mathbf{j}}^{(k-1)}(w_k,\mathbf{w}^{(k)}) = (3R_s)^{-|\mathbf{j}|}\sum_{\mathbf{a}} \alpha_{\mathbf{j},\mathbf{a}}\,\Bigl[J_{k-1}\bigl(w_k,\mathbf{w}^{(k)};\widetilde{\boldsymbol{\Lambda}}^{(s)}(\mathbf{a})\bigr) - E^{(k-1)}\bigl(w_k,\mathbf{w}^{(k)};\widetilde{\boldsymbol{\Lambda}}^{(s)}(\mathbf{a})\bigr)\Bigr],
+\end{equation}
+with fixed constants $\alpha_{\mathbf{j},\mathbf{a}}$ independent of $s, R_s, \boldsymbol{\Lambda}$. Integrating~\eqref{eq:vand-shell} over $\{|\ln|w_k|| \le 3R_s\} \times B_{m-k}$ and applying Lemma~\ref{lem:L1} to $J_{k-1}$ and~\eqref{eq:Hk-err} to $E^{(k-1)}$ gives $\|g_{\mathbf{j}}^{(k-1)}\|_{L^1(B_{m-k+1}(3R_s,\boldsymbol{\Lambda}_{>k}))} \le C'(1+R_s)^{D'}$. Hence $\int_{B_{m-k}}\bigl(\int_{\Lambda_k}^\infty (1+r)^{-D'-2}|\operatorname{Avg}_{\theta_k} g_{\mathbf{j}}^{(k-1)}(e^{\pm r+i\theta_k},\mathbf{w}^{(k)})|\,dr\bigr)\,d\mu(\mathbf{w}^{(k)}) < \infty$ by Tonelli's theorem. Since $g_{\mathbf{j}}^{(k-1)} \in \Rsv(\M_{0,m-k+4})$ admits convergent Laurent--log expansions for $r > R_*(\mathbf{w}^{(k)})$, any nonzero exponentially growing diagonal mode on a set of positive measure would contradict this finite integral (by Fatou's lemma). Thus Lemma~\ref{lem:lemmaA-alg} applies for a.e.\ $\mathbf{w}^{(k)} \in B_{m-k}$, giving $\sum_{j_k=0}^{K_k} g_{(\mathbf{j},j_k)}^{(k)}(\mathbf{w}^{(k)})\Lambda_k^{j_k} + E_{\mathbf{j}}^{(k)}(\mathbf{w}^{(k)};\Lambda_k)$ with $g_{(\mathbf{j},j_k)}^{(k)} \in \Rsv(\M_{0,m-k+3})$ (preserving the stated weight filtration/purity) and exact tail identity~\eqref{eq:tail-deriv}.
+
+\emph{Step B (Real-line Cantor-window separation on $S_s$).} Fix $\mathbf{a}$ and $s \ge 0$, and consider $\operatorname{Avg}_{\theta_k} J_{k-1}(e^{\pm r+i\theta_k},\mathbf{w}^{(k)};\widetilde{\boldsymbol{\Lambda}}^{(s)}(\mathbf{a}))$ for $r \in S_s = [R_s, 3R_s]$. (For $k = 1$, there are no $(t_1,\dots,t_{k-1})$ variables, and the polynomial-plus-exponential representation below follows directly from Theorem~\ref{thm:universal-prop}'s large-$|w|^{\pm 1}$ bound on $F_K$ with $c_1 := \frac{7}{36} 3^{-2}$.) For $k \ge 2$, set $\delta_s := (R_s - \Lambda_{k+1})/4 \ge 1$ and define the strictly increasing scale map $\rho_s(\alpha) := \delta_s \cdot 3^{2^k(\alpha - 1)}$ for $\alpha \in [0,1]$; any two distinct dyadic rationals of denominator $\le 2^{k-1}$ satisfy $\alpha' - \alpha \ge 2^{1-k}$, hence $\rho_s(\alpha') \ge 9\,\rho_s(\alpha)$. Partition the box $\prod_{j=1}^{k-1}[-\widetilde{\Lambda}_j^{(s)},\widetilde{\Lambda}_j^{(s)}] \subset \R^{k-1}$ of $(t_1,\dots,t_{k-1})$ using a depth-$(k-1)$ midpoint-window tree initialized with anchor $0$ (holding $A_0 = \{0,k+1,\dots,m\}$ inside $|t|<\Lambda_{k+1}$), anchor $k$ at $t_k = \pm r$ (satisfying $|t_k| - \Lambda_{k+1} \ge 4\delta_s$), and exponent window $[0, 1]$: processing $u = k-1, \dots, 1$ with midpoint $\mu = (\alpha_{\mathrm{low}}+\alpha_{\mathrm{high}})/2$, split $[-\widetilde{\Lambda}_u^{(s)},\widetilde{\Lambda}_u^{(s)}]$ into the pairwise-disjoint balls $\{|t_u| < \Lambda_{k+1}+\rho_s(\mu)\}$ (joining $0$), $\{|t_u - t_{a_\beta}| < \rho_s(\mu)\}$ (joining $a_\beta \neq 0$, never clipped by $\pm\widetilde{\Lambda}_u^{(s)}$ since $u < a_\beta \implies |t_{a_\beta}|+\rho_s(\mu) \le \widetilde{\Lambda}_{a_\beta}^{(s)} + R_s < \widetilde{\Lambda}_u^{(s)}$), and the escape complement (creating a new anchor $a_{C+1}=u$), updating the window to $(\mu,\alpha_{\mathrm{high}})$ on join branches and $(\alpha_{\mathrm{low}},\mu)$ on the escape branch. Since $\rho_s(\alpha_{\mathrm{high}}) \ge 9\rho_s(\mu) \ge 81\rho_s(\alpha_{\mathrm{low}})$ and $4\delta_s > 2\rho_s(\mu)$, all join balls are strictly disjoint and every leaf stratum $\Pi'$ satisfies:
+\begin{itemize}
+\item Further split the escaped-anchor polytope into the finitely many linear ordering chambers of the anchors $\{0, \pm r, t_{a_3}, \dots, t_{a_C}\}$ on $\R$; on each chamber, every inter-component edge has fixed sign $\operatorname{sgn}(t_i - t_j)$ and separation $|t_i - t_j| \ge \rho_s(\alpha_{\min}) - 2\rho_s(\alpha_{\max}) \ge \frac{7}{9}\delta_s 3^{-2^k} =: \eta_s$. If $\eta_s \ge 1$, Theorem~\ref{thm:universal-prop} replaces every inter-component edge by a single smooth polynomial in $(r, \{t_{a_\beta}\}, \{s_v\})$ plus an error bounded uniformly by $C(1+R_s)^W e^{-\eta_s}$. If $\eta_s < 1$, then $c_k(R_s - \Lambda_{k+1}) = 4 c_k \delta_s \le 1$, so $e^{-c_k(R_s - \Lambda_{k+1})} \ge e^{-1}$ is bounded below by a fixed positive constant, and setting $P_{\mathbf{j},\pm}^{(s)} \equiv 0$ satisfies~\eqref{eq:shell-rem} directly by Lemma~\ref{lem:L1}'s polynomial $L^1$ bound.
+\item \emph{Tight-path difference-constraint forest (constant combinatorial type on $S_s$).} On each chamber with $\eta_s \ge 1$, every defining inequality for the escaped anchors $(t_{a_3},\dots,t_{a_C})$ is a difference constraint $t_{a_\alpha} - t_{a_\beta} \ge b_{\alpha\beta}$ between anchors and the pins $\{0, \pm r, \pm\widetilde{\Lambda}_u^{(s)}\}$, where each escape birth radius $b_j = \rho_s(\mu_j)$ satisfies $b_1 \le \delta_s/9$ (every depth-$(k-1)$ interior dyadic has $\alpha \le 1 - 2^{-(k-1)}$, giving $2^k(\alpha-1) \le -2$) and $b_{j+1} \le b_j/9$ strictly. Any candidate combinatorial wall across $r \in S_s = [R_s, 3R_s]$ requires a polytope vertex---formed by a forest of tight equalities rooted at pins---to satisfy an additional pin-to-pin tight chain connecting two distinct pins (pin-free cycles give $r$-independent constants). Along any simple tight chain between $0$ and $\pm r$ (or to a dummy boundary $\pm\widetilde{\Lambda}_u^{(s)}$), the zero pin contributes at most one $\Lambda_{k+1}$ offset and each birth radius $b_j$ can appear on at most two incident edges, so accumulated birth-radius offsets total at most $2\sum_j b_j \le \frac{2}{9}\cdot\frac{9}{8}\delta_s = \frac{1}{4}\delta_s$. Since $|0 - (\pm r)| - \Lambda_{k+1} = r - \Lambda_{k+1} \ge 4\delta_s > \frac{1}{4}\delta_s$ and all dummy endpoints $\pm\widetilde{\Lambda}_u^{(s)}$ differ from each other and from $3R_s$ by at least $9R_s \ge 36\delta_s > \frac{1}{4}\delta_s$, no pin-to-pin wall occurs anywhere on $S_s$. Hence every chamber has strictly constant combinatorial type across $S_s$, and triangulating into simplices with affine-in-$r$ vertices yields a pure polynomial $P_{\mathbf{j},\pm}^{(s)}(r;\mathbf{w}^{(k)})$ in $r$ of fixed degree $\le D_0(\Gamma|_K,Q)$ (every component not containing $A_0$ decouples from $\theta_k,\mathbf{w}^{(k)}$ via $u_v = w_v/w_{a_\beta}$).
+\item Combining the inter-component $O(e^{-\eta_s})$ errors (integrated via Lemma~\ref{lem:L1}) with the $E^{(k-1)}$ shell integral from~\eqref{eq:vand-shell} (bounded by $C''(1+R_s)^{D''} e^{-9 c_{k-1} R_s}$ via~\eqref{eq:Hk-err}) gives
+\begin{equation}\label{eq:shell-rem}
+\int_{R_s}^{3R_s}\bigl\|\operatorname{Avg}_{\theta_k} g_{\mathbf{j}}^{(k-1)}(e^{\pm r+i\theta_k},\cdot) - P_{\mathbf{j},\pm}^{(s)}(r;\cdot)\bigr\|_{L^1(B_{m-k})}\,dr
+\le \widetilde{C}(1+R_s)^{\widetilde{D}} e^{-c_k(R_s - \Lambda_{k+1})},
+\end{equation}
+with $c_1 := \frac{7}{36}3^{-2}$ and $c_k := \min\bigl(c_{k-1},\; \frac{7}{36} 3^{-2^k}\bigr) > 0$ for $k \ge 2$.
+\end{itemize}
+
+\emph{Step C (Polynomial matching across overlaps, Tonelli a.e.\ identification, and $s$-summation).} On each overlap $S_s \cap S_{s+1} = [2R_s, 3R_s]$, the triangle inequality applied to~\eqref{eq:shell-rem} gives $\|P_{\mathbf{j},\pm}^{(s)} - P_{\mathbf{j},\pm}^{(s+1)}\|_{L^1([2R_s,3R_s]\times B_{m-k})} \le 2\widetilde{C}(1+2R_s)^{\widetilde{D}} e^{-c_k(R_s-\Lambda_{k+1})}$. Rescaling $r \mapsto r/R_s$ and applying equivalence of norms on fixed-degree ($\le D_0$) scalar polynomials pointwise in $\mathbf{w}^{(k)}$ before integrating over $B_{m-k}$, every $r^p$-coefficient of $P_{\mathbf{j},\pm}^{(s)} - P_{\mathbf{j},\pm}^{(s+1)}$ has $L^1(B_{m-k})$ norm $O((1+R_s)^{\widetilde{D}} e^{-c_k(R_s-\Lambda_{k+1})})$. Because $R_q - \Lambda_{k+1} = (R_s - \Lambda_{k+1}) + (2^{q-s}-1)R_s$ for all $q \ge s$ ($R_s \ge \Lambda_k \ge 4$), summing the telescoping series over $q \ge s$ proves that $P_{\mathbf{j},\pm}^{(s)}$ converges in $L^1(B_{m-k})$ as $s\to\infty$ to a unique polynomial $Q_{\mathbf{j},\pm}(r;\mathbf{w}^{(k)})$ with $\|P_{\mathbf{j},\pm}^{(s)} - Q_{\mathbf{j},\pm}\|_{L^1([R_s,2R_s]\times B_{m-k})} \le C^*(1+R_s)^{D^*} e^{-c_k(R_s-\Lambda_{k+1})}$. Summing~\eqref{eq:shell-rem} plus $\|P_{\mathbf{j},\pm}^{(s)} - Q_{\mathbf{j},\pm}\|_{L^1}$ over $s \ge 0$ and applying Tonelli's theorem gives $\int_{\Lambda_k}^\infty |\operatorname{Avg}_{\theta_k} g_{\mathbf{j}}^{(k-1)}(e^{\pm r+i\theta_k},\mathbf{w}^{(k)}) - Q_{\mathbf{j},\pm}(r;\mathbf{w}^{(k)})|\,dr < \infty$ for a.e.\ $\mathbf{w}^{(k)} \in B_{m-k}$. Because no nonzero polynomial has finite $L^1$ integral on $[\Lambda_k,\infty)$, comparing with~\eqref{eq:tail-deriv} identifies $Q_{\mathbf{j},+}(r;\mathbf{w}^{(k)}) + Q_{\mathbf{j},-}(r;\mathbf{w}^{(k)}) = \sum_{j_k=1}^{K_k} j_k g_{(\mathbf{j},j_k)}^{(k)}(\mathbf{w}^{(k)}) r^{j_k-1}$ for a.e.\ $\mathbf{w}^{(k)}$ (and subtracting the integrable tail and positive-degree terms from the finite integral $I(\mathbf{w}^{(k)};\Lambda_k)$ recovers $g_{(\mathbf{j},0)}^{(k)} \in L^1(B_{m-k})$). Substituting into~\eqref{eq:tail-deriv} and summing over $s \ge 0$ ($R_s = 2^s\Lambda_k$) gives
+\[
+\|E_{\mathbf{j}}^{(k)}(\cdot;\Lambda_k)\|_{L^1(B_{m-k})}
+\le \sum_{s=0}^{\infty}\int_{2^s\Lambda_k}^{2^{s+1}\Lambda_k}\bigl\|\operatorname{Avg}_{\theta_k} g_{\mathbf{j}}^{(k-1)} - Q_{\mathbf{j}}\bigr\|_{L^1(B_{m-k})}\,dr
+\le C_k'(1+\Lambda_k)^{D_k'} e^{-c_k(\Lambda_k-\Lambda_{k+1})}.
+\]
+Combining with~\eqref{eq:prev-err} proves~\eqref{eq:Hk-err} at step $k$; applying Step~A at $k$ gives $g_{(\mathbf{j},j_k)}^{(k)} \in L^1(B_{m-k})$, closing the induction.
+\end{proof}
+
+\section{Bell-Number Partition and Proof of the Main Theorem}\label{sec:main}
+
+\subsection{The Cantor-Window Bell-Number Partition}\label{subsec:bell}
+Identify $S^1_u \cong [-T, T]/(-T \sim T)$ via $t_k = 2T u_k$ ($t_0 := 0$) with circular distance $d(t_i,t_j) := \min(|t_i-t_j|, 2T-|t_i-t_j|) \in [0,T]$. Let $\Pi_N$ denote the set of all set partitions $\Pi = \{K_1,\dots,K_C\}$ of $\{0,1,\dots,N-1\}$, of cardinality $|\Pi_N| = \Bell_N$ (the $N$-th Bell number: $\Bell_2=2, \Bell_3=5, \Bell_4=15, \Bell_5=52, \dots$).
+
+\begin{lemma}[Lemma~B: Exact Bell-Number Staggered Cluster Partition]\label{lem:lemmaB}
+For every $N \ge 2$ and sufficiently large $T$, there exists an explicit disjoint partition
+\begin{equation}\label{eq:bell-partition}
+(T^2)^{N-1} = \bigsqcup_{\Pi \in \Pi_N} R_\Pi(\boldsymbol{\Lambda}),
+\end{equation}
+using a finite set of dyadic staggered scales $\Lambda_j = c_j T^{\alpha_j}$ ($1 \le j \le M$, $0 < \alpha_j < 1$, pairwise distinct exponents $\alpha_j$, one independent multiplier $c_j \in (\frac{1}{2},2)$ per distinct scale $\alpha_j$), such that at every leaf stratum $R_\Pi$ with partition $\Pi = \{K_1,\dots,K_C\}$:
+\begin{enumerate}
+\item Each cluster $K_\alpha$ has a designated anchor $a_\alpha \in K_\alpha$ ($a_1 = 0$) whose non-anchor vertices $v \in K_\alpha \setminus \{a_\alpha\}$ have unique short signed circular displacement $s_v \in (-T, T)$ satisfying $t_v \equiv t_{a_\alpha} + s_v \pmod{2T}$ and ranging over a \emph{strictly staggered box} $|s_v| < c_{\alpha_v} T^{\alpha_v}$ ($\alpha_v$ pairwise distinct, all $\le r_{\max}(\Pi)$).
+\item Every pair of distinct anchors satisfies $d(t_{a_\alpha}, t_{a_\beta}) \ge c_{\alpha_{\alpha\beta}} T^{\alpha_{\alpha\beta}}$ (all $\alpha_{\alpha\beta} \ge R_{\min}(\Pi)$), with the \emph{Cantor-window gap} $r_{\max}(\Pi) < R_{\min}(\Pi)$ holding strictly.
+\item Every inter-cluster edge $e = (i,j)$ ($i \in K_\alpha, j \in K_\beta$, $\alpha \neq \beta$) satisfies $d(t_i,t_j) \ge c' T^{R_{\min}(\Pi)} \gg 1$, so its $m \neq 0$ mode is $O(e^{-c' T^{R_{\min}(\Pi)}})$, and on each of the $(C-1)!$ cyclic anchor orderings on $S^1$ its zero-mode $G_e^{(0)}$ never crosses the $u \equiv 0 \pmod{1}$ kink.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Set base exponents $\beta_j := (N-j)/N$ ($1 \le j \le N-1$), defining the single-cluster staggered box $B_N := \{|t_j| < c_j T^{\beta_j}\;\forall j\}$ ($\Pi = \{\{0,\dots,N-1\}\}$) and $N-1$ disjoint outer layers $R_k := \{|t_k| \ge c_k T^{\beta_k},\; |t_j| < c_j T^{\beta_j}\;\forall j > k\}$ ($1 \le k \le N-1$). Inside $R_k$, initialize clusters $K_1 = \{0, k+1, \dots, N-1\}$ (anchor $0$, inner radii $\le c_{k+1} T^{\beta_{k+1}}$) and $K_2 = \{k\}$ (anchor $k$, separation $\ge c_k T^{\beta_k}$), with open scale window $(r_{\mathrm{low}}, R_{\mathrm{high}}) := (\beta_{k+1}, \beta_k)$ ($\beta_N := 0$) and unconstrained vertices $U = (k-1, \dots, 1)$.
+
+Recursively for the first vertex $u \in U$, choose the midpoint $\mu := (r_{\mathrm{low}} + R_{\mathrm{high}})/2$ (sharing a single multiplier $c_\mu \in (\frac{1}{2},2)$ for all branches at exponent $\mu$) and split $S^1$ into $C+1$ strictly disjoint branches:
+\begin{itemize}
+\item \emph{Join $K_\alpha$ ($1 \le \alpha \le C$):} $d(t_u, t_{a_\alpha}) < c_\mu T^\mu$. Since $d(t_{a_\alpha}, t_{a_\beta}) \ge c' T^{R_{\mathrm{high}}} \gg 2 c_\mu T^\mu$, these $C$ balls are pairwise disjoint; $u$ joins $K_\alpha$ with scale $\mu > r_{\mathrm{low}}$ strictly outside all existing inner radii, recursing on $U\setminus\{u\}$ with upper window $(\mu, R_{\mathrm{high}})$.
+\item \emph{Escape:} $d(t_u, t_{a_\alpha}) \ge c_\mu T^\mu$ for all $\alpha$. Vertex $u$ becomes a new anchor $K_{C+1} = \{u\}$, separated from every existing vertex by $\ge c_\mu T^\mu - c'' T^{r_{\mathrm{low}}} \gg 1$, recursing on $U\setminus\{u\}$ with lower window $(r_{\mathrm{low}}, \mu)$.
+\end{itemize}
+Every leaf corresponds bijectively to a unique set partition $\Pi \in \Pi_N$ and preserves $r_{\max}(\Pi) < R_{\min}(\Pi)$. In particular, for $i \in K_\alpha, j \in K_\beta$ ($\alpha \neq \beta$), $d(t_i,t_j) \ge d(t_{a_\alpha}, t_{a_\beta}) - 2\max|s_v| \ge \frac{1}{2} c_{\alpha\beta} T^{R_{\min}(\Pi)}$, and $(t_{a_\alpha}-t_{a_\beta}+s_i-s_j)/(2T)$ never crosses $0$ or $1$ on any cyclic chamber of anchors, proving~(1)--(3).
+\end{proof}
+
+\begin{example}[Explicit $N=3$ ($\Bell_3 = 5$) and $N=4$ ($\Bell_4 = 15$) Partitions]\label{ex:bell-tables}
+For $N=3$ with scales $\Lambda_3 \ll \Lambda_2 \ll \Lambda_1 \ll T$ (exponents $\frac{1}{6}, \frac{1}{3}, \frac{2}{3}$), Lemma~\ref{lem:lemmaB} produces $\Bell_3 = 5$ disjoint strata:
+$B_3 = \{|t_1|<\Lambda_1,\, |t_2|<\Lambda_2\}$;
+$R_1 = \{|t_1|\ge\Lambda_1,\, |t_2|<\Lambda_2\}$;
+$R_2^{(01)} = \{|t_2|\ge\Lambda_2,\, |t_1|<\Lambda_3\}$;
+$R_2^{(12)} = \{|t_2|\ge\Lambda_2,\, d(t_1,t_2)<\Lambda_3\}$; and
+$R_2^{\mathrm{poly}} = \{|t_2|\ge\Lambda_2,\, |t_1|\ge\Lambda_3,\, d(t_1,t_2)\ge\Lambda_3\}$.
+Table~\ref{tab:v4-bell} records all $\Bell_4 = 15$ strata at $N = 4$ along with their open Cantor-window gaps $(r_{\max}, R_{\min})$.
+\end{example}
+
+\begin{table}[ht]
+\centering
+\caption{Complete $N=4$ Cantor-window partition ($\Bell_4 = 15$ strata, $7$ distinct scales, one shared multiplier $c_\mu$ per scale $\mu$) from Lemma~\ref{lem:lemmaB}.}
+\label{tab:v4-bell}
+\scriptsize
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Stratum $\Pi$} & \textbf{Clusters $\{a_\alpha, v:\text{scale}\}$} & \textbf{Window $(r_{\max}, R_{\min})$} & \textbf{Inter-Anchor Constraints} \\
+\midrule
+$B_4$ & $\{0,\, 1{:}T^{3/4},\, 2{:}T^{1/2},\, 3{:}T^{1/4}\}$ & $(3/4,\, 1)$ & $\emptyset$ ($C=1$) \\
+$R_1$ & $\{0,\, 2{:}T^{1/2},\, 3{:}T^{1/4}\},\, \{1\}$ & $(1/2,\, 3/4)$ & $d(1,0)\ge c_1 T^{3/4}$ \\
+$R_2^{J1\to 0}$ & $\{0,\, 1{:}T^{3/8},\, 3{:}T^{1/4}\},\, \{2\}$ & $(3/8,\, 1/2)$ & $d(2,0)\ge c_2 T^{1/2}$ \\
+$R_2^{J1\to 2}$ & $\{0,\, 3{:}T^{1/4}\},\, \{2,\, 1{:}T^{3/8}\}$ & $(3/8,\, 1/2)$ & $d(2,0)\ge c_2 T^{1/2}$ \\
+$R_2^{E1}$ & $\{0,\, 3{:}T^{1/4}\},\, \{2\},\, \{1\}$ & $(1/4,\, 3/8)$ & $d(2,0)\ge c_2 T^{1/2};\, d(1,\{0,2\})\ge c' T^{3/8}$ \\
+$R_3^{J2\to 0, J1\to 0}$ & $\{0,\, 1{:}T^{3/16},\, 2{:}T^{1/8}\},\, \{3\}$ & $(3/16,\, 1/4)$ & $d(3,0)\ge c_3 T^{1/4}$ \\
+$R_3^{J2\to 0, J1\to 3}$ & $\{0,\, 2{:}T^{1/8}\},\, \{3,\, 1{:}T^{3/16}\}$ & $(3/16,\, 1/4)$ & $d(3,0)\ge c_3 T^{1/4}$ \\
+$R_3^{J2\to 0, E1}$ & $\{0,\, 2{:}T^{1/8}\},\, \{3\},\, \{1\}$ & $(1/8,\, 3/16)$ & $d(3,0)\ge c_3 T^{1/4};\, d(1,\{0,3\})\ge c' T^{3/16}$ \\
+$R_3^{J2\to 3, J1\to 0}$ & $\{0,\, 1{:}T^{3/16}\},\, \{3,\, 2{:}T^{1/8}\}$ & $(3/16,\, 1/4)$ & $d(3,0)\ge c_3 T^{1/4}$ \\
+$R_3^{J2\to 3, J1\to 3}$ & $\{0\},\, \{3,\, 1{:}T^{3/16},\, 2{:}T^{1/8}\}$ & $(3/16,\, 1/4)$ & $d(3,0)\ge c_3 T^{1/4}$ \\
+$R_3^{J2\to 3, E1}$ & $\{0\},\, \{3,\, 2{:}T^{1/8}\},\, \{1\}$ & $(1/8,\, 3/16)$ & $d(3,0)\ge c_3 T^{1/4};\, d(1,\{0,3\})\ge c' T^{3/16}$ \\
+$R_3^{E2, J1\to 0}$ & $\{0,\, 1{:}T^{1/16}\},\, \{3\},\, \{2\}$ & $(1/16,\, 1/8)$ & $d(3,0)\ge c_3 T^{1/4};\, d(2,\{0,3\})\ge c'' T^{1/8}$ \\
+$R_3^{E2, J1\to 3}$ & $\{0\},\, \{3,\, 1{:}T^{1/16}\},\, \{2\}$ & $(1/16,\, 1/8)$ & $d(3,0)\ge c_3 T^{1/4};\, d(2,\{0,3\})\ge c'' T^{1/8}$ \\
+$R_3^{E2, J1\to 2}$ & $\{0\},\, \{3\},\, \{2,\, 1{:}T^{1/16}\}$ & $(1/16,\, 1/8)$ & $d(3,0)\ge c_3 T^{1/4};\, d(2,\{0,3\})\ge c'' T^{1/8}$ \\
+$R_3^{E2, E1}$ & $\{0\},\, \{3\},\, \{2\},\, \{1\}$ & $(0,\, 1/16)$ & $d(3,0)\ge c_3 T^{1/4};\, d(2,\{0,3\})\ge c'' T^{1/8};\, d(1,\{0,2,3\})\ge c''' T^{1/16}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Proof of the Main All-Graph Theorem}\label{subsec:main-proof}
+\begin{theorem}[All-Graph Zerbini Conjecture for the Strict Power-Counting Class]\label{thm:main}
+For every balanced genus-one Modular Graph Form $C_\Gamma(\tau)$ in the strict power-counting class~\eqref{eq:abs-conv} on any connected loopless multigraph $\Gamma = (V,E)$ ($N := |V| \ge 2$, $\sum_{e\in E} a_e = \sum_{e\in E} b_e = A$), there exists a finite Laurent polynomial $L(C_\Gamma;T) \in \Q[\zeta^{\mathrm{sv}}][T^{\pm 1}]$ (independent of $x = \Repart\tau$, with zero $\zeta(2)$ contamination) and constants $c_1, \delta > 0$ such that
+\[
+C_\Gamma(x+iy) = L(C_\Gamma; T) + O\bigl(e^{-c_1 T^\delta}\bigr) \qquad (T := \pi y \to \infty,\text{ uniformly in } x \in \R).
+\]
+\end{theorem}
+\begin{proof}
+Fix arbitrary $\tau = x + iy \in \HH$ ($T := \pi y$). Apply Lemma~\ref{lem:lemmaB} to decompose
+\[
+C_\Gamma(x+iy) = \sum_{\Pi \in \Pi_N} I(R_\Pi; x, T, \boldsymbol{\Lambda}), \qquad \Lambda_j = c_j T^{\alpha_j}.
+\]
+Fix a stratum $\Pi = \{K_1,\dots,K_C\} \in \Pi_N$ and carry out four reductions uniformly for $x \in \R$ and $(c_1,\dots,c_M) \in (\frac{1}{2},2)^M$:
+\begin{enumerate}
+\item \emph{Clusterwise real lifts, normalized Jacobian, propagator replacement, and $x$-shear invariance.} On $R_\Pi$, cut the circle $S^1_u$ at the distinguished anchor $a_1 = 0$ and choose a real representative $t_{a_\alpha} \in [0, 2T)$ for each remaining anchor $a_\alpha$ ($2 \le \alpha \le C$, $t_{a_1} := 0$). Lift every cluster member $v \in K_\alpha$ to $\widehat{t}_v := t_{a_\alpha} + s_v \in \R$, where $s_v \in (-c_{\alpha_v}T^{\alpha_v}, c_{\alpha_v}T^{\alpha_v})$ is the unique short signed circular displacement from $t_{a_\alpha}$ ($s_{a_\alpha} := 0$). Set $\widehat{u}_v := \widehat{t}_v / (2T)$ (so $\widehat{u}_v - u_v \in \Z$ identically, even when $K_\alpha$ straddles the cut $t = 0 \equiv 2T$), define the clusterwise lifted shear $\widehat{v}_v := v_v + x \widehat{u}_v \pmod{1}$ and relative cluster angles $\tilde{v}_v := \widehat{v}_v - \widehat{v}_{a_\alpha} \pmod{1}$ ($v \in K_\alpha\setminus\{a_\alpha\}$), and set $\widehat{w}_v := e^{-\widehat{t}_v + 2\pi i \widehat{v}_v}$ and $\tilde{w}_v := \widehat{w}_v/\widehat{w}_{a_\alpha} = e^{-s_v + 2\pi i \tilde{v}_v}$. Because anchor subtraction and angular shear are unit-determinant triangular maps while $u_v \mapsto t_v = 2T u_v$ scales by $2T$, the exact measure transformation is
+\[
+\prod_{v=1}^{N-1} du_v\,dv_v = (2T)^{-(N-1)}\prod_{\alpha=2}^{C} dt_{a_\alpha}\,d\widehat{v}_{a_\alpha} \prod_{\alpha=1}^{C}\prod_{v\in K_\alpha\setminus\{a_\alpha\}} ds_v\,d\tilde{v}_v = \prod_{\alpha=2}^{C}\frac{dt_{a_\alpha}\,d\widehat{v}_{a_\alpha}}{2T} \prod_{\alpha=1}^{C}\prod_{v\in K_\alpha\setminus\{a_\alpha\}} \frac{d\mu(\tilde{w}_v)}{2T}.
+\]
+Because $G_{a,b}(z;\tau)$ is $\Lambda$-periodic ($z_i - z_j \equiv (\widehat{u}_i - \widehat{u}_j)\tau + (v_i - v_j) \pmod{\Lambda}$) and $|\widehat{t}_i - \widehat{t}_j| = |s_i - s_j| < 2c T^{r_{\max}(\Pi)} \ll T$ for every intra-cluster edge $e = (i,j)$ inside $K_\alpha$, the exact torus difference satisfies $w^{(x)}(z_i - z_j) = e^{-(\widehat{t}_i - \widehat{t}_j) + 2\pi i(\widehat{v}_i - \widehat{v}_j)} = \tilde{w}_i / \tilde{w}_j$ \emph{identically across all of $R_\Pi$, including the seam}. By Theorem~\ref{thm:universal-prop}, every intra-cluster edge equals $G_{a_e,b_e}^{\mathrm{cusp}}(\tilde{w}_i/\tilde{w}_j;T) + O(e^{-(2T - 2c T^{r_{\max}})})$ uniformly in $x \in \R$. Meanwhile, by Lemma~\ref{lem:lemmaB}(3) and the full image-sum estimate of~\eqref{eq:prop-def} on $d(t_i,t_j) \in [c' T^{R_{\min}(\Pi)}, T]$, every inter-cluster edge $e = (i,j)$ ($i \in K_\alpha, j \in K_\beta$, $\alpha \neq \beta$) equals its $x$-independent zero-mode $G_e^{(0)} \in \pi^{a_e+b_e}\Q(i)[T^{\pm 1}, t_{a_\alpha}, t_{a_\beta}, s_i, s_j]$ plus an error bounded uniformly by $O(T^W e^{-c' T^{R_{\min}(\Pi)}})$ on each of the $(C-1)!$ connected linear chambers $0 < t_{a_{\pi(2)}} < \dots < t_{a_{\pi(C)}} < 2T$ (with zero $v$-dependence and a single smooth polynomial branch per chamber, including for $G_{1,0}^{(0)}(u) = 2\pi i B_1(\{u\})$). Since Lemma~\ref{lem:L1} bounds every sub-product $L^1$ norm on $R_\Pi$ by $O(T^{D_\Gamma})$, all cross-term replacement errors integrate to $O(e^{-c'' T^{R_{\min}(\Pi)}})$ uniformly for $x \in \R$ and $(c_1,\dots,c_M) \in (\frac{1}{2},2)^M$, proving $I(R_\Pi; x, T, \boldsymbol{\Lambda}) = I(R_\Pi; 0, T, \boldsymbol{\Lambda}) + O(e^{-c'' T^{R_{\min}(\Pi)}})$ uniformly in $x \in \R$.
+\item \emph{Anchor polytope integration.} On each of the $(C-1)!$ linear ordering chambers $0 < t_{a_{\pi(2)}} < \dots < t_{a_{\pi(C)}} < 2T$, every anchor constraint is a linear inequality in $(t_{a_2},\dots,t_{a_C})$ with right-hand sides in $\Q[T,\Lambda_1,\dots,\Lambda_M]$; since all exponents $\alpha_j \in (0,1)$ are strictly distinct, grouping equal scale variables shows that the highest nonzero exponent fixes every candidate vertex slack sign uniformly across $(c_1,\dots,c_M) \in (\frac{1}{2},2)^M$ for all sufficiently large $T$. Anchor angles integrate trivially ($\int_0^1 d\widehat{v}_{a_\alpha}=1$), and integrating $\prod_{\alpha=2}^C \frac{dt_{a_\alpha}}{2T}$ over the chamber polytope $P_\Pi(\boldsymbol{\Lambda})$ yields a single polynomial $Q_\Pi(\{s_v\}; T, \boldsymbol{\Lambda}) \in \pi^{W_{\mathrm{inter}}}\Q(i)[T^{\pm 1}, \boldsymbol{\Lambda}, \{s_v\}]$ ($s_v = -\ln|\tilde{w}_v|$).
+\item \emph{Cluster factorization via Theorem~\ref{thm:hereditary}.} Expanding $Q_\Pi$ into monomials in $\ln|\widehat{w}_v/\widehat{w}_{a_\alpha}|$ decomposes the remaining integral into a finite sum of products of staggered-box integrals on $K_1,\dots,K_C$ in the relative variables $\tilde{w}_v := \widehat{w}_v/\widehat{w}_{a_\alpha}$ ($v \in K_\alpha\setminus\{a_\alpha\}$). Because $\Lambda_r - \Lambda_{r+1} \ge c''' T^{\alpha_r}$ inside every $K_\alpha$, Theorem~\ref{thm:hereditary} evaluates each cluster integral into $\pi^{W(K_\alpha)}\Q(i)[\zeta^{\mathrm{sv}}][T^{\pm 1}, \boldsymbol{\Lambda}]$ up to $O(e^{-c_0 T^\delta})$.
+\item \emph{Cancellation of $\pi$ and $\boldsymbol{\Lambda}$-monomials.} Multiplying by $(y/\pi)^A = T^A \pi^{-2A}$ cancels $\pi^{\sum(a_e+b_e)} = \pi^{2A}$ identically. Hence $I(R_\Pi; x, T, \boldsymbol{\Lambda}) = P_\Pi(T, \boldsymbol{\Lambda}) + O(e^{-c_1 T^\delta})$ with $P_\Pi \in \Q(i)[\zeta^{\mathrm{sv}}][T^{\pm 1}, \Lambda_1,\dots,\Lambda_M]$ independent of $x$ and uniform on $x \in \R$, $(c_1,\dots,c_M) \in (\frac{1}{2},2)^M$. Because $C_\Gamma(iy) = \sum_\Pi I(R_\Pi; 0, T, \boldsymbol{\Lambda})$ is identically independent of $(c_1,\dots,c_M)$, taking finite differences in each $c_j$ at $T \to \infty$ forces every non-constant monomial $\Lambda_1^{k_1}\cdots\Lambda_M^{k_M}$ to cancel identically in $\sum_\Pi P_\Pi$.
+\end{enumerate}
+Therefore $C_\Gamma(x+iy) = L(C_\Gamma;T) + O(e^{-c_1 T^\delta})$ uniformly in $x \in \R$, with $L(C_\Gamma;T) = \sum_{\Pi\in\Pi_N} P_\Pi(T,\mathbf{0}) \in \Q(i)[\zeta^{\mathrm{sv}}][T^{\pm 1}]$. Finally, by Lemma~\ref{lem:reality}, $C_\Gamma(iy) \in \R$, so every coefficient lies in $\R \cap \Q(i)[\zeta^{\mathrm{sv}}] = \Q[\zeta^{\mathrm{sv}}]$.
+\end{proof}
+
+\begin{remark}[Scope Boundary: Conditionally Convergent MGFs]\label{rem:cond-conv}
+Conditionally convergent graphs that fail the strict power-counting inequality~\eqref{eq:abs-conv}---whether via $2$-edge purely holomorphic/antiholomorphic bubbles (which depend on Eisenstein summation order and are classically treated via Holomorphic Subgraph Reduction~\cite{DHokerGreenVanhove2016}) or via mixed edge-disjoint spanning paths such as $K_4$ with $P_4^{\mathrm{hol}} \sqcup P_4^{\mathrm{anti}}$ ($W(K_4) = 6 = 2h(K_4)$, failing $L^1((T^2)^3)$ integrability)---require an explicit summation prescription and lie outside the scope of Theorem~\ref{thm:main}.
+\end{remark}
+
+
+\section{Structural Corollaries: Transcendental Weight and Motivic Lift}\label{sec:corollaries}
+For each integer $w \ge 0$, let $\Q[\zeta^{\mathrm{sv}}]_w$ denote the $\Q$-linear span of single-valued multiple zeta values of weight $w$ (the image under $\operatorname{per}$ of the weight-$w$ graded piece $\Q[\zeta^{\mathfrak{m},\mathrm{sv}}]_w$), and assign formal weight $\wt(\Q(i)) = 0$, $\wt(\pi) = \wt(T) = \wt(\Lambda_j) = \wt(\ln|w|) = 1$, and $\wt(P_m^{\Repart/\Impart}(w)) = m$.
+
+\begin{corollary}[Transcendental Weight Bound and All-Mixed Uniformity]\label{cor:weight}
+Let $C_\Gamma(\tau)$ be a balanced MGF of weight $(A,A)$ in the strict power-counting class~\eqref{eq:abs-conv} with cusp Laurent polynomial $L(C_\Gamma;T) = \sum_k c_k T^k$.
+\begin{enumerate}
+\item Every coefficient $c_k$ lies in the weight-filtered subspace
+\begin{equation}\label{eq:weight-bound}
+c_k \in \sum_{0 \le w \le A - k} \Q[\zeta^{\mathrm{sv}}]_w \qquad \bigl(\text{so there exists a motivic lift } c_k^{\mathfrak{m}} \in \bigoplus_{w \le A-k}\Q[\zeta^{\mathfrak{m},\mathrm{sv}}]_w\bigr).
+\end{equation}
+\item If $\Gamma$ is \emph{all-mixed} ($a_e \ge 1$ and $b_e \ge 1$ for every $e \in E$---a class containing all Modular Graph Functions of arbitrary $N \ge 2$), then every $c_k$ is pure of strictly uniform weight $A - k$:
+\begin{equation}\label{eq:weight-exact}
+c_k \in \Q[\zeta^{\mathrm{sv}}]_{A - k} \qquad \bigl(\text{so there exists a motivic lift } c_k^{\mathfrak{m}} \in \Q[\zeta^{\mathfrak{m},\mathrm{sv}}]_{A-k}\bigr).
+\end{equation}
+\end{enumerate}
+Moreover, strict weight drop in~\eqref{eq:weight-bound} occurs already for the strictly absolutely convergent $2$-vertex sunset $C[(3,0),(0,2),(0,1)]$ ($A=3$), whose exact cusp Laurent polynomial is
+\begin{equation}\label{eq:wt-drop-ex}
+L\bigl(C[(3,0),(0,2),(0,1)]; T\bigr) = -\frac{1}{945}T^3 + \frac{1}{6}\zeta(3) - \frac{3}{2}\zeta(3) T^{-1} + \frac{9}{4}\zeta(5) T^{-2},
+\end{equation}
+where $c_{-1} = -\frac{3}{2}\zeta(3) \in \Q[\zeta^{\mathrm{sv}}]_3$ has weight $3 < A - (-1) = 4$.
+\end{corollary}
+\begin{proof}
+Assign formal weight $\wt(T) = \wt(\Lambda_j) = \wt(\ln|w|) = 1$, $\wt(\mathcal{L}_w) = |w|$, and $\wt(\text{rational}) = 0$. Since $u = -\ln|w|/(2T)$ has $\wt(u) = 0$, every $\pi$-normalized cusp propagator $\pi^{-W_e} G_{a,b}^{\mathrm{cusp}}(w;T)$ in Theorem~\ref{thm:universal-prop} is strictly homogeneous of total weight~$0$ (with $y^{1-W_e} = (\pi/T)^{W_e-1}$ supplying $T^{1-W_e}$ against weight-$(W_e-1)$ polylogarithms), and by Lemma~\ref{lem:fib-compat}(2) its pullback to $w_{i_e}/w_{j_e}$ preserves this weight exactly. Dividing $Q_\Pi$ by $\pi^{W_{\mathrm{inter}}}$ first, anchor integration $\int (\cdot)\,dt_{a_\alpha}/(2T)$ preserves total weight~$0$, so expanding $\pi^{-W_{\mathrm{inter}}} Q_\Pi$ into monomials $c\,T^p \Lambda_1^{b_1}\cdots\Lambda_M^{b_M}\prod_{\alpha=1}^C \prod_{v\in K_\alpha\setminus\{a_\alpha\}} s_v^{d_v}$ yields $p + \sum_j b_j + \sum_v d_v = 0$ identically. Keeping the external prefactor $T^p\prod_j\Lambda_j^{b_j}$ strictly outside the cluster integrals and distributing only the local monomial $Q_\alpha := \prod_{v\in K_\alpha\setminus\{a_\alpha\}} s_v^{d_v}$ (of homogeneous weight $D_\alpha := \sum_{v\in K_\alpha\setminus\{a_\alpha\}} d_v$) into cluster $K_\alpha$, every coefficient of $T^q$ in $\pi^{-W(K_\alpha)} Q_\alpha \prod_{e\in E(K_\alpha)} G_{a_e,b_e}^{\mathrm{cusp}}$ lies in $\mathcal{F}_{D_\alpha - q}\Rsv(\M_{0,|K_\alpha|+2})$ (pure of homogeneous weight $D_\alpha - q$ when all $a_e,b_e \ge 1$). By the filtered/homogeneous weight closure of Lemma~\ref{lem:fib-compat}(1), Lemma~\ref{lem:lemmaA-alg}, and Theorem~\ref{thm:hereditary}, integrating out all $|K_\alpha|-1$ variables with measure $\prod \frac{d\mu(\tilde{w}_v)}{2T}$ multiplies by $(2T)^{-(|K_\alpha|-1)}$ while raising the hyperlogarithm weight by at most $|K_\alpha|-1-|\mathbf{j}|$ (exact equality for pure all-mixed integrands), preserving total weight $\le D_\alpha$ (exact equality~$D_\alpha$ for all-mixed graphs). Multiplying back the external factor $T^p\prod_j\Lambda_j^{b_j}$ (of weight $-\sum_\alpha D_\alpha$) gives total weight $\le 0$ (exact equality~$0$ for all-mixed graphs) across every $\boldsymbol{\Lambda}$-monomial and at $\boldsymbol{\Lambda} = \mathbf{0}$. Finally, multiplying by $(y/\pi)^A\pi^{2A} = T^A$ shifts total weight to $\le A$ (exact equality~$A$ for all-mixed graphs), proving~\eqref{eq:weight-bound}--\eqref{eq:weight-exact}.
+
+To verify~\eqref{eq:wt-drop-ex} explicitly, observe that every edge-nonempty subgraph of $C[(3,0),(0,2),(0,1)]$ satisfies~\eqref{eq:abs-conv} (edges have weights $3,2,1 > 0$; pairs have $5,4,3 > 2$; full graph has $6 > 4$). On $u = t/(2T) > 0$, Theorem~\ref{thm:universal-prop}(2) (including the $(-1)^b$ factor in~\eqref{eq:G0b-cusp}) gives $G_{3,0} = 8\pi^3 i\bigl(-\frac{B_3(u)}{6} + \frac{u^2}{2}\sum_{m\ge 1}w^m\bigr)$, $G_{0,2} = 4\pi^2\bigl(\frac{B_2(u)}{2} - u\sum_{k\ge 1}\bar{w}^k\bigr)$, and $G_{0,1} = (-1)^1\cdot 2\pi i\bigl(-B_1(u) + \sum_{r\ge 1}\bar{w}^r\bigr) = 2\pi i\bigl(B_1(u) - \sum_{r\ge 1}\bar{w}^r\bigr)$, with prefactor $(T^3/\pi^6)(8\pi^3 i)(4\pi^2)(-2\pi i) = +64 T^3$. The $m=0$ sector yields $+64 T^3\int_0^1(-\frac{B_3}{6})(\frac{B_2}{2})(-B_1)\,du = -\frac{1}{945}T^3$. By parity $G_{3,0}G_{0,2}G_{0,1}(1/w) = +G_{3,0}G_{0,2}G_{0,1}(w)$, integrating over $v\in[0,1]$ and doubling $t\in(0,\infty)$ gives $+64 T^2 \int_0^\infty\sum_{m\ge 1}\bigl[\frac{u^3}{2}B_1(u) + \frac{u^2}{4}B_2(u) - \frac{u^3}{2}(m-1)\bigr]e^{-2mt}\,dt$, whose exact exponential integrals produce $+\frac{1}{6}\zeta(3) - \frac{3}{2}\zeta(3)T^{-1} + \frac{9}{4}\zeta(5)T^{-2}$, with $\zeta(2)$ and $\zeta(4)$ cancelling identically.
+\end{proof}
+
+\begin{corollary}[Noncanonical Motivic Lift into $\mathcal{P}^{\mathfrak{m},\mathrm{sv}}(\mathsf{MT}(\Z))$]\label{cor:coaction}
+For every balanced MGF $C_\Gamma(\tau)$ in the strict power-counting class~\eqref{eq:abs-conv}, each Laurent coefficient $c_k \in \Q[\zeta^{\mathrm{sv}}]$ admits a (noncanonical) motivic lift $c_k^{\mathfrak{m}} \in \mathcal{P}^{\mathfrak{m},\mathrm{sv}}(\mathsf{MT}(\Z)) \cong \Q[\zeta^{\mathfrak{m},\mathrm{sv}}]$ satisfying $\operatorname{per}(c_k^{\mathfrak{m}}) = c_k$ and $\wt(c_k^{\mathfrak{m}}) \le A - k$ (with $c_k^{\mathfrak{m}} \in \Q[\zeta^{\mathfrak{m},\mathrm{sv}}]_{A-k}$ when all $a_e,b_e \ge 1$). In particular:
+\begin{enumerate}
+\item Every $c_k$ admits an exact level-$1$ representation in $\Q[\zeta^{\mathrm{sv}}]$ requiring no higher-level cyclotomic multiple zeta values, refining Zerbini's cyclotomic MZV theorem~\cite{Zerbini2015}.
+\item This motivic lift $c_k^{\mathfrak{m}}$ lies in the coaction-stable algebra $\mathcal{P}^{\mathfrak{m},\mathrm{sv}}(\mathsf{MT}(\Z))$ under Brown's motivic Galois coaction $\Delta : \mathcal{P}^{\mathfrak{m},\mathrm{sv}} \to \mathcal{P}^{\mathfrak{m},\mathrm{sv}} \otimes \mathcal{P}^{\mathfrak{dr}}$~\cite[Prop.~3.4]{Brown2014}, whose unipotent infinitesimal Lie action is governed by odd-weight derivations $D_{2r+1}$ ($r \ge 1$) with $D_2 = 0$ (since $\zeta^{\mathfrak{m},\mathrm{sv}}(2) = 0$).
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:main} and Corollary~\ref{cor:weight}, each $c_k$ is a finite $\Q$-linear combination of single-valued multiple zeta values $\zeta^{\mathrm{sv}}(n_1,\dots,n_r)$ of weight $\le A-k$ (exact weight $A-k$ in the all-mixed case). Replacing each generator $\zeta^{\mathrm{sv}}(n_1,\dots,n_r)$ in this finite expression by its motivic counterpart $\zeta^{\mathfrak{m},\mathrm{sv}}(n_1,\dots,n_r) \in \mathcal{P}^{\mathfrak{m},\mathrm{sv}}(\mathsf{MT}(\Z))$~\cite[\S 3]{Brown2014} produces a motivic period $c_k^{\mathfrak{m}} \in \Q[\zeta^{\mathfrak{m},\mathrm{sv}}]$ with $\operatorname{per}(c_k^{\mathfrak{m}}) = c_k$ unconditionally (without invoking Grothendieck's period conjecture). Properties~(1) and~(2) follow directly from Brown's structure theorem for $\mathcal{P}^{\mathfrak{m},\mathrm{sv}}(\mathsf{MT}(\Z))$~\cite[\S 3]{Brown2014}.
+\end{proof}
+
+\section{Explicit Benchmarks and High-Precision Regression Checks (\texorpdfstring{$N = 2, 3, 4, 5$}{N = 2, 3, 4, 5})}\label{sec:verify}
+
+\subsection{Worked \texorpdfstring{$N=3$}{N=3} Walkthrough: \texorpdfstring{$\mathrm{Tri}(2,2,1)$}{Tri(2,2,1)}}\label{subsec:tri221}
+To illustrate Theorem~\ref{thm:main} on an irreducible $3$-vertex graph, consider $\mathrm{Tri}(2,2,1)(\tau) := C_\Gamma(\tau)$ where $\Gamma$ has vertices $\{0,1,2\}$ and $(1,1)$ edges of multiplicities $(2,2,1)$ on $(0,1)$, $(0,2)$, and $(1,2)$ ($A = 5$). Under the $5$-stratum staggered partition of Example~\ref{ex:bell-tables} ($1 \ll \Lambda_3 \ll \Lambda_2 \ll \Lambda_1 \ll T$):
+\begin{enumerate}
+\item Every outer stratum ($R_1, R_2^{(01)}, R_2^{(12)}, R_2^{\mathrm{poly}}$) has strictly even anchor polynomials (zero wraparound kinks) and zero even zetas individually: $R_1$ and $R_2^{(01)}$ carry only $\zeta(3)$ and $\zeta(5)$, $R_2^{(12)}$ has zero non-constant $m \neq 0$ angular-zero-mode contribution (single $(1,1)$ edge), and $R_2^{\mathrm{poly}}$ is pure $\Q[T^{\pm 1}, \Lambda_2, \Lambda_3]$.
+\item Inside the staggered box $B_3 = \{|t_1|<\Lambda_1, |t_2|<\Lambda_2\}$, the cutoff polynomial carries a rational leading term $\frac{\Lambda_1\Lambda_2}{243}T^3$ together with transcendental $\Lambda_1, \Lambda_2$ terms multiplying $\zeta(3)$ and $\zeta(5)$. Summing all $5$ strata cancels every positive power of $\Lambda_1,\Lambda_2,\Lambda_3$ symbolically, and exact angular convolution plus rational double-shuffle relations $D(a,b)$ (shuffle minus stuffle for $\zeta(a)\zeta(b)$) certify the global negative-power reductions: at $T^{-1}$, $2\zeta(3,3)+2\zeta(4,2)+6\zeta(5,1)-\frac{5}{6}\zeta(6) = D(2,4)-\frac{1}{6}D(3,3) = 0$; at $T^{-3}$, $\frac{3}{2}\zeta(3,5)+\frac{3}{2}\zeta(4,4)+\frac{5}{2}\zeta(5,3)+\frac{5}{2}\zeta(6,2)+\frac{15}{2}\zeta(7,1)-\frac{15}{8}\zeta(8) + \zeta(3)\zeta(5) = \frac{5}{4}D(2,6)-\frac{3}{4}D(3,5)+\frac{3}{8}D(4,4) = 0$; and at $T^{-2}$, exact regularized double-shuffle reduction yields $\frac{7}{8}\zeta(7)$. (Independent $5$-stratum numerical cross-checks agree to $1.31\times 10^{-46}$ at $T^{-1}$ and $1.75\times 10^{-46}$ at $T^{-3}$.)
+\item Combining all powers yields
+\begin{equation}\label{eq:tri221-exact}
+L\bigl(\mathrm{Tri}(2,2,1); T\bigr) = \frac{8}{467775}T^5 + \frac{4}{945}\zeta(3)T^2 + \frac{13}{45}\zeta(5) + \frac{7}{8}\zeta(7)T^{-2} - \zeta(3)\zeta(5)T^{-3} + \frac{9}{8}\zeta(9)T^{-4},
+\end{equation}
+confirming uniform transcendental weight $\wt(c_k) = 5 - k$ across every term.
+\end{enumerate}
+
+\subsection{Symbolic Proofs and Numerical Regression Checks}\label{subsec:cert-table}
+The theorems in Sections~\ref{sec:propagators}--\ref{sec:corollaries} are proved purely analytically; Table~\ref{tab:cert} records independent symbolic derivations (\texttt{sympy}) and arbitrary-precision regression checks ($25$--$65$ digits in \texttt{mpmath}) across $N = 2,3,4,5$ vertices. We use descending MZV indices $\zeta(n_1,\dots,n_r) := \sum_{k_1 > \dots > k_r \ge 1} k_1^{-n_1}\cdots k_r^{-n_r}$. In Table~\ref{tab:cert}:
+$C_{1^r} := C[(1,1),\dots,(1,1)]$ ($r$-edge $2$-vertex sunset);
+$C_{(2,2,1,1,1)} := C[(2,2),(2,2),(1,1),(1,1),(1,1)]$;
+$\mathrm{Tri}(a,b,c)$ ($3$-vertex triangle with $a,b,c$ parallel $(1,1)$ edges);
+$\mathrm{Tri}_{\mathrm{pole}}$ ($3$-vertex weight-$4$ triangle with directed edges $(0\!\to\!1):(1,0)+(1,1)$, $(2\!\to\!0):(0,1)+(1,1)$, $(1\!\to\!2):(1,1)$, giving $+\frac{2}{14175}T^4$);
+and $K_4^{\mathrm{wt1}}$ ($4$-vertex cluster with weight-$1$ edges $(0\!\to\!1):(1,0)$, $(1\!\to\!2):(0,1)$, $(1\!\to\!3):(1,0)$).
+
+\begin{table}[ht]
+\centering
+\caption{Symbolic derivations and high-precision regression checks across $N = 2, 3, 4, 5$.}
+\label{tab:cert}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Benchmark / Check} & \textbf{Exact Formula / Regression Property} & \textbf{Type / Precision} \\
+\midrule
+Thm.~\ref{thm:universal-prop}(1) ($2 \le W \le 7$) & All $21$ pairs $(a,b\ge 1)$: $C^{W-2}$ smooth, $[x^{W-2}]A^{\Repart} = -\frac{(-i)^W\pi}{(W-1)!}$ & Exact symbolic \\
+$N=2$ sunsets $C_{1^3}$--$C_{1^7}$ & Pure $\Q[\zeta^{\mathrm{sv}}][T^{\pm 1}]$, $\wt(c_k)=A-k$, zero $\zeta(2)$ & Numerical ($39$--$65$ dig.) \\
+$N=2$ $C_{(2,2,1,1,1)}$ (desc.\ MZV) & $[T^{-4}] = -\frac{2603}{256}\zeta_{11}-\frac{45}{16}\zeta_3^2\zeta_5-\frac{9}{16}(\zeta_{3,5,3}-\zeta_{5,3}\zeta_3)$ & Numerical ($1.6\times 10^{-55}$) \\
+$N=2$ $C[(2,0),(0,2),(1,1)]$ & $\frac{2}{945}T^3 + \frac{3}{4}\zeta_5 T^{-2}$; $\zeta(2)$ and $\zeta(4)$ cancel identically & Exact symbolic \\
+$N=2$ wt-drop $C[(3,0),(0,2),(0,1)]$ & $-\frac{1}{945}T^3 + \frac{1}{6}\zeta_3 - \frac{3}{2}\zeta_3 T^{-1} + \frac{9}{4}\zeta_5 T^{-2}$ ($\wt(c_{-1})=3<4$) & Exact + 2D-FFT ($x=0,0.37$) \\
+$N=3$ $\mathrm{Tri}(2,2,1)$ ($\Bell_3=5$) & All $\Lambda_1,\Lambda_2,\Lambda_3$ cancel; exact double-shuffle certs for $T^{-1},T^{-2},T^{-3}$ & Exact + $1.75\times 10^{-46}$ \\
+$N=3$ $\mathrm{Tri}(2,2,2)$ ($\Bell_3=5$) & All $5$ strata active; zero outer kinks; $\Lambda$-free $\frac{193}{11609325}T^6$ & Exact symbolic \\
+$N=3$ $\mathrm{Tri}_{\mathrm{pole}}$ ($A=4$, wt-$1$) & Oriented $(0\!\to\!1):(1,0),(2\!\to\!0):(0,1)$; $\Lambda$-free $+\frac{2}{14175}T^4$ & Exact + 2D-FFT \\
+$N=4$ $K_4^{\mathrm{wt1}}$ ($a=-\ln|w_3|,r=-\ln|w_2|$) & Rational part $\mp 2R_2+c(w_3)$; full $[\Lambda_1^0 T^{-2}]$ (div.\ by $-(\pi i)^3$): $\frac{2}{3}a^3-a^2r-ar^2+\frac{2}{3}r^3$ & Exact + $4.1\times 10^{-25}$ \\
+Lem.~\ref{lem:lemmaA-alg} moving puncture & $F=\bar{w}_1\ln|1-w_1|/(\bar{w}_1-\bar{w}_2)$: $\frac{1}{2}R^2-\frac{1}{2}\ln|a|\ln|1-a|+\frac{i}{2}D_2(a)+\frac{1}{4}[\Li_2(\bar{a}e^{-2R})-\Li_2(e^{-2R}/\bar{a})]$ & Exact + $3.9\times 10^{-62}$ \\
+Thm.~\ref{thm:main} seam lift ($t=\pm T$) & $t_1=T-\frac{1}{2}, t_2=-T+\frac{1}{2}$ ($v_1-v_2=-0.28,0$; $x=0,0.37$): err $\le 7.9\times 10^{-54}$ ($T=60$) & Numerical ($65$ dig.) \\
+Lem.~\ref{lem:fib-compat} pullback \& collision & $3$-var scaling $\mathcal{L}_{\{0,1\}}(z/a)=\mathcal{L}_{\{0,a\}}(z)e^{-x_0\ln|a|^2}$ \& $\Reg_{a\to 0}\mathcal{L}_X(b)$ & Exact + $3.0\times 10^{-20}$ \\
+Lem.~\ref{lem:lemmaB} ($N=2,3,4,5$) & Exact Bell counts $\Bell_N=2,5,15,52$ ($72{,}000$ pts); $N=4$ $7$-scale vol $=8T^3$ & Exact + Monte Carlo \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Reproducibility and Code Availability}
+All symbolic and arbitrary-precision regression scripts (\texttt{verify\_zerbini\_theorems.py}, \texttt{phase6\_staggered\_v3\_test.py}, \texttt{phase6\_lemmaA\_stokes\_test.py}, \texttt{phase6\_lemmaB\_v4\_test.py}, \texttt{phase6\_step5\_holo\_mgf\_test.py}, \texttt{phase6\_step6\_adversarial\_audit.py}, \texttt{phase7\_kill\_condition\_v4\_test.py}, \texttt{phase7\_audit\_fixes\_verify.py}, \texttt{phase8\_audit2\_verify.py}, \texttt{phase9\_moving\_puncture\_check.py}, \texttt{phase9\_gate2\_seam\_and\_k4\_check.py}, and \texttt{phase10\_fibration\_and\_collision\_check.py}) use standard \texttt{sympy}, \texttt{mpmath}, and \texttt{numpy} libraries and are available from the author upon request.
+
+\subsection*{AI Assistance Disclosure}
+The Finite Orbit-Lattice Decomposition (FOLD) methodology, the central mathematical architecture, and the principal ideas of this work were primarily conceived and directed by the author. AI tools were used to assist with literature exploration, exploratory derivations, some supporting ideas, \LaTeX\ manuscript drafting, and independent verification: specifically, Gemini (Web) together with AI drafting workflows (Hydrogen and Helium) were used for manuscript writing and exploratory research, while Neon and GPT~6.3~Astra were used for symbolic/arbitrary-precision regression checks and several independent hostile audits. The author has reviewed and verified all mathematical arguments and takes full responsibility for the correctness of the manuscript.
+
+\appendix
+\section{Index of Notation, Definitions, and Main Results}\label{app:index}
+
+\subsection{Index of Symbols and Notation}\label{subsec:sym-index}
+\begin{longtable}{@{}p{0.23\textwidth}p{0.57\textwidth}p{0.14\textwidth}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning / Definition} & \textbf{Reference} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning / Definition} & \textbf{Reference} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\Gamma = (V,E)$, $N$, $A$ & Connected multigraph with $N := |V| \ge 2$ and $\sum a_e = \sum b_e = A$ & \eqref{eq:balancing}, \eqref{eq:mgf-def} \\
+$h(\gamma), c(\gamma)$ & First Betti number $|E(\gamma)|-|V(\gamma)|+c(\gamma)$ and component count & \eqref{eq:abs-conv} \\
+$C_\Gamma(\tau)$, $L(C_\Gamma; T)$ & Modular Graph Form and its cusp Laurent polynomial ($T = \pi\Impart\tau$) & \eqref{eq:mgf-def}, \eqref{eq:cusp-exp} \\
+$G_{a,b}(z;\tau)$, $G_{a,b}^{\mathrm{cusp}}(w;T)$ & Heat-regularized torus propagator and universal cusp propagator & \eqref{eq:prop-def}, Thm.~\ref{thm:universal-prop} \\
+$\Q[\zeta^{\mathrm{sv}}]$, $\Q[\zeta^{\mathfrak{m},\mathrm{sv}}]$ & Algebra of single-valued MZVs and its motivic lift & Conj.~\ref{conj:zerbini}, Cor.~\ref{cor:coaction} \\
+$\M_{0,m}$, $\Hsv_{\Q}(\M_{0,m})$ & Moduli space of $m$ points on $\mathbb{P}^1$ and fibration SV hyperlogs & \eqref{eq:Hsv-fib} \\
+$\Rsv(\M_{0,n+2})$, $\mathcal{F}_d\Rsv$ & Rational extension $\mathcal{O}_{n+2}\otimes\overline{\mathcal{O}_{n+2}}\otimes\Hsv_{\C}$ and weight filtration & \eqref{eq:Rsv-def} \\
+$P_m^{\Repart}(w)$, $P_m^{\Impart}(w)$, $D_2$ & Zagier single-valued polylogarithms and Bloch--Wigner dilogarithm & \eqref{eq:zagier-re}--\eqref{eq:P1-inv} \\
+$t_k, \widehat{t}_v, \widehat{w}_v, d\mu(w)$ & Rescaled $t_k = 2Tu_k$, clusterwise lift $\widehat{t}_v = t_{a_\alpha}+s_v$, measure $\frac{d^2 w}{2\pi|w|^2}$ & \eqref{eq:w-coord}, Thm.~\ref{thm:main} \\
+$B_a^{\mathrm{smooth}}(u)$ & Kink-free Bernoulli polynomial $B_a(u) + \frac{a}{2}u^{a-1}$ & \eqref{eq:Bsmooth} \\
+$\mathcal{N} = \{S\}$, $\rho_S$, $E_1(S)$ & Nested MST Hepp-sector merge tree, radial ratio, and weight-$1$ subgraph & Lem.~\ref{lem:L1} \\
+$B_K(\mathbf{R})$, $\widetilde{F}_K(\mathbf{w};T)$ & Staggered cluster box $\{|\ln|w_j||<R_j\}$ and normalized cluster integrand & Lem.~\ref{lem:L1}, Thm.~\ref{thm:hereditary} \\
+$\Sigma, \Sigma', R_*(\mathbf{w}')$ & Punctures $\{0,1,w_2,\dots,w_{n-1}\}$, $\Sigma\setminus\{0\}$, and $\max_{\sigma\in\Sigma'}|\ln|\sigma||$ & Sec.~\ref{sec:lemmaA-alg} \\
+$I(\mathbf{w}'; R)$, $E(\mathbf{w}'; R)$ & Annular fiber integral over $e^{-R}<|w_1|<e^R$ and exponential tail & \eqref{eq:lemmaA-alg}, \eqref{eq:tail-deriv} \\
+$J_k$, $g_{\mathbf{j}}^{(k)}$, $E^{(k)}$ & $k$-fold iterated cluster integral, $\Rsv$ coefficients, and $L^1$ remainder & \eqref{eq:Hk}, \eqref{eq:Hk-err} \\
+$S_s$, $\widetilde{\Lambda}_r^{(s)}(\mathbf{a})$, $\rho_s(\alpha)$ & Overlapping dyadic shells $[R_s,3R_s]$, dummy scales, and $\delta_s 3^{2^k(\alpha-1)}$ & Thm.~\ref{thm:hereditary} \\
+$\Pi_N$, $\Bell_N$, $B_N$, $R_\Pi$ & Set partitions of $\{0,\dots,N-1\}$, Bell number, single-cluster box, stratum & Lem.~\ref{lem:lemmaB} \\
+$r_{\max}(\Pi)$, $R_{\min}(\Pi)$ & Maximal intra-cluster and minimal inter-anchor scale exponents & Lem.~\ref{lem:lemmaB} \\
+$\wt(\cdot)$, $\Delta$, $D_{2r+1}$ & Transcendental weight, cosmic Galois coaction, and odd derivations & Sec.~\ref{sec:corollaries} \\
+\end{longtable}
+
+\subsection{Index of Theorems, Lemmas, Corollaries, and Examples}\label{subsec:thm-index}
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Result} & \textbf{Title / Summary} & \textbf{Location} \\
+\midrule
+Definition~\ref{def:abs-conv} & Strict power-counting class (sufficient for absolute convergence) & Sec.~\ref{subsec:mgf-def} \\
+Conjecture~\ref{conj:zerbini} & Zerbini's single-valued MZV conjecture ($c_k \in \Q[\zeta^{\mathrm{sv}}]$) & Sec.~\ref{subsec:lit} \\
+Lemma~\ref{lem:fib-compat} & Ordered base-ring equality, graded collision regularization, scaling pullback & Sec.~\ref{subsec:hsv} \\
+Lemma~\ref{lem:reality} & Reality of balanced MGFs $C_\Gamma(iy) \in \R$ on the imaginary axis & Sec.~\ref{subsec:reality} \\
+Theorem~\ref{thm:universal-prop} & Universal single-valued cusp propagator $G_{a,b}^{\mathrm{cusp}}(w^{(x)};T)$ ($a,b\ge 0$, $W\ge 1$) & Sec.~\ref{subsec:cusp-prop} \\
+Example~\ref{ex:low-weight} & Explicit formulas for $G_{1,1}^{\mathrm{cusp}}, G_{2,1}^{\mathrm{cusp}}, G_{2,2}^{\mathrm{cusp}}, G_{1,0}^{\mathrm{cusp}}, G_{2,0}^{\mathrm{cusp}}$ & Sec.~\ref{subsec:prop-examples} \\
+Lemma~\ref{lem:L1} & MST Hepp-sector $L^1$ collision regularity and polynomial scale bound & Sec.~\ref{sec:hepp} \\
+Example~\ref{ex:hepp-tri} & Hepp-sector resolution of the weight-$1$ triangle $S=\{0,1,2\}$ & Sec.~\ref{sec:hepp} \\
+Lemma~\ref{lem:lemmaA-alg} & Parameterized moving-puncture SV Stokes, KZ jets, and weight closure & Sec.~\ref{sec:lemmaA-alg} \\
+Example~\ref{ex:excised-stokes} & Explicit excised-disk rational-pole Stokes on $\frac{1+w_1}{1-w_1}\Phi_1(w_1/w_2)$ & Sec.~\ref{sec:lemmaA-alg} \\
+Theorem~\ref{thm:hereditary} & Hereditary dyadic-shell $L^1$ tail theorem and tight-path wall bound & Sec.~\ref{sec:hereditary} \\
+Lemma~\ref{lem:lemmaB} & Cantor-window Bell-number staggered cluster partition $(T^2)^{N-1} = \bigsqcup R_\Pi$ & Sec.~\ref{subsec:bell} \\
+Example~\ref{ex:bell-tables} & Explicit $N=3$ ($\Bell_3=5$) and $N=4$ ($\Bell_4=15$) partitions & Sec.~\ref{subsec:bell} \\
+Theorem~\ref{thm:main} & Main Theorem: clusterwise lift, $x$-invariance, and Zerbini's conjecture & Sec.~\ref{subsec:main-proof} \\
+Remark~\ref{rem:cond-conv} & Scope boundary: conditionally convergent graphs failing~\eqref{eq:abs-conv} & Sec.~\ref{subsec:main-proof} \\
+Corollary~\ref{cor:weight} & Filtered weight $c_k\in\sum_{w\le A-k}\Q[\zeta^{\mathrm{sv}}]_w$, all-mixed purity, $C[(3,0),(0,2),(0,1)]$ & Sec.~\ref{sec:corollaries} \\
+Corollary~\ref{cor:coaction} & Noncanonical motivic lift into $\mathcal{P}^{\mathfrak{m},\mathrm{sv}}(\mathsf{MT}(\Z))$ and $\Delta$-stability & Sec.~\ref{sec:corollaries} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{thebibliography}{15}
+\bibitem{Brown2004} F.~Brown, \emph{Single-valued multiple polylogarithms in one variable}, C.\ R.\ Math.\ Acad.\ Sci.\ Paris \textbf{338} (2004), 527--532.
+\bibitem{Brown2014} F.~Brown, \emph{Single-valued motivic periods and multiple zeta values}, Forum Math.\ Sigma \textbf{2} (2014), e25.
+\bibitem{Brown2017} F.~Brown, \emph{A class of non-holomorphic modular forms II: equivariant iterated Eisenstein integrals}, arXiv:1708.03354 (2017).
+\bibitem{DHokerDuke2018} E.~D'Hoker and W.~Duke, \emph{Fourier series of modular graph functions}, J.\ Number Theory \textbf{192} (2018), 1--36.
+\bibitem{DHokerGreen2019} E.~D'Hoker and M.~B.~Green, \emph{Exploring transcendentality in superstring amplitudes}, JHEP \textbf{07} (2019), 149.
+\bibitem{DHokerGreenVanhove2015} E.~D'Hoker, M.~B.~Green, and P.~Vanhove, \emph{On the modular structure of the genus-one Type~II superstring low energy expansion}, JHEP \textbf{08} (2015), 041.
+\bibitem{DHokerGreenVanhove2016} E.~D'Hoker, M.~B.~Green, \"O.~G\"urdo\u{g}an, and P.~Vanhove, \emph{Modular graph functions}, Commun.\ Num.\ Theor.\ Phys.\ \textbf{11} (2017), 165--218.
+\bibitem{GerkenKleinschmidtSchlotterer2020} J.~E.~Gerken, A.~Kleinschmidt, and O.~Schlotterer, \emph{Generating series of all modular graph forms from iterated Eisenstein integrals}, JHEP \textbf{07} (2020), 190.
+\bibitem{KumbhamSunset2026} M.~Kumbham, \emph{Single-Valued Multiple Zeta Values at the Cusp for All-Loop Sunset and Star-Collapsible Modular Graph Forms via FOLD}, Preprint (2026).
+\bibitem{SchlottererSohnleTao2025} O.~Schlotterer, Y.~Sohnle, and Y.-X.~Tao, \emph{Elliptic modular graph forms, equivariant iterated integrals and single-valued elliptic polylogarithms}, arXiv:2511.15883 (2025).
+\bibitem{Schnetz2014} O.~Schnetz, \emph{Graphical functions and single-valued multiple polylogarithms}, Commun.\ Num.\ Theor.\ Phys.\ \textbf{8} (2014), 589--675.
+\bibitem{VanhoveZerbini2018} P.~Vanhove and F.~Zerbini, \emph{Single-valued hyperlogarithms, correlation functions and closed string amplitudes}, Adv.\ Theor.\ Math.\ Phys.\ \textbf{26} (2022), 455--530.
+\bibitem{ZagierZerbini2020} D.~Zagier and F.~Zerbini, \emph{Genus-zero and genus-one string amplitudes and special multiple zeta values}, Commun.\ Num.\ Theor.\ Phys.\ \textbf{14} (2020), 413--452.
+\bibitem{Zerbini2015} F.~Zerbini, \emph{Single-valued multiple zeta values in genus $1$ superstring amplitudes}, Commun.\ Num.\ Theor.\ Phys.\ \textbf{10} (2016), 703--737.
+\end{thebibliography}
+\end{document}
+
+

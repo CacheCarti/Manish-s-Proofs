@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "Proof of Zerbini's All-Graph Single-Valued Multiple Zeta Value Conjecture for Genus-One Modular Graph Forms in the Strict Power-Counting Class"
+message: "If you use this manuscript, Lean 4 formalization, or verification code, please cite it as below."
+type: software
+authors:
+  - family-names: Kumbham
+    given-names: Manish
+    affiliation: "New York University, New York, NY 10012, USA"
+    email: mk9654@stern.nyu.edu
+date-released: 2026-12-21
+license: MIT
+repository-code: "https://github.com/CacheCarti/Manish-s-Proofs"
+keywords:
+  - modular graph forms
+  - single-valued multiple zeta values
+  - Zerbini's conjecture
+  - single-valued hyperlogarithms
+  - Lean 4
+  - formal mathematics
