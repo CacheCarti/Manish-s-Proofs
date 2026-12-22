@@ -57,6 +57,7 @@ We introduce a unified family of \emph{staggered differentiated-pole determinant
 \begin{enumerate}
   \item $\Li_2(-2/9) \notin \Q$, improving Litsey's November 2026 threshold (odd $b \ge 11$ for $\Li_2(-2/b)$) to $b = 9$;
   \item $\Li_2(+4/b) \notin \Q$ for every odd $b \ge 77$ and $\Li_2(-4/b) \notin \Q$ for every odd $b \ge 79$, cutting Litsey's records ($+4/167$ and $-4/177$) by more than half ($94$ new irrational dilogarithms), together with the general $\Q_2$-shift bound $-v_2(G_m(T)) \le \frac{3e-2}{2}m^2 + O(m\log m)$ for all $z = \pm 2^e/b$ ($e \ge 2$) yielding explicit thresholds $\Li_2(+8/b) \notin \Q$ ($b \ge 651$) and $\Li_2(-8/b) \notin \Q$ ($b \ge 893$);
+  \item $\Li_2(-3/b) \notin \Q$ for every $b \ge 29$ ($3 \nmid b$, crushing Litsey's November 2026 record $-3/50$ by $14$ new constants), $\Li_2(+3/b) \notin \Q$ for every $b \ge 34$ ($3 \nmid b$), and $\Li_2(+5/b) \notin \Q$ ($b \ge 151$), $\Li_2(-5/b) \notin \Q$ ($b \ge 166$) via the general odd-numerator $\Q_p$-shift bound $-v_p(G_m(T)) \le \frac{3}{2}v_p(p_0)m^2 + O(m\log m)$ on block-split sets;
   \item $\Li_3(1/a) \notin \Q$ for every integer $a \le -23$, improving Ruiyi Zhang's October 2026 record ($a \le -27$) by four new irrational trilogarithms: $\Li_3(-1/26)$, $\Li_3(-1/25)$, $\Li_3(-1/24)$, and $\Li_3(-1/23)$;
   \item $\Li_3(+2/b) \notin \Q$ for every odd $b \ge 641$ and $\Li_3(-2/b) \notin \Q$ for every odd $b \ge 655$ via the $k = 3$ $\Q_2$-shift bound $c_2(1/5) \le 149/250$;
   \item $\Li_4(1/a) \notin \Q$ for every integer $a \ge 11{,}800$ and every integer $a \le -15{,}100$ via staggered quadruple-pole filters ($k = 4$) and an exact $16$-potential asymmetric block dual.
@@ -97,6 +98,15 @@ Let $b$ be a positive odd integer.
 More generally, for every integer $e \ge 2$ and odd $b > 2^e$, the parity-separated staggered double-pole determinant $G_m(T)$ at $\gamma = (5/12, 7/12)$ satisfies the exact zero-slack $2$-adic bound $-v_2(G_m(T)) \le \frac{3e-2}{2}m^2 + O(m\log m)$ (Theorem~\ref{thm:C_pow2}), saving a full $\ln 2$ per $m^2$ over generic numerator-prime bounds.
 \end{theorem}
 
+\begin{theorem}[General Odd-Numerator $\Q_p$-Shift Thresholds for $\Li_2(\pm p_0/b)$]\label{thm:li2_odd}
+For every odd positive integer $p_0$ and integer $b > p_0$ with $\gcd(p_0, b) = 1$, the block-split staggered double-pole determinant at $\gamma = (5/12, 7/12)$ satisfies $-v_p(G_m(T)) \le \frac{3}{2}v_p(p_0)m^2 + O(m\log m)$ for every prime $p \mid p_0$. In particular:
+\begin{enumerate}
+  \item $\Li_2(-3/b) \notin \Q$ for every $b \ge 29$ with $3 \nmid b$ ($14$ new irrational values below Litsey's $-3/50$);
+  \item $\Li_2(+3/b) \notin \Q$ for every $b \ge 34$ with $3 \nmid b$;
+  \item $\Li_2(+5/b) \notin \Q$ for every $b \ge 151$ ($5 \nmid b$), and $\Li_2(-5/b) \notin \Q$ for every $b \ge 166$ ($5 \nmid b$).
+\end{enumerate}
+\end{theorem}
+
 \begin{theorem}[Irrationality of $\Li_3(1/a)$ for Every Integer $a \le -23$]\label{thm:li3_m23}
 For every integer $a \le -23$, the trilogarithm value $\Li_3(1/a) = \sum_{n=1}^{\infty} \frac{a^{-n}}{n^3}$ is irrational. In particular, $\Li_3(-1/26)$, $\Li_3(-1/25)$, $\Li_3(-1/24)$, and $\Li_3(-1/23)$ are irrational.
 \end{theorem}
@@ -122,6 +132,9 @@ $\Li_2(-2/b)$, odd $b$ & $b \ge 11$ (Litsey~\cite{Litsey2026}) & $b = 9$ (Thm.~\
 $\Li_2(+4/b)$, odd $b$ & $b \ge 167$ (Litsey~\cite{Litsey2026}) & $b \ge 77$ (Thm.~\ref{thm:li2_pow2}) & $45$ & $(5/12, 7/12)$ \\
 $\Li_2(-4/b)$, odd $b$ & $b \ge 177$ (Litsey~\cite{Litsey2026}) & $b \ge 79$ (Thm.~\ref{thm:li2_pow2}) & $49$ & $(5/12, 7/12)$ \\
 $\Li_2(\pm 8/b)$, odd $b$ & — & $b \ge 651 / 893$ (Thm.~\ref{thm:li2_pow2}) & $\infty$ (explicit) & $(5/12, 7/12)$ \\
+$\Li_2(-3/b)$, $3 \nmid b$ & $b \ge 50$ (Litsey~\cite{Litsey2026}) & $b \ge 29$ (Thm.~\ref{thm:li2_odd}) & $14$ ($-3/29,\dots,-3/49$) & $(5/12, 7/12)$ \\
+$\Li_2(+3/b)$, $3 \nmid b$ & — & $b \ge 34$ (Thm.~\ref{thm:li2_odd}) & $\infty$ (explicit) & $(5/12, 7/12)$ \\
+$\Li_2(\pm 5/b)$, $5 \nmid b$ & — & $b \ge 151 / 166$ (Thm.~\ref{thm:li2_odd}) & $\infty$ (explicit) & $(5/12, 7/12)$ \\
 $\Li_3(1/a)$, $a < 0$ & $a \le -27$ (Zhang~\cite{Zhang2026Li3}) & $a \le -23$ (Thm.~\ref{thm:li3_m23}) & $4$ ($-26,\dots,-23$) & $(1/4, 7/20, 9/20)$ \\
 $\Li_3(\pm 2/b)$, odd $b$ & — & $b \ge 641 / 655$ (Thm.~\ref{thm:li3_pow2}) & $\infty$ (explicit) & $(1/5, 3/10, 2/5)$ \\
 $\Li_4(1/a)$ & — & $a \ge 11{,}800;\; a \le -15{,}100$ (Thm.~\ref{thm:li4_main}) & $\infty$ (explicit) & $(1/10, 3/20, 1/5, 1/4)$ \\
@@ -140,6 +153,7 @@ Specifically, the three standalone Lean~4 packages (zero Mathlib dependencies, z
   \item \texttt{li2-pow2-family-irrational/lean/FoldLi2Pow2.lean} (Theorem~\ref{thm:C_pow2}, ray-slope monotonicity, and Theorem~\ref{thm:li2_pow2});
   \item \texttt{li3-neg-23-irrational/lean/FoldLi3Neg23.lean} (Theorems~\ref{thm:A}, \ref{thm:B}, \ref{thm:D_k3}, ray-slope monotonicity, and Theorem~\ref{thm:li3_m23});
   \item \texttt{li3-pow2-irrational/lean/FoldLi3Pow2.lean} ($k = 3$ $\Q_2$-shift $c_2 \le 149/250$ and Theorem~\ref{thm:li3_pow2});
+  \item \texttt{li2-odd-num-irrational/lean/FoldLi2OddNum.lean} (general odd-$p$ $\Q_p$-shift $-v_p \le \frac{3}{2}e m^2$ and Theorem~\ref{thm:li2_odd});
   \item \texttt{li4-staggered-irrational/lean/FoldLi4Staggered.lean} ($k = 4$ Theorem~A, $16$-potential block dual, and Theorem~\ref{thm:li4_main}).
 \end{itemize}
 We emphasize the exact trust boundary: Lean~4 kernel-verifies every core algebraic identity, elementary-divisor sum, $p$-adic valuation inequality, dual-potential feasibility lemma, strict endpoint margin inequality, and ray-slope inequality. The transcendental logarithm enclosures, exact piecewise-affine breakpoint integrals ($1{,}678$ to $10{,}077$ rational intervals), and Frank--Wolfe logarithmic-energy dual upper bounds are certified independently in 120-bit \texttt{arb} ball arithmetic via \texttt{python-flint} (Section~\ref{sec:formal}).
@@ -421,6 +435,10 @@ $\Li_2(+4/77)$ & $(5/12, 7/12)$ & Continuum CB & $3.267407$ & $-5.008978$ & $-5.
 $\Li_2(-4/79)$ & $(5/12, 7/12)$ & SW $(a_0 = 7/12, \beta = 0.70)$ & $3.267407$ & $-5.057299$ & $-5.030170$ & $-0.027129 < 0$ \\
 $\Li_2(+8/651)$ & $(5/12, 7/12)$ & Continuum CB & $3.267407$ & $-6.232012$ & $-6.230207$ & $-0.001805 < 0$ \\
 $\Li_2(-8/893)$ & $(5/12, 7/12)$ & SW $(a_0 = 7/12, \beta = 0.70)$ & $3.267407$ & $-6.262269$ & $-6.261867$ & $-0.000402 < 0$ \\
+$\Li_2(-3/29)$ & $(5/12, 7/12)$ & SW block $(a_0 = 7/12, \beta = 0.70)$ & $3.267407$ & $-5.237265$ & $-5.220543$ & $-0.016721 < 0$ \\
+$\Li_2(+3/34)$ & $(5/12, 7/12)$ & Continuum CB (block) & $3.267407$ & $-5.210479$ & $-5.186095$ & $-0.024384 < 0$ \\
+$\Li_2(+5/151)$ & $(5/12, 7/12)$ & Continuum CB (block) & $3.267407$ & $-6.103545$ & $-6.091252$ & $-0.012293 < 0$ \\
+$\Li_2(-5/166)$ & $(5/12, 7/12)$ & SW block $(a_0 = 7/12, \beta = 0.70)$ & $3.267407$ & $-6.116617$ & $-6.114982$ & $-0.001635 < 0$ \\
 $\Li_3(-1/23)$ & $(1/4, 7/20, 9/20)$ & SW $(a_0 = 0.55, \beta = 1.30)$ & $4.539312$ & $-5.028235$ & $-5.023326$ & $-0.004908 < 0$ \\
 $\Li_3(+2/641)$ & $(1/5, 3/10, 2/5)$ & Continuum CB (odd/even) & $4.669695$ & $-5.588064$ & $-5.583063$ & $-0.005002 < 0$ \\
 $\Li_3(-2/655)$ & $(1/5, 3/10, 2/5)$ & SW $(a_0 = 0.50, \beta = 1.30)$ & $4.669695$ & $-5.591424$ & $-5.585987$ & $-0.005437 < 0$ \\
@@ -440,6 +458,10 @@ For $e = 2$ at $\gamma = (5/12, 7/12)$ ($S/m = 1$), Table~\ref{tab:certs} certif
   \frac{d}{d\ln b}\bigl(-C(\pm 4/b)\bigr) = \frac{1}{4}\frac{b}{b \mp 4} - \frac{1}{6} \;\le\; \frac{1}{4}\cdot\frac{77}{73} - \frac{1}{6} \;=\; \frac{85}{876} \;<\; \frac{5}{12} = \frac{365}{876}
 \]
 (verified in Lean~4 as \texttt{theoremF\_slope\_monotonicity}: $3\cdot 77 - 2\cdot 73 < 5\cdot 73$). Hence $D(\pm 4/b) - C(\pm 4/b)$ is strictly decreasing for all odd $b \ge 77$ ($+4/b$) and all odd $b \ge 79$ ($-4/b$). The identical slope inequality holds for $e = 3$ ($b \ge 651$ for $+8/b$, $b \ge 893$ for $-8/b$), since $\frac{1}{4}\frac{651}{643} - \frac{1}{6} < \frac{5}{12}$. Proposition~\ref{prop:nonvan} and Proposition~\ref{prop:crit} complete the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:li2_odd}]
+Let $p_0 \ge 3$ be odd, $p \mid p_0$ with $e = v_p(p_0) \ge 1$, and work on block-split sets $I_{\mathrm{blk}} = \{1,\dots,m\}$ and $J_{\mathrm{blk}} = \{m+1,\dots,2m\}$ at $\gamma = (5/12, 7/12)$ ($S/m = 1$). Because $v_p(z^n/n^2) = en - 2v_p(n) \ge 0$ for all $n \ge 1$, $\Li_2^{(p)}(z) \in \Z_p$, so $\widetilde{T} = T - \Li_2^{(p)}(z)$ is $\Z_p$-unimodular and $v_p(\det M_m^{(p)}[k_0]) \ge 0$. For any $k_t \times k_t$ minor of $K_{i,j} = (j-i)^{-1}$ on disjoint $I_t, J_t$, each residue class $r \bmod p^s$ with $r_I, r_J$ elements contributes $\binom{r_I}{2} + \binom{r_J}{2} - r_I r_J = \frac{1}{2}(r_I - r_J)^2 - \frac{1}{2}(r_I + r_J) \ge -\frac{1}{2}(r_I + r_J)$, giving $v_p(\det K[k_t]) \ge -O(k_t \log m)$. Meanwhile, $I_1 \subset \{1,\dots,m\}$ and $J_2 \subset \{m+1,\dots,2m\}$ satisfy $v_p(D_\alpha[I_1]) + v_p(D_\beta[J_2]) \ge -e(m k_1 - \frac{1}{2}k_1^2 + 2m k_2 - \frac{1}{2}k_2^2)$. By \texttt{FoldLi2OddNum.theoremC\_odd\_num\_general} ($2m k_1 - k_1^2 + 4m k_2 - k_2^2 \le 3 m^2$ for all $k_1, k_2 \ge 0$ with $k_1 + k_2 \le m$), we obtain $-v_p(G_m(T)) \le \frac{3}{2} e m^2 + O(m\log m)$. Together with the $4$-potential asymmetric block dual (\texttt{FoldLi2OddNum.theoremD\_k2\_block\_4potentials}, certifying $C_{\mathrm{PNT}} \le 3.267407$ across $3{,}778$ breakpoints), Table~\ref{tab:certs} certifies strict margins at $-3/29$, $+3/34$, $+5/151$, and $-5/166$, and ray-slope monotonicity ($\frac{1}{4}\frac{34}{31} - \frac{1}{6} < \frac{5}{12}$, \texttt{FoldLi2OddNum.theoremF\_slope\_monotonicity}) extends all four rays.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:li3_m23}]
@@ -484,6 +506,7 @@ Thm.~\ref{thm:D_k2} ($k=2$) & \texttt{FoldLi2Neg2Over9.theoremD\_dual\_feasible}
 Thm.~\ref{thm:D_k3} ($k=3$) & \texttt{FoldLi3Neg23.theoremD\_k3\_block\_8potentials} & \texttt{verify\_li3\_neg23.py} \\
 Thm.~\ref{thm:li2_m29} & \texttt{FoldLi2Neg2Over9.theoremE\_li2\_neg2over9\_sharp\_margin} & \texttt{verify\_li2\_neg2over9.py} \\
 Thm.~\ref{thm:li2_pow2} & \texttt{FoldLi2Pow2.theoremE\_li2\_\{pos4\_77,neg4\_79\}\_strict\_margin} & \texttt{verify\_li2\_pow2.py} \\
+Thm.~\ref{thm:li2_odd} & \texttt{FoldLi2OddNum.\{theoremC\_odd\_num\_general,theoremE\_*\}} & \texttt{verify\_li2\_odd\_num.py} \\
 Thm.~\ref{thm:li3_m23} & \texttt{FoldLi3Neg23.theoremE\_li3\_neg23\_strict\_margin} & \texttt{verify\_li3\_neg23.py} \\
 Thm.~\ref{thm:li3_pow2} & \texttt{FoldLi3Pow2.\{theoremC\_k3\_q2\_shift,theoremE\_*\}} & \texttt{verify\_li3\_pow2.py} \\
 Thm.~\ref{thm:li4_main} & \texttt{FoldLi4Staggered.\{theoremA\_k4\_*,theoremD\_k4\_*,theoremE\_*\}} & \texttt{verify\_li4\_staggered.py} \\

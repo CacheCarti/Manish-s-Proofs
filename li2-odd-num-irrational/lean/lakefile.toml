@@ -1,0 +1,10 @@
+name = "fold_li2_odd_num"
+version = "0.1.0"
+defaultTargets = ["FoldLi2OddNum"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "FoldLi2OddNum"
