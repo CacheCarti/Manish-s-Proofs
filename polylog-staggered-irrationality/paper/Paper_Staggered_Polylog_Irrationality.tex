@@ -48,12 +48,12 @@
 \makeatother
 
 \subjclass[2020]{Primary 11J72; Secondary 11G55, 11A07, 30E20, 68V20}
-\keywords{Polylogarithms, dilogarithm, trilogarithm, irrationality, differentiated-pole determinant, Sommerfeld--Watson transform, Cauchy--Binet, $\Q_2$-shift, Lean 4}
+\keywords{Polylogarithms, dilogarithm, trilogarithm, tetralogarithm, irrationality, differentiated-pole determinant, Sommerfeld--Watson transform, Cauchy--Binet, $\Q_p$-shift, Lean 4}
 
 \begin{document}
 
 \begin{abstract}
-We introduce a unified family of \emph{staggered differentiated-pole determinants} $G_m(T) = \det(E_m(z) + T\,C_m(z)) \in \Q[T]$ built from asymmetric binomial filters $w(r) = \prod_{t=1}^{k}\binom{r-1}{g_t}$ ($g_1 \le \cdots \le g_k$) and $(k-1)$-fold differentiated Cauchy kernels $K_{i,j}(r) = \frac{d^{k-1}}{dr^{k-1}}\!\bigl(\frac{w(r)}{(r+i)(r+j)}\bigr)$, which eliminate lower-weight polylogarithms $\Li_1, \dots, \Li_{k-1}$ identically. Combining this construction with (i) a $\Q_2$-shift valuation collapse over $\Z_2$ on parity-separated odd/even pole sets, (ii) an exact $8$-potential asymmetric block dual on $I = \{1,\dots,m\}$, $J = \{m+1,\dots,2m\}$, and (iii) hybrid real-segment and Sommerfeld--Watson $\mathsf{V}$-contour Cauchy--Binet logarithmic-energy dual bounds, we establish three unconditional irrationality improvements over late-2026 records:
+We introduce a unified family of \emph{staggered differentiated-pole determinants} $G_m(T) = \det(E_m(z) + T\,C_m(z)) \in \Q[T]$ built from asymmetric binomial filters $w(r) = \prod_{t=1}^{k}\binom{r-1}{g_t}$ ($g_1 \le \cdots \le g_k$) and $(k-1)$-fold differentiated Cauchy kernels $K_{i,j}(r) = \frac{d^{k-1}}{dr^{k-1}}\!\bigl(\frac{w(r)}{(r+i)(r+j)}\bigr)$, which eliminate lower-weight polylogarithms $\Li_1, \dots, \Li_{k-1}$ identically. Combining this construction with (i) a $\Q_p$-shift valuation collapse over $\Z_p$ on parity-separated and block-split pole sets, (ii) exact $2^k$-potential asymmetric block duals on $I = \{1,\dots,m\}$, $J = \{m+1,\dots,2m\}$, and (iii) hybrid real-segment and Sommerfeld--Watson $\mathsf{V}$-contour Cauchy--Binet logarithmic-energy dual bounds, we establish six unconditional irrationality families across weights $k = 2, 3, 4$:
 \begin{enumerate}
   \item $\Li_2(-2/9) \notin \Q$, improving Litsey's November 2026 threshold (odd $b \ge 11$ for $\Li_2(-2/b)$) to $b = 9$;
   \item $\Li_2(+4/b) \notin \Q$ for every odd $b \ge 77$ and $\Li_2(-4/b) \notin \Q$ for every odd $b \ge 79$, cutting Litsey's records ($+4/167$ and $-4/177$) by more than half ($94$ new irrational dilogarithms), together with the general $\Q_2$-shift bound $-v_2(G_m(T)) \le \frac{3e-2}{2}m^2 + O(m\log m)$ for all $z = \pm 2^e/b$ ($e \ge 2$) yielding explicit thresholds $\Li_2(+8/b) \notin \Q$ ($b \ge 651$) and $\Li_2(-8/b) \notin \Q$ ($b \ge 893$);
@@ -78,7 +78,7 @@ The arithmetic of polylogarithm values at rational arguments $z = p_0 / b$ has u
 In late 2026, determinant methods driven by logarithmic-energy dual certificates and coefficientwise $p$-adic integerizers dramatically lowered these thresholds:
 \begin{itemize}
   \item For the trilogarithm ($k = 3$), Ruiyi Zhang~\cite{Zhang2026Li3} (October 15, 2026) introduced differentiated-pole determinants with equal-order cubic binomial filters $w(r) = \binom{r-1}{g}^3$, proving $\Li_3(1/a) \notin \Q$ for every integer $a \ge 27$ and every integer $a \le -27$.
-  \item For the dilogarithm ($k = 2$), following Qian Tang's normalized Hankel determinants~\cite{Tang2026} and Ruiyi Zhang's proof for $\Li_2(1/2)$~\cite{Zhang2026Li2}, Sean Litsey~\cite{Litsey2026} (November 23, 2026) established irrationality and explicit irrationality measures for $\Li_2(2/b)$ (odd $b \ge 13$), $\Li_2(-2/b)$ (odd $b \ge 11$), $\Li_2(-3/50)$, $\Li_2(4/167)$, and $\Li_2(-4/177)$.
+  \item For the dilogarithm ($k = 2$), following Qian Tang's normalized Hankel determinants~\cite{Tang2026} and Ruiyi Zhang's proof for $\Li_2(1/2)$~\cite{Zhang2026Li2}, Hu Tan and Ying Zhang~\cite{TanZhang2026} (October 31, 2026) proved uniform cubic thresholds ($+3/b$ for $b \ge 54$, $\pm 5/b$ for $b \ge 418 / 434$, $\pm 8/b$ for $b \ge 4{,}142 / 4{,}138$), and Sean Litsey~\cite{Litsey2026} (November 23, 2026) established irrationality and explicit irrationality measures for $\Li_2(2/b)$ (odd $b \ge 13$), $\Li_2(-2/b)$ (odd $b \ge 11$), $\Li_2(-3/50)$, $\Li_2(4/167)$, and $\Li_2(-4/177)$.
 \end{itemize}
 
 \subsection{Main Results}
@@ -131,13 +131,13 @@ Family & Prior Record (Late 2026) & This Paper & New Constants & Filter $\gamma$
 $\Li_2(-2/b)$, odd $b$ & $b \ge 11$ (Litsey~\cite{Litsey2026}) & $b = 9$ (Thm.~\ref{thm:li2_m29}) & $1$ ($\Li_2(-2/9)$) & $(1/2, 2/3)$ \\
 $\Li_2(+4/b)$, odd $b$ & $b \ge 167$ (Litsey~\cite{Litsey2026}) & $b \ge 77$ (Thm.~\ref{thm:li2_pow2}) & $45$ & $(5/12, 7/12)$ \\
 $\Li_2(-4/b)$, odd $b$ & $b \ge 177$ (Litsey~\cite{Litsey2026}) & $b \ge 79$ (Thm.~\ref{thm:li2_pow2}) & $49$ & $(5/12, 7/12)$ \\
-$\Li_2(\pm 8/b)$, odd $b$ & — & $b \ge 651 / 893$ (Thm.~\ref{thm:li2_pow2}) & $\infty$ (explicit) & $(5/12, 7/12)$ \\
+$\Li_2(\pm 8/b)$, odd $b$ & $b \ge 4{,}142 / 4{,}138$ (Tan--Zhang~\cite{TanZhang2026}) & $b \ge 651 / 893$ (Thm.~\ref{thm:li2_pow2}) & $6.4\times / 4.6\times$ lower & $(5/12, 7/12)$ \\
 $\Li_2(-3/b)$, $3 \nmid b$ & $b \ge 50$ (Litsey~\cite{Litsey2026}) & $b \ge 29$ (Thm.~\ref{thm:li2_odd}) & $14$ ($-3/29,\dots,-3/49$) & $(5/12, 7/12)$ \\
-$\Li_2(+3/b)$, $3 \nmid b$ & — & $b \ge 34$ (Thm.~\ref{thm:li2_odd}) & $\infty$ (explicit) & $(5/12, 7/12)$ \\
-$\Li_2(\pm 5/b)$, $5 \nmid b$ & — & $b \ge 151 / 166$ (Thm.~\ref{thm:li2_odd}) & $\infty$ (explicit) & $(5/12, 7/12)$ \\
+$\Li_2(+3/b)$, $3 \nmid b$ & $b \ge 54$ (Tan--Zhang~\cite{TanZhang2026}) & $b \ge 34$ (Thm.~\ref{thm:li2_odd}) & $13$ ($+3/34,\dots,+3/53$) & $(5/12, 7/12)$ \\
+$\Li_2(\pm 5/b)$, $5 \nmid b$ & $b \ge 418 / 434$ (Tan--Zhang~\cite{TanZhang2026}) & $b \ge 151 / 166$ (Thm.~\ref{thm:li2_odd}) & $2.8\times / 2.6\times$ lower & $(5/12, 7/12)$ \\
 $\Li_3(1/a)$, $a < 0$ & $a \le -27$ (Zhang~\cite{Zhang2026Li3}) & $a \le -23$ (Thm.~\ref{thm:li3_m23}) & $4$ ($-26,\dots,-23$) & $(1/4, 7/20, 9/20)$ \\
 $\Li_3(\pm 2/b)$, odd $b$ & — & $b \ge 641 / 655$ (Thm.~\ref{thm:li3_pow2}) & $\infty$ (explicit) & $(1/5, 3/10, 2/5)$ \\
-$\Li_4(1/a)$ & — & $a \ge 11{,}800;\; a \le -15{,}100$ (Thm.~\ref{thm:li4_main}) & $\infty$ (explicit) & $(1/10, 3/20, 1/5, 1/4)$ \\
+$\Li_4(1/a)$ & $|a| \gtrsim 10^5\text{--}10^6$ (linear indep.~\cite{Marcovecchio2006}) & $a \ge 11{,}800;\; a \le -15{,}100$ (Thm.~\ref{thm:li4_main}) & $10\times\text{--}100\times$ lower & $(1/10, 3/20, 1/5, 1/4)$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -147,7 +147,7 @@ All manuscripts, standalone Lean~4 (\texttt{v4.37.0}) kernel certificates, and r
 \[
   \text{\url{https://github.com/CacheCarti/Manish-s-Proofs}}.
 \]
-Specifically, the three standalone Lean~4 packages (zero Mathlib dependencies, zero \texttt{sorry}, standard axioms \texttt{[propext, Classical.choice, Quot.sound]} only) are located at:
+Specifically, the six standalone Lean~4 packages (zero Mathlib dependencies, zero \texttt{sorry}, standard axioms \texttt{[propext, Classical.choice, Quot.sound]} only) are located at:
 \begin{itemize}
   \item \texttt{li2-neg-2-over-9-irrational/lean/FoldLi2Neg2Over9.lean} (Theorems~\ref{thm:A}, \ref{thm:B}, \ref{thm:C_e1}, \ref{thm:D_k2}, and Theorem~\ref{thm:li2_m29});
   \item \texttt{li2-pow2-family-irrational/lean/FoldLi2Pow2.lean} (Theorem~\ref{thm:C_pow2}, ray-slope monotonicity, and Theorem~\ref{thm:li2_pow2});
@@ -160,14 +160,14 @@ We emphasize the exact trust boundary: Lean~4 kernel-verifies every core algebra
 
 
 \section{Unified $k$-Pole Staggered Differentiated-Pole Determinants}
-Fix a weight $k \in \{2, 3\}$, a nonzero rational $z = \pm p_0 / b$ with $\gcd(p_0, b) = 1$ and $0 < |z| < 1$, and a rational parameter tuple $0 < \gamma_1 \le \gamma_2 \le \cdots \le \gamma_k < 1$ with common denominator $Q_0$ (so $m = Q_0 Q$, $g_t = \gamma_t m \in \Z_{\ge 1}$). Define the \emph{staggered binomial filter}
+Fix a weight $k \in \{2, 3, 4\}$, a nonzero rational $z = \pm p_0 / b$ with $\gcd(p_0, b) = 1$ and $0 < |z| < 1$, and a rational parameter tuple $0 < \gamma_1 \le \gamma_2 \le \cdots \le \gamma_k < 1$ with common denominator $Q_0$ (so $m = Q_0 Q$, $g_t = \gamma_t m \in \Z_{\ge 1}$). Define the \emph{staggered binomial filter}
 \begin{equation}\label{eq:w_filter}
   w(r) := \prod_{t=1}^{k} \binom{r - 1}{g_t} \in \Q[r], \qquad \deg w = S := \sum_{t=1}^{k} g_t = \Bigl(\sum_{t=1}^{k}\gamma_t\Bigr)m.
 \end{equation}
 Let $I, J \subset \{1, 2, \dots, 2m\}$ be a partition into two disjoint $m$-element sets. We use two canonical partitions:
 \begin{itemize}
-  \item \textbf{Parity-separated (odd/even):} $I_{\mathrm{oe}} = \{1, 3, \dots, 2m-1\}$, $J_{\mathrm{oe}} = \{2, 4, \dots, 2m\}$ (used for $k = 2$, $z = \pm 2^e/b$);
-  \item \textbf{Block-split:} $I_{\mathrm{blk}} = \{1, 2, \dots, m\}$, $J_{\mathrm{blk}} = \{m+1, \dots, 2m\}$ (used for $k = 3$, $z = 1/a$).
+  \item \textbf{Parity-separated (odd/even):} $I_{\mathrm{oe}} = \{1, 3, \dots, 2m-1\}$, $J_{\mathrm{oe}} = \{2, 4, \dots, 2m\}$ (used for $z = \pm 2^e/b$ at $k = 2, 3$);
+  \item \textbf{Block-split:} $I_{\mathrm{blk}} = \{1, 2, \dots, m\}$, $J_{\mathrm{blk}} = \{m+1, \dots, 2m\}$ (used for $z = 1/a$ at $k = 3, 4$ and odd numerators $z = \pm p_0/b$ at $k = 2$).
 \end{itemize}
 For each $(i, j) \in I \times J$, form the simple-pole Cauchy rational function and its partial-fraction decomposition:
 \begin{equation}\label{eq:F_pf}
@@ -220,14 +220,16 @@ Expanding $F_{i,j}^{(k-1)}(r)$ by the product rule displays its rank-$k$ conflue
   F_{i,j}^{(k-1)}(s) \;=\; v_I(s; i)^T \, \Lambda_k(s) \, v_J(s; j), \qquad
   v(s; n) := \left(\frac{1}{s+n},\; \frac{-1}{(s+n)^2},\; \dots,\; \frac{(-1)^{k-1}}{(s+n)^k}\right)^T,
 \end{equation}
-where $\Lambda_2(s) = \bigl(\begin{smallmatrix} w'(s) & w(s) \\ w(s) & 0 \end{smallmatrix}\bigr)$ and
+where $\Lambda_2(s) = \bigl(\begin{smallmatrix} w'(s) & w(s) \\ w(s) & 0 \end{smallmatrix}\bigr)$,
 \[
-  \Lambda_3(s) = \begin{pmatrix} w''(s) & 2w'(s) & 2w(s) \\ 2w'(s) & 2w(s) & 0 \\ 2w(s) & 0 & 0 \end{pmatrix}.
+  \Lambda_3(s) = \begin{pmatrix} w''(s) & 2w'(s) & 2w(s) \\ 2w'(s) & 2w(s) & 0 \\ 2w(s) & 0 & 0 \end{pmatrix}, \qquad
+  \Lambda_4(s) = \begin{pmatrix} w'''(s) & 3w''(s) & 6w'(s) & 6w(s) \\ 3w''(s) & 6w'(s) & 6w(s) & 0 \\ 6w'(s) & 6w(s) & 0 & 0 \\ 6w(s) & 0 & 0 & 0 \end{pmatrix}.
 \]
 Crucially, because $g_1 < g_2 < \cdots < g_k$ are staggered, the rank (capacity) of $\Lambda_k(r)$ at integer $r > g_1$ increases stepwise:
 \begin{itemize}
   \item for $k = 2$: $\rank \Lambda_2(r) = 1$ on $(g_1, g_2]$ ($w(r) = 0, w'(r) \ne 0$) and $2$ on $(g_2, \infty)$;
-  \item for $k = 3$: $\rank \Lambda_3(r) = 1$ on $(g_1, g_2]$ ($w = w' = 0$), $2$ on $(g_2, g_3]$ ($w = 0, w' \ne 0$), and $3$ on $(g_3, \infty)$.
+  \item for $k = 3$: $\rank \Lambda_3(r) = 1$ on $(g_1, g_2]$ ($w = w' = 0$), $2$ on $(g_2, g_3]$ ($w = 0, w' \ne 0$), and $3$ on $(g_3, \infty)$;
+  \item for $k = 4$: $\rank \Lambda_4(r) = 1, 2, 3, 4$ on $(g_1, g_2], (g_2, g_3], (g_3, g_4], (g_4, \infty)$, respectively.
 \end{itemize}
 Applying the Cauchy--Binet identity to $M_m(u) = \sum_{r > g_1} u^r\, v_I(r)^T \Lambda_k(r) v_J(r)$ expresses $\det M_m(u)$ as a sum over multisets $\{r_1 \le \dots \le r_m\}$ with multiplicity bounded by $\mathrm{cap}(r) = \rank\Lambda_k(r)$. Every $m \times m$ confluent Cauchy minor evaluates explicitly via
 \[
@@ -398,7 +400,7 @@ Then $U_I^{(\mu)}(a) + U_J^{(\mu)}(b) \ge \max(a, b)$ holds for all $\mu \in \{0
 
 \section{Nonvanishing along Prime-Power Towers}
 \begin{proposition}[Unconditional Nonvanishing at Rationals]\label{prop:nonvan}
-Fix $k \in \{2, 3\}$, $z = \pm p_0/b$, and any rational number $p_{\mathrm{rat}}/q \in \Q$. Let $\ell > \max(|p_{\mathrm{rat}}|, q, |b| + p_0, Q_0)$ be a prime and choose $m = Q_0 Q$ such that $\ell^2 \in (2m - 2Q_0, 2m]$ (possible for infinitely many primes $\ell$). Then $G_m(p_{\mathrm{rat}}/q) \ne 0$.
+Fix $k \in \{2, 3, 4\}$, $z = \pm p_0/b$, and any rational number $p_{\mathrm{rat}}/q \in \Q$. Let $\ell > \max(|p_{\mathrm{rat}}|, q, |b| + p_0, Q_0)$ be a prime and choose $m = Q_0 Q$ such that $\ell^2 \in (2m - 2Q_0, 2m]$ (possible for infinitely many primes $\ell$). Then $G_m(p_{\mathrm{rat}}/q) \ne 0$.
 \end{proposition}
 \begin{proof}
 Since $\ell > Q_0$ and $\ell^2 \in (2m - 2Q_0, 2m]$, the integer $\ell^2$ lies in $I \cup J$ (specifically in $I_{\mathrm{oe}}$ for odd/even since $\ell^2$ is odd, and in $J_{\mathrm{blk}}$ for block-split since $\ell^2 > m$). For every $n \in \{1,\dots,2m\} \setminus \{\ell^2\}$, $v_\ell(n) \le 1$, so $v_\ell(h_k(n)) \ge -k$; whereas at $n = \ell^2$, $v_\ell(h_k(\ell^2)) = -2k$ is a unique pole of order $2k$. Because $g_t < m < \ell^2$ for every $t \in \{1,\dots,k\}$, each factor $(\ell^2 + s)/s$ ($1 \le s \le g_t$) satisfies $v_\ell(\ell^2 + s) = v_\ell(s)$, so $v_\ell(w(-\ell^2)) = 0$. Consequently, the row or column indexed by $\ell^2$ carries a strictly dominant $\ell^{-2k}$ pole in $E_m$ while $C_m$ has $\ell$-adic valuation $\ge -k$ there. Expanding $G_m(T) = \det(E_m + T C_m) = \sum_{r=0}^{m} d_r T^r$ shows that $v_\ell(d_0) < \min_{1 \le r \le m} v_\ell(d_r)$. Since $\ell \nmid q$, the ultrametric triangle inequality gives $v_\ell(G_m(p_{\mathrm{rat}}/q)) = v_\ell(d_0) < \infty$, hence $G_m(p_{\mathrm{rat}}/q) \ne 0$.
@@ -419,7 +421,7 @@ Combining Theorems~\ref{thm:A}, \ref{thm:B}, \ref{thm:C_e1}--\ref{thm:C_pow2}, a
   \end{equation}
 \end{itemize}
 
-Table~\ref{tab:certs} records all six certified 120-bit \texttt{arb} endpoint bounds.
+Table~\ref{tab:certs} records all fourteen certified 120-bit \texttt{arb} endpoint bounds.
 
 \begin{table}[ht]
 \centering
@@ -510,7 +512,7 @@ Thm.~\ref{thm:li2_odd} & \texttt{FoldLi2OddNum.\{theoremC\_odd\_num\_general,the
 Thm.~\ref{thm:li3_m23} & \texttt{FoldLi3Neg23.theoremE\_li3\_neg23\_strict\_margin} & \texttt{verify\_li3\_neg23.py} \\
 Thm.~\ref{thm:li3_pow2} & \texttt{FoldLi3Pow2.\{theoremC\_k3\_q2\_shift,theoremE\_*\}} & \texttt{verify\_li3\_pow2.py} \\
 Thm.~\ref{thm:li4_main} & \texttt{FoldLi4Staggered.\{theoremA\_k4\_*,theoremD\_k4\_*,theoremE\_*\}} & \texttt{verify\_li4\_staggered.py} \\
-Ray slopes & \texttt{theoremF\_slope\_monotonicity} (all four files) & all \texttt{verify\_*.py} \\
+Ray slopes & \texttt{theoremF\_slope\_monotonicity} (all five ray files) & all \texttt{verify\_*.py} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -538,6 +540,9 @@ G.~Rhin and C.~Viola (2005), \emph{The permutation group method for the dilogari
 
 \bibitem{SaffTotik1997}
 E.~B.~Saff and V.~Totik (1997), \emph{Logarithmic Potentials with External Fields}, Grundlehren der mathematischen Wissenschaften \textbf{316}, Springer.
+
+\bibitem{TanZhang2026}
+H.~Tan and Y.~Zhang (2026), \emph{Uniform cubic bounds for irrational values of the dilogarithm}, \texttt{arXiv:2611.01066}, October 31, 2026.
 
 \bibitem{Tang2026}
 Q.~Tang (2026), \emph{Irrationality of $\Li_2(1/2)$}, Lean~4 formalization, \url{https://github.com/dtq1997/li2-half-irrationality}.
