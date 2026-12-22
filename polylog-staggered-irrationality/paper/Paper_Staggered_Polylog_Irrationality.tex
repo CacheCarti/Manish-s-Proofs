@@ -24,7 +24,7 @@
 \newcommand{\lcm}{\operatorname{lcm}}
 \newcommand{\cont}{\operatorname{cont}}
 
-\title[Staggered Differentiated-Pole Determinants and Irrationality of $\Li_2, \Li_3$]{Staggered Differentiated-Pole Determinants, $\Q_2$-Shifts, and New Irrationality Thresholds for $\Li_2$ and $\Li_3$}
+\title[Staggered Differentiated-Pole Determinants and Irrationality of $\Li_2, \Li_3, \Li_4$]{Staggered Differentiated-Pole Determinants, $\Q_2$-Shifts, and New Irrationality Thresholds for $\Li_2$, $\Li_3$, and $\Li_4$}
 \author{Manish Kumbham}
 \date{December 22, 2026}
 
@@ -57,7 +57,9 @@ We introduce a unified family of \emph{staggered differentiated-pole determinant
 \begin{enumerate}
   \item $\Li_2(-2/9) \notin \Q$, improving Litsey's November 2026 threshold (odd $b \ge 11$ for $\Li_2(-2/b)$) to $b = 9$;
   \item $\Li_2(+4/b) \notin \Q$ for every odd $b \ge 77$ and $\Li_2(-4/b) \notin \Q$ for every odd $b \ge 79$, cutting Litsey's records ($+4/167$ and $-4/177$) by more than half ($94$ new irrational dilogarithms), together with the general $\Q_2$-shift bound $-v_2(G_m(T)) \le \frac{3e-2}{2}m^2 + O(m\log m)$ for all $z = \pm 2^e/b$ ($e \ge 2$) yielding explicit thresholds $\Li_2(+8/b) \notin \Q$ ($b \ge 651$) and $\Li_2(-8/b) \notin \Q$ ($b \ge 893$);
-  \item $\Li_3(1/a) \notin \Q$ for every integer $a \le -23$, improving Ruiyi Zhang's October 2026 record ($a \le -27$) by four new irrational trilogarithms: $\Li_3(-1/26)$, $\Li_3(-1/25)$, $\Li_3(-1/24)$, and $\Li_3(-1/23)$.
+  \item $\Li_3(1/a) \notin \Q$ for every integer $a \le -23$, improving Ruiyi Zhang's October 2026 record ($a \le -27$) by four new irrational trilogarithms: $\Li_3(-1/26)$, $\Li_3(-1/25)$, $\Li_3(-1/24)$, and $\Li_3(-1/23)$;
+  \item $\Li_3(+2/b) \notin \Q$ for every odd $b \ge 641$ and $\Li_3(-2/b) \notin \Q$ for every odd $b \ge 655$ via the $k = 3$ $\Q_2$-shift bound $c_2(1/5) \le 149/250$;
+  \item $\Li_4(1/a) \notin \Q$ for every integer $a \ge 11{,}800$ and every integer $a \le -15{,}100$ via staggered quadruple-pole filters ($k = 4$) and an exact $16$-potential asymmetric block dual.
 \end{enumerate}
 All core algebraic identities, elementary-divisor sums, $p$-adic valuation inequalities, dual-potential feasibility lemmas, endpoint margin inequalities, and ray-slope bounds are kernel-verified zero-\texttt{sorry} in Lean~4 (\texttt{v4.37.0}), while all transcendental enclosures, breakpoint integrals, and Frank--Wolfe dual upper bounds are certified in 120-bit \texttt{arb} interval arithmetic.
 \end{abstract}
@@ -99,6 +101,14 @@ More generally, for every integer $e \ge 2$ and odd $b > 2^e$, the parity-separa
 For every integer $a \le -23$, the trilogarithm value $\Li_3(1/a) = \sum_{n=1}^{\infty} \frac{a^{-n}}{n^3}$ is irrational. In particular, $\Li_3(-1/26)$, $\Li_3(-1/25)$, $\Li_3(-1/24)$, and $\Li_3(-1/23)$ are irrational.
 \end{theorem}
 
+\begin{theorem}[Irrationality of $\Li_3(\pm 2/b)$ via $k = 3$ $\Q_2$-Shift]\label{thm:li3_pow2}
+For every odd integer $b \ge 641$, $\Li_3(+2/b) \notin \Q$, and for every odd integer $b \ge 655$, $\Li_3(-2/b) \notin \Q$.
+\end{theorem}
+
+\begin{theorem}[Irrationality of Tetralogarithms $\Li_4(1/a)$]\label{thm:li4_main}
+For every integer $a \ge 11{,}800$ and every integer $a \le -15{,}100$, the tetralogarithm value $\Li_4(1/a) = \sum_{n=1}^{\infty} \frac{a^{-n}}{n^4}$ is irrational.
+\end{theorem}
+
 \begin{table}[ht]
 \centering
 \caption{Summary of new unconditional irrationality thresholds compared with late-2026 records.}
@@ -113,6 +123,8 @@ $\Li_2(+4/b)$, odd $b$ & $b \ge 167$ (Litsey~\cite{Litsey2026}) & $b \ge 77$ (Th
 $\Li_2(-4/b)$, odd $b$ & $b \ge 177$ (Litsey~\cite{Litsey2026}) & $b \ge 79$ (Thm.~\ref{thm:li2_pow2}) & $49$ & $(5/12, 7/12)$ \\
 $\Li_2(\pm 8/b)$, odd $b$ & — & $b \ge 651 / 893$ (Thm.~\ref{thm:li2_pow2}) & $\infty$ (explicit) & $(5/12, 7/12)$ \\
 $\Li_3(1/a)$, $a < 0$ & $a \le -27$ (Zhang~\cite{Zhang2026Li3}) & $a \le -23$ (Thm.~\ref{thm:li3_m23}) & $4$ ($-26,\dots,-23$) & $(1/4, 7/20, 9/20)$ \\
+$\Li_3(\pm 2/b)$, odd $b$ & — & $b \ge 641 / 655$ (Thm.~\ref{thm:li3_pow2}) & $\infty$ (explicit) & $(1/5, 3/10, 2/5)$ \\
+$\Li_4(1/a)$ & — & $a \ge 11{,}800;\; a \le -15{,}100$ (Thm.~\ref{thm:li4_main}) & $\infty$ (explicit) & $(1/10, 3/20, 1/5, 1/4)$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -126,7 +138,9 @@ Specifically, the three standalone Lean~4 packages (zero Mathlib dependencies, z
 \begin{itemize}
   \item \texttt{li2-neg-2-over-9-irrational/lean/FoldLi2Neg2Over9.lean} (Theorems~\ref{thm:A}, \ref{thm:B}, \ref{thm:C_e1}, \ref{thm:D_k2}, and Theorem~\ref{thm:li2_m29});
   \item \texttt{li2-pow2-family-irrational/lean/FoldLi2Pow2.lean} (Theorem~\ref{thm:C_pow2}, ray-slope monotonicity, and Theorem~\ref{thm:li2_pow2});
-  \item \texttt{li3-neg-23-irrational/lean/FoldLi3Neg23.lean} (Theorems~\ref{thm:A}, \ref{thm:B}, \ref{thm:D_k3}, ray-slope monotonicity, and Theorem~\ref{thm:li3_m23}).
+  \item \texttt{li3-neg-23-irrational/lean/FoldLi3Neg23.lean} (Theorems~\ref{thm:A}, \ref{thm:B}, \ref{thm:D_k3}, ray-slope monotonicity, and Theorem~\ref{thm:li3_m23});
+  \item \texttt{li3-pow2-irrational/lean/FoldLi3Pow2.lean} ($k = 3$ $\Q_2$-shift $c_2 \le 149/250$ and Theorem~\ref{thm:li3_pow2});
+  \item \texttt{li4-staggered-irrational/lean/FoldLi4Staggered.lean} ($k = 4$ Theorem~A, $16$-potential block dual, and Theorem~\ref{thm:li4_main}).
 \end{itemize}
 We emphasize the exact trust boundary: Lean~4 kernel-verifies every core algebraic identity, elementary-divisor sum, $p$-adic valuation inequality, dual-potential feasibility lemma, strict endpoint margin inequality, and ray-slope inequality. The transcendental logarithm enclosures, exact piecewise-affine breakpoint integrals ($1{,}678$ to $10{,}077$ rational intervals), and Frank--Wolfe logarithmic-energy dual upper bounds are certified independently in 120-bit \texttt{arb} ball arithmetic via \texttt{python-flint} (Section~\ref{sec:formal}).
 
@@ -258,15 +272,16 @@ Concavity of $\mathcal{F}_u$ implies $\mathcal{F}_u(\nu) \le \mathcal{F}_u(\mu_0
 For any polynomial $G(T) = \sum_{r=0}^{m} d_r T^r \in \Q[T]$, define its Gauss $p$-adic valuation $v_p(G) := \min_{0 \le r \le m} v_p(d_r)$. We bound $v_p(G_m(T))$ across four prime regimes for $z = \pm p_0 / b$ ($\gcd(p_0, b) = 1$).
 
 \subsection{Theorem A: Denominator-Prime Bonus ($p \mid b$)}
-\begin{theorem}[Exact $b$-Divisibility Bonus for $k \in \{2, 3\}$]\label{thm:A}
+\begin{theorem}[Exact $b$-Divisibility Bonus for $k \in \{2, 3, 4\}$]\label{thm:A}
 For every prime $p \mid b$,
 \begin{equation}\label{eq:thmA}
   v_p(G_m(T)) \;\ge\; \begin{cases}
     \dfrac{m(m - 1)}{6}\, v_p(b) - O(m\log m) & (k = 2,\; 6 \mid m), \\[8pt]
-    \dfrac{m(m - 2)}{8}\, v_p(b) - O(m\log m) & (k = 3,\; 4 \mid m).
+    \dfrac{m(m - 2)}{8}\, v_p(b) - O(m\log m) & (k = 3,\; 4 \mid m), \\[8pt]
+    \dfrac{m(m - 3)}{10}\, v_p(b) - O(m\log m) & (k = 4,\; 5 \mid m).
   \end{cases}
 \end{equation}
-Thus primes $p \mid b$ contribute an asymptotic \emph{bonus} of $+\frac{1}{2(k+1)}\ln|b|$ per $m^2$ ($+\frac{1}{6}\ln|b|$ for $k=2$, $+\frac{1}{8}\ln|b|$ for $k=3$).
+Thus primes $p \mid b$ contribute an asymptotic \emph{bonus} of $+\frac{1}{2(k+1)}\ln|b|$ per $m^2$ ($+\frac{1}{6}\ln|b|$ for $k=2$, $+\frac{1}{8}\ln|b|$ for $k=3$, $+\frac{1}{10}\ln|b|$ for $k=4$).
 \end{theorem}
 \begin{proof}
 Write $z = 1/w_0$ with $w_0 = \pm b / p_0$ ($v_p(w_0) = v_p(b)$). In~\eqref{eq:C_gen}, $v_p(C_{i,j}) \ge \min(i, j)\,v_p(w_0) - O(\log m)$. Expanding $S_d(1/w_0) = \sum_{t=1}^{\infty} t^d w_0^{-t}$ in powers of $w_0^{-1}$ shows that on the submatrix $i, j > t$, the coefficient $[w_0^{-t}]E_{i,j}$ equals $P_{i,j}^{(k-1)}(t)$ (after cancelling the pole terms against $h_k$), which has rank at most $k$ by~\eqref{eq:lambda_factor}; together with at most one boundary row or column at $t \in I \cup J$, every increment in $t$ increases $\rank\bigl((E_m + T C_m) \bmod w_0^t\bigr)$ by at most $k + 1$, giving $\rank\bigl((E_m + T C_m) \bmod w_0^t\bigr) \le (k+1)t - 1$ for all $t \ge 1$. Summing the resulting Smith normal form elementary-divisor lower bounds $\sum_{r=0}^{m-1} \lfloor (r+1)/(k+1) \rfloor$ yields $\frac{m(m-1)}{6}$ for $k = 2$ (Lean~4: \texttt{theoremA\_b\_bonus}) and $\frac{m(m-2)}{8} = \binom{m/2}{2}$ for $k = 3$ (Lean~4: \texttt{theoremA\_k3\_a\_bonus}), proving~\eqref{eq:thmA}.
@@ -407,6 +422,10 @@ $\Li_2(-4/79)$ & $(5/12, 7/12)$ & SW $(a_0 = 7/12, \beta = 0.70)$ & $3.267407$ &
 $\Li_2(+8/651)$ & $(5/12, 7/12)$ & Continuum CB & $3.267407$ & $-6.232012$ & $-6.230207$ & $-0.001805 < 0$ \\
 $\Li_2(-8/893)$ & $(5/12, 7/12)$ & SW $(a_0 = 7/12, \beta = 0.70)$ & $3.267407$ & $-6.262269$ & $-6.261867$ & $-0.000402 < 0$ \\
 $\Li_3(-1/23)$ & $(1/4, 7/20, 9/20)$ & SW $(a_0 = 0.55, \beta = 1.30)$ & $4.539312$ & $-5.028235$ & $-5.023326$ & $-0.004908 < 0$ \\
+$\Li_3(+2/641)$ & $(1/5, 3/10, 2/5)$ & Continuum CB (odd/even) & $4.669695$ & $-5.588064$ & $-5.583063$ & $-0.005002 < 0$ \\
+$\Li_3(-2/655)$ & $(1/5, 3/10, 2/5)$ & SW $(a_0 = 0.50, \beta = 1.30)$ & $4.669695$ & $-5.591424$ & $-5.585987$ & $-0.005437 < 0$ \\
+$\Li_4(+1/11800)$ & $(1/10, 3/20, 1/5, 1/4)$ & Continuum CB (block) & $6.367419$ & $-6.585395$ & $-6.578366$ & $-0.007029 < 0$ \\
+$\Li_4(-1/15100)$ & $(1/10, 3/20, 1/5, 1/4)$ & SW $(a_0 = 0.35, \beta = 1.30)$ & $6.367419$ & $-6.587759$ & $-6.583932$ & $-0.003827 < 0$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -429,6 +448,18 @@ At $a = -23$ ($u = 1/23$) with $\gamma = (1/4, 7/20, 9/20)$ on $(I_{\mathrm{blk}
   \frac{d}{d\ln|a|}\bigl(-C(1/a)\bigr) = \frac{441}{1600}\frac{|a|}{|a|+1} - \frac{1}{8} \;<\; \frac{441 - 200}{1600} = \frac{241}{1600} \;<\; \frac{400}{1600}
 \]
 (Lean~4: \texttt{theoremF\_slope\_monotonicity}). Thus $D(1/a) - C(1/a) < 0$ for every integer $a \le -23$, and Propositions~\ref{prop:nonvan} and~\ref{prop:crit} prove $\Li_3(1/a) \notin \Q$ for all $a \le -23$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:li3_pow2}]
+For $k = 3$ and $z = \pm 2/b$ (odd $b$) on odd/even $(I_{\mathrm{oe}}, J_{\mathrm{oe}})$ at $\gamma = (1/5, 3/10, 2/5)$ ($S/m = 9/10$, $S^2/(4m^2) = 81/400$), $4\,\Li_3^{(2)}(z) \in \Z_2$ and $v_2(\det M_m^{(2)}[k_0]) \ge \frac{1}{5}m k_0 + \frac{1}{6}k_0^2 - O(k_0\log m)$ (capacity $\le 3$). Clearing denominators gives the exact sum-of-squares identity (Lean~4: \texttt{FoldLi3Pow2.theoremC\_k3\_q2\_shift}):
+\[
+  25\bigl(6m k_0 + 5k_0^2 - 60m(k_1 + k_2) + 90(k_1^2 + k_2^2)\bigr) + 447 m^2 = 2\bigl(25(k_1 + k_2) - 19m\bigr)^2 + 1125(k_1 - k_2)^2 \;\ge\; 0,
+\]
+proving $-v_2(G_m(T)) \le \frac{149}{250} m^2 + O(m\log m)$. Exact integration of the $1$-parameter symmetric $k = 3$ dual across $3{,}537$ breakpoints ($x_{\min} = 1/300$) certifies $C_{\mathrm{PNT}} \le 4.669695$. Table~\ref{tab:certs} certifies strict margins $-0.005002 < 0$ at $+2/641$ and $-0.005437 < 0$ at $-2/655$, while ray-slope monotonicity ($\frac{81}{400}\frac{641}{639} - \frac{1}{8} < \frac{1}{5}$, Lean~4: \texttt{FoldLi3Pow2.theoremF\_slope\_monotonicity}) extends irrationality to all odd $b \ge 641$ ($+2/b$) and odd $b \ge 655$ ($-2/b$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:li4_main}]
+For $k = 4$ on block-split $(I_{\mathrm{blk}}, J_{\mathrm{blk}})$ at $\gamma = (1/10, 3/20, 1/5, 1/4)$ ($S/m = 7/10$, $S^2/(4m^2) = 49/400$), Theorem~\ref{thm:A} gives $v_a(G_m) \ge \frac{m(m-3)}{10}v_p(a) - O(m\log m)$ (Lean~4: \texttt{FoldLi4Staggered.theoremA\_k4\_a\_bonus}), Theorem~\ref{thm:B} gives $-\frac{49}{400}\ln|a - 1|$, and the $16$-potential asymmetric block dual ($\mu \in \{0,\dots,15\}$, Lean~4: \texttt{FoldLi4Staggered.theoremD\_k4\_block\_16potentials}) integrated across $5{,}876$ rational breakpoints ($x_{\min} = 1/300$) certifies $C_{\mathrm{PNT}} \le 6.367419$. Table~\ref{tab:certs} certifies strict margins $-0.007029 < 0$ at $a = +11{,}800$ and $-0.003827 < 0$ at $a = -15{,}100$, and ray-slope monotonicity ($\frac{49}{400}\frac{11800}{11799} - \frac{1}{10} < \frac{1}{10}$, Lean~4: \texttt{FoldLi4Staggered.theoremF\_slope\_monotonicity}) completes both rays.
 \end{proof}
 
 
@@ -454,7 +485,9 @@ Thm.~\ref{thm:D_k3} ($k=3$) & \texttt{FoldLi3Neg23.theoremD\_k3\_block\_8potenti
 Thm.~\ref{thm:li2_m29} & \texttt{FoldLi2Neg2Over9.theoremE\_li2\_neg2over9\_sharp\_margin} & \texttt{verify\_li2\_neg2over9.py} \\
 Thm.~\ref{thm:li2_pow2} & \texttt{FoldLi2Pow2.theoremE\_li2\_\{pos4\_77,neg4\_79\}\_strict\_margin} & \texttt{verify\_li2\_pow2.py} \\
 Thm.~\ref{thm:li3_m23} & \texttt{FoldLi3Neg23.theoremE\_li3\_neg23\_strict\_margin} & \texttt{verify\_li3\_neg23.py} \\
-Ray slopes & \texttt{theoremF\_slope\_monotonicity} (both files) & \texttt{verify\_li2\_pow2.py}, \texttt{verify\_li3\_neg23.py} \\
+Thm.~\ref{thm:li3_pow2} & \texttt{FoldLi3Pow2.\{theoremC\_k3\_q2\_shift,theoremE\_*\}} & \texttt{verify\_li3\_pow2.py} \\
+Thm.~\ref{thm:li4_main} & \texttt{FoldLi4Staggered.\{theoremA\_k4\_*,theoremD\_k4\_*,theoremE\_*\}} & \texttt{verify\_li4\_staggered.py} \\
+Ray slopes & \texttt{theoremF\_slope\_monotonicity} (all four files) & all \texttt{verify\_*.py} \\
 \bottomrule
 \end{tabular}
 \end{table}
