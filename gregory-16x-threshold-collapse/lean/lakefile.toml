@@ -1,0 +1,10 @@
+name = "fold_gregory_16x"
+version = "0.1.0"
+defaultTargets = ["FoldGregory16x"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "FoldGregory16x"

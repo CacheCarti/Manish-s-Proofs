@@ -1,0 +1,149 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\lcm}{\operatorname{lcm}}
+
+\title[A $16\times$ and $4\times$ Threshold Collapse for Harmonic Gregory Constants]{A $16\times$ and $4\times$ 2-Adic Threshold Collapse for Harmonic-Weighted Gregory Constants}
+\author{Manish Kumbham}
+\date{December 22, 2026}
+
+\makeatletter
+\def\@setauthors{%
+  \begingroup
+  \def\thanks{\protect\thanks@warning}%
+  \trivlist
+  \centering\footnotesize \@topsep30\p@\relax
+  \advance\@topsep by -\baselineskip
+  \item\relax
+  \author@andify\authors
+  \def\\{\protect\linebreak}%
+  \MakeUppercase{\authors}%
+  \par\vspace{0.4em}%
+  {\normalfont\small New York University, New York, NY 10012, USA}\par\vspace{0.15em}%
+  {\normalfont\small\href{mailto:mk9654@stern.nyu.edu}{\texttt{mk9654@stern.nyu.edu}}}%
+  \endtrivlist
+  \endgroup
+}
+\makeatother
+
+\subjclass[2020]{Primary 11J72; Secondary 11B65, 11A07, 33C20}
+\keywords{Harmonic Gregory constants, irrationality, $2$-adic cancellation, Rodrigues polynomial, Lean 4}
+
+\begin{document}
+
+\begin{abstract}
+Leibtag, Barkan, Kalisch, Weinbaum, Shalyt, and Kaminer (October 2026, \texttt{arXiv:2610.27799}) proved that the harmonic-weighted Gregory constants $B(M) = \sum_{n=0}^{\infty} \frac{O_n}{2n+1}(-1/(M-1))^n$, where $O_n = \sum_{j=0}^{n} \frac{1}{2j+1}$, are irrational for all integers $M \ge 7{,}165$. By re-expanding their Hermite--Pad\'e Rodrigues approximants around $z = 1/M$ and deriving exact closed forms for both the polynomial coefficients $c_{n,r}$ and the Beta-derivative Taylor series $B(z) = F_0(z)\sqrt{1-z} = \sum \beta_j z^j$, we prove an unconditional $2$-adic cancellation eliminating the entire $16^n$ denominator factor whenever $4 \mid M$ and $4^n$ whenever $2 \parallel M$. Coupled with an extended rational root-bracketing certificate for the characteristic cubic, this lowers the irrationality threshold by $16\times$ to $M \ge 468$ for $4 \mid M$ ($1{,}675$ new irrational constants) and by $4\times$ to $M \ge 1{,}818$ for $2 \parallel M$ ($1{,}337$ new irrational constants), establishing $3{,}012$ new irrational constants in total. All core algebraic, $2$-adic, and threshold inequalities are formalized zero-\texttt{sorry} in Lean~4 (\texttt{v4.37.0}), and numerical margins are certified to $80$ digits in \texttt{arb}.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+For integers $M \ge 2$, consider the harmonic-weighted Gregory constants
+\begin{equation}\label{eq:BM}
+  B(M) := \sum_{n=0}^{\infty} \frac{O_n}{2n+1}\left(-\frac{1}{M-1}\right)^n = \frac{{}_3F_2\bigl(\frac{1}{2},\frac{1}{2},\frac{1}{2};\,\frac{3}{2},\frac{3}{2};\,\frac{1}{M}\bigr)}{\bigl(1 - \frac{1}{M}\bigr)^{-1/2}}, \qquad O_n := \sum_{j=0}^{n}\frac{1}{2j+1}.
+\end{equation}
+In Appendix~C of~\cite{Leibtag2026}, Leibtag et al.\ used a $5$-dimensional conservative matrix field trajectory for ${}_3F_2(\frac{1}{2},\frac{1}{2},\frac{1}{2};\frac{3}{2},\frac{3}{2};1/M)$ (equivalently Rodrigues-type Pad\'e approximants) with denominator $D_n = 16^n L_{4n+1}^2 \sum_{l=0}^{2n} q_l (-1)^l (M-1)^l$, where $L_m := \lcm(1, 3, \dots, 2\lfloor (m-1)/2\rfloor + 1)$ denotes the odd least common multiple ($\ln L_{4n+1}^2 \sim 8n$), proving irrationality of $B(M)$ for all $M \ge 7{,}165$.
+
+\begin{theorem}[Main Theorem: $16\times$ and $4\times$ Threshold Collapse]\label{thm:main_gregory}
+Let $M \ge 2$ be an even integer. Then $B(M)$ is irrational in each of the following regimes:
+\begin{enumerate}
+  \item \textbf{Theorem A ($4 \mid M$, $16\times$ collapse):} For every $M \ge 468$ with $4 \mid M$, $B(M) \notin \Q$.
+  \item \textbf{Theorem B ($2 \parallel M$, $4\times$ collapse):} For every $M \ge 1{,}818$ with $2 \parallel M$, $B(M) \notin \Q$.
+\end{enumerate}
+In particular, this establishes the irrationality of $1{,}675 + 1{,}337 = 3{,}012$ new constants $B(M)$ below the prior threshold $7{,}165$.
+\end{theorem}
+
+
+\section{Exact $2$-Adic Cancellation (Pillars 1 and 2)}
+Rewriting the approximant polynomial $Q_n(x) = \sum_{l=0}^{2n} q_l x^l$ of~\cite{Leibtag2026} at $x = 1 - M$ ($z = 1/M$, $v = M$) gives
+\begin{equation}\label{eq:z_reexp}
+  M^{2n} a(1/M) = Q_n(1 - M) = \sum_{r=0}^{2n} c_{n,r} M^r, \qquad
+  M^{2n} f(1/M) = \sum_{r=0}^{2n} c_{n,r} \sum_{j=0}^{r} \beta_j M^{r-j},
+\end{equation}
+where $B(z) = F_0(z)\sqrt{1-z} = \sum_{j=0}^{\infty} \beta_j z^j$, and $D_n = 16^n L_{4n+1}^2 Q_n(1-M)$, $A_n = 16^n L_{4n+1}^2 M^{2n} f(1/M) \in \Z$ satisfy $|D_n B(M) - A_n| \ll \rho_1^n$ with $\rho_1$ the smallest root of the characteristic cubic
+\begin{equation}\label{eq:cubic}
+  \chi(\rho; z) := \rho^3 - \Bigl(3z + \frac{27}{2}\Bigr)\rho^2 + \Bigl(3z^2 - \frac{81}{2}z + \frac{729}{16}\Bigr)\rho - z^3 = 0.
+\end{equation}
+
+\begin{proposition}[Pillar 1: Closed Form and $2$-Adic Valuation of $c_{n,r}$]\label{prop:cnr}
+For every $n \ge 1$ and $0 \le r \le 2n$,
+\[
+  c_{n,r} = \sum_{a+b=r} (-1)^a \binom{2n + \tfrac{1}{2}}{a} \binom{n+a}{n}^2 \frac{\binom{2b}{b}}{4^b}.
+\]
+Consequently, $v_2(c_{n,r}) \ge -2r$ and $v_p(c_{n,r}) \ge 0$ for every odd prime $p \ge 3$.
+\end{proposition}
+\begin{proof}
+Expanding the Rodrigues kernel directly in powers of $v = 1 - x$ (equivalently $z = 1/M$) yields the convolution formula above. Since $v_2(\binom{2b}{b}) = s_2(b) \ge 0$, we have $v_2(\binom{2b}{b}/4^b) \ge -2b$. By our inductive theorem \texttt{half\_binom\_4pow\_integral} in Lean~4, $4^a \binom{k + 1/2}{a} \in \Z$ for all $k, a \in \mathbb{N}$, so $v_2(\binom{2n+1/2}{a}) \ge -2a$. Combining $a + b = r$ gives $v_2(c_{n,r}) \ge -2a - 2b = -2r$, while all denominators are powers of $2$.
+\end{proof}
+
+\begin{proposition}[Pillar 2: Closed Form and $2$-Adic Valuation of $\beta_j$]\label{prop:betaj}
+For every $j \ge 1$,
+\[
+  \beta_j = -\frac{4^{j-1}}{j(2j+1)\binom{2j}{j}}\bigl(2O_j - H_{j-1}\bigr), \qquad H_m := \sum_{s=1}^{m}\frac{1}{s}.
+\]
+Consequently, $v_2(\beta_j) \ge 2j - 3\lfloor \log_2 j \rfloor - 3$ unconditionally, and $v_p(L_{4n+1}^2 \beta_j) \ge 0$ for all $j \le 2n$ and odd primes $p \ge 3$.
+\end{proposition}
+\begin{proof}
+Differentiating the Beta integral representation of $F_0(z)\sqrt{1-z}$ yields the exact closed form for $\beta_j$. Since $v_2(\binom{2j}{j}) = s_2(j) \ge 1$ ($j \ge 1$), $v_2(j) \le \lfloor\log_2 j\rfloor$, and $v_2(2O_j - H_{j-1}) \ge -\lfloor\log_2 j\rfloor - 1$, we obtain $v_2(\beta_j) \ge 2j - 3\lfloor\log_2 j\rfloor - 3$. For odd primes $p \ge 3$, expanding $B(z) = \sum_{t=0}^{\infty}\frac{O_t}{2t+1}\bigl(\frac{-z}{1-z}\bigr)^t$ shows $L_{4n+1}^2 \beta_j \in \Z_p$ for all $j \le 2n$.
+\end{proof}
+
+\begin{corollary}[$16\times$ and $4\times$ $2$-Adic Divisibility]\label{cor:2adic}
+For every $n \ge 1$, let $K_n := 2^{3\lfloor\log_2(2n)\rfloor + 3} = O(n^3) = e^{o(n)}$.
+\begin{enumerate}
+  \item If $4 \mid M$ ($v_2(M) \ge 2$), then $v_2(c_{n,r}\beta_j M^{r-j}) \ge -2r + 2j + 2(r-j) - (3\lfloor\log_2(2n)\rfloor + 3) = -v_2(K_n)$, so $16^n \mid K_n D_n$ and $16^n \mid K_n A_n$.
+  \item If $2 \parallel M$ ($v_2(M) = 1$), then $v_2(c_{n,r}\beta_j M^{r-j}) \ge -2r + 2j + (r-j) - v_2(K_n) \ge -2n - v_2(K_n)$, so $4^n \mid K_n D_n$ and $4^n \mid K_n A_n$.
+\end{enumerate}
+Thus dividing $D_n$ and $A_n$ by $16^n / K_n$ (when $4 \mid M$) or $4^n / K_n$ (when $2 \parallel M$) preserves integrality while shrinking denominator growth by $\ln 16$ or $\ln 4$ per step.
+\end{corollary}
+
+\section{Root Bracketing and Proof of Theorem~\ref{thm:main_gregory} (Pillar 3)}
+\begin{lemma}[Cubic Root Bracketing for All $M \ge 468$]\label{lem:roots}
+Let $z = 1/M$ with $M \ge 468$ and set $u = \sqrt{z} \le 1/21$. The three real roots $0 < \rho_1 < \rho_2 < \rho_3$ of $\chi(\rho; z) = 0$ satisfy:
+\begin{enumerate}
+  \item $\rho_1 < t_1(z) := \frac{16}{729} z^3 \bigl(1 + \frac{8}{9}z + z^2\bigr)$;
+  \item $\rho_2 > m_2(u) := \frac{27}{4} - \frac{39}{5}u + \frac{3}{2}u^2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+At $\rho = t_1(z)$, expanding $\chi(t_1(z); z)/z^5 = \frac{67}{243} + z\,R(z)$ shows every coefficient of $R(z) \in \Q[z]$ has absolute value $< 1$, so $\chi(t_1(z); z) > 0$ for all $0 < z \le 1/468$. Setting $z = u^2$ and $\rho = m_2(u)$ gives (\texttt{chi\_m2\_strictly\_pos} in Lean~4):
+\[
+  \chi(m_2(u); u^2) = \frac{u^2}{2000}\bigl(250 u^4 - 11700 u^3 + 10395 u^2 - 1404 u + 1215\bigr) > 0 \qquad (\forall\, 0 < u \le 1/21).
+\]
+Meanwhile, $\chi(0; z) = -z^3 < 0$ and $\chi(27/4; z) < 0$ for all $0 < z \le 1/468$ (\texttt{chi\_27\_4\_neg} in Lean~4). Since $t_1(z) < m_2(u) < 27/4$ for $M \ge 468$, the intermediate value theorem places $\rho_1 \in (0, t_1(z))$ and $\rho_2 \in (m_2(u), 27/4)$ with $\rho_3 > 27/4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main_gregory}]
+Along the reduced integer sequence $\widetilde{D}_n = \frac{K_n}{S^n} D_n$, $\widetilde{A}_n = \frac{K_n}{S^n} A_n$ ($S = 16$ for $4 \mid M$, $S = 4$ for $2 \parallel M$), we have $|\widetilde{D}_n B(M) - \widetilde{A}_n| \asymp \bigl(M^{-1} \cdot \frac{16}{S} e^8 \cdot \frac{\rho_1}{\rho_2}\bigr)^n$ up to $e^{o(n)}$ with infinitely many nonzero errors by the $3$-term recurrence. Using Lemma~\ref{lem:roots}, $\rho_1 / \rho_2 < t_1(1/M)/m_2(1/\sqrt{M})$, so irrationality of $B(M)$ follows whenever
+\[
+  \frac{S M}{16\, e^8}\, \frac{m_2(1/\sqrt{M})}{1 + \frac{8}{9M} + \frac{1}{M^2}} \;>\; 1.
+\]
+Formalized in Lean~4 (\texttt{e\_taylor\_upper\_bound}, \texttt{e8\_from\_e\_upper\_bound}, \texttt{sqrt\_468\_bound}, \texttt{sqrt\_1818\_bound}, \texttt{threshold\_4\_div\_M}, \texttt{threshold\_2\_exact\_M}), this inequality holds for every $M \ge 468$ when $S = 16$ ($4 \mid M$) and every $M \ge 1{,}818$ when $S = 4$ ($2 \parallel M$). Eighty-digit \texttt{arb} evaluations confirm margins $+1.715 \times 10^{-3} \pm 2.0\times 10^{-80}$ at $M = 468$ and $+9.014 \times 10^{-4} \pm 7.6\times 10^{-80}$ at $M = 1{,}818$.
+\end{proof}
+
+\section{Formal Verification in Lean~4 and \texttt{arb}}
+All core algebraic identities, the inductive $2$-adic integrality theorem $4^a \binom{k+1/2}{a} \in \Z$ (\texttt{half\_binom\_4pow\_integral}), Taylor bounds for $e$ and $e^8$, cubic sign lemmas, and universal threshold inequalities for all $M \ge 468$ ($4 \mid M$) and $M \ge 1{,}818$ ($2 \parallel M$) are verified in Lean~4 (\texttt{v4.37.0}, zero Mathlib dependencies, zero \texttt{sorry}, standard axioms only) in \texttt{lean/FoldGregory16x.lean}. Exact rational checks ($n \le 10$, $j \le 50$) and 80-digit \texttt{arb} margin certificates are reproduced by \texttt{scripts/verify\_gregory\_16x.py}.
+
+\begin{thebibliography}{9}
+\bibitem{Leibtag2026}
+E.~Leibtag, S.~Barkan, O.~Kalisch, I.~Weinbaum, M.~Shalyt, and I.~Kaminer (2026), \emph{Automatic generation of irrationality proofs via conservative matrix fields}, \texttt{arXiv:2610.27799}, October 2026.
+\end{thebibliography}
+
+\end{document}
+

@@ -1,0 +1,10 @@
+name = "fold_li2_neg2over9"
+version = "0.1.0"
+defaultTargets = ["FoldLi2Neg2Over9"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "FoldLi2Neg2Over9"

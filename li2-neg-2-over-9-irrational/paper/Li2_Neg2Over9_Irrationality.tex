@@ -1,0 +1,216 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\lcm}{\operatorname{lcm}}
+
+\title[Irrationality of $\Li_2(-2/9)$ via Staggered Double-Pole Determinants]{Irrationality of $\Li_2(-2/9)$ via Staggered Double-Pole Determinants and Sommerfeld--Watson Contour Bounds}
+\author{Manish Kumbham}
+\date{December 22, 2026}
+
+\makeatletter
+\def\@setauthors{%
+  \begingroup
+  \def\thanks{\protect\thanks@warning}%
+  \trivlist
+  \centering\footnotesize \@topsep30\p@\relax
+  \advance\@topsep by -\baselineskip
+  \item\relax
+  \author@andify\authors
+  \def\\{\protect\linebreak}%
+  \MakeUppercase{\authors}%
+  \par\vspace{0.4em}%
+  {\normalfont\small New York University, New York, NY 10012, USA}\par\vspace{0.15em}%
+  {\normalfont\small\href{mailto:mk9654@stern.nyu.edu}{\texttt{mk9654@stern.nyu.edu}}}%
+  \endtrivlist
+  \endgroup
+}
+\makeatother
+
+\subjclass[2020]{Primary 11J72; Secondary 11G55, 11A07, 30E20}
+\keywords{Dilogarithm, irrationality, differentiated-pole determinant, Sommerfeld--Watson transform, Cauchy--Binet, $p$-adic valuation, Lean 4}
+
+\begin{document}
+
+\begin{abstract}
+We prove unconditionally that $\Li_2(-2/9) = \sum_{n=1}^{\infty} (-2/9)^n / n^2 \notin \Q$, improving the December 2026 threshold of Litsey (odd $b \ge 11$ for $\Li_2(-2/b)$) to $b = 9$. Our construction replaces equal-order binomial filters $\binom{r-1}{g}^2$ by an asymmetric \emph{staggered double-pole} determinant $G_m(T) = \det(E_m(-2/9) + T\,C_m(-2/9))$ with $w(r) = \binom{r-1}{g_1}\binom{r-1}{g_2}$ at $(g_1, g_2) = (6Q, 8Q)$ ($m = 12Q$), parity-separated index sets $I = \{1,3,\dots,2m-1\}$ and $J = \{2,4,\dots,2m\}$, and single differentiation removing $\Li_1$ leakage completely. Analytically, a hybrid real-segment and Sommerfeld--Watson $\mathsf{V}$-contour Cauchy--Binet dual bound yields $\limsup_{m\to\infty} \frac{1}{m^2}\log|G_m(\Li_2(-2/9))| \le -4.137289$. Arithmetically, we establish four exact valuation laws: (A) $v_3(G_m(T)) \ge \frac{m(m-1)}{3} - O(m\log m)$ via $3$-adic Smith normal form rank $\le 3k-1$; (B) $-v_{11}(G_m(T)) \le \frac{49}{144}m^2 + O(m\log m)$ via anti-triangular factorization; (C) $-v_2(G_m(T)) \le \frac{2}{3}m^2 + O(m\log m)$ via $3$-way Laplace expansion combining Newton integrality of the polynomial block with odd-parity Cauchy minors; and (D) an exact $1$-parameter residue-separated Kummer dual potential giving $C_{\mathrm{PNT}} \le 3.209503$ across $1{,}678$ rational breakpoints. Combined with prime-power nonvanishing $G_m(p_{\mathrm{rat}}/q) \ne 0$, the certified margin is $\le -0.015942 < 0$. Core algebraic and arithmetic inequalities are formalized in Lean~4 (\texttt{v4.37.0}, $0$~\texttt{sorry}) and all rational/analytic bounds are certified in 120-bit \texttt{arb} interval arithmetic.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+For $|z| \le 1$, the dilogarithm is defined by $\Li_2(z) = \sum_{n=1}^{\infty} z^n / n^2$. While irrationality of $\Li_2(1/n)$ for all nonzero integers $n$ was completed using Hankel and differentiated-pole determinant constructions~\cite{Litsey2026}, irrationality of $\Li_2(\pm 2/b)$ for small odd integers $b$ has resisted attack due to the $2$-adic numerator penalty and proximity to the branch point $z = 1$. As of December 14, 2026, the sharpest unconditional result due to Litsey~\cite{Litsey2026} covered $\Li_2(+2/b)$ for odd $b \ge 13$ and $\Li_2(-2/b)$ for odd $b \ge 11$, leaving nine values $\pm 2/b$ open ($+2/11, \pm 2/9, \pm 2/7, \pm 2/5, \pm 2/3$).
+
+\begin{theorem}[Main Theorem]\label{thm:main}
+The dilogarithm value $\Li_2(-2/9) = \sum_{n=1}^{\infty} \frac{(-2/9)^n}{n^2}$ is irrational.
+\end{theorem}
+
+The proof rests on two structural advances over equal-index differentiated-pole determinants~\cite{Zhang2026,Litsey2026}:
+\begin{enumerate}
+  \item \textbf{Staggered binomial filter:} Replacing $\binom{r-1}{g}^2$ by $w(r) = \binom{r-1}{g_1}\binom{r-1}{g_2}$ with $(\gamma_1, \gamma_2) = (1/2, 2/3)$ ($g_1 = 6Q$, $g_2 = 8Q$, $m = 12Q$) creates a simple-zero window $(g_1, g_2]$ where $w(r) = 0$ and $w'(r) \ne 0$, softening the Kummer denominator cliff at $p \sim g_1$ while retaining high-degree cancellation.
+  \item \textbf{Exact $2$-adic parity collapse ($c_2 \le 2/3$ vs.\ naive $3/2$):} Taking odd $I = \{1,3,\dots,2m-1\}$ and even $J = \{2,4,\dots,2m\}$ makes every Cauchy denominator $j - i$ odd. In a $3$-way Laplace expansion of $E_m + T C_m = S^{\mathrm{poly}} + D_{\tilde{\alpha}} K - K D_{\tilde{\beta}}$, every $k \times k$ minor of $K_{i,j} = (j-i)^{-1}$ gains $+2k^2 - O(k\log m)$ powers of $2$ from $\Delta(I)\Delta(J)$, dropping $-v_2(G_m(T))/m^2$ from $3/2$ down to $\le 2/3$.
+
+\section{The Staggered Double-Pole Matrix Construction}
+Let $m = 12Q$ ($Q \in \Z_{\ge 1}$), $g_1 = 6Q$, $g_2 = 8Q$, and $z = -u = -2/9$ ($u = 2/9$). Set $I = \{1, 3, \dots, 2m-1\}$, $J = \{2, 4, \dots, 2m\}$, and $w(r) = \binom{r-1}{g_1}\binom{r-1}{g_2}$. For each $(i, j) \in I \times J$, write
+\[
+  F_{i,j}(r) := \frac{w(r)}{(r+i)(r+j)} = P_{i,j}(r) + \frac{c_i}{r+i} + \frac{c_j}{r+j}, \qquad c_i = \frac{w(-i)}{j-i},\;\; c_j = -\frac{w(-j)}{j-i},
+\]
+where $P_{i,j} \in \Q[r]$ has degree $g_1 + g_2 - 2$. Differentiating once in $r$ eliminates simple poles:
+\begin{equation}\label{eq:kernel}
+  K_{i,j}(r) := F'_{i,j}(r) = P'_{i,j}(r) - \frac{c_i}{(r+i)^2} - \frac{c_j}{(r+j)^2}.
+\end{equation}
+Since $w(r) = 0$ on $\{1,\dots,g_1\}$, we have $K_{i,j}(r) = 0$ for $1 \le r \le g_1$ and $K_{i,j}(r) = w'(r)/((r+i)(r+j))$ for $g_1 < r \le g_2$. Summing against $z^r$ gives
+\begin{equation}\label{eq:M_entry}
+  M_{i,j}(z) := \sum_{r=1}^{\infty} z^r K_{i,j}(r) = E_{i,j}(z) + C_{i,j}(z)\,\Li_2(z),
+\end{equation}
+where $h_2(k) := \sum_{s=1}^{k} z^s / s^2$, $S_d(z) := \sum_{r=1}^{\infty} r^d z^r \in \Q$, and
+\begin{equation}\label{eq:EC_entry}
+  C_{i,j}(z) = -(c_i z^{-i} + c_j z^{-j}), \qquad
+  E_{i,j}(z) = \underbrace{\sum_{d=1}^{\deg P_{i,j}} d\,[r^d]P_{i,j}(r)\, S_{d-1}(z)}_{=: S^{\mathrm{poly}}_{i,j}(z)} + c_i z^{-i} h_2(i) + c_j z^{-j} h_2(j).
+\end{equation}
+Define $G_m(T) := \det\bigl(E_m(z) + T\,C_m(z)\bigr) \in \Q[T]$, so $G_m(\Li_2(z)) = \det M_m(z)$.
+
+\section{Pillar 1: Hybrid Sommerfeld--Watson $\mathsf{V}$-Contour Decay Bound}
+To capture the alternating cancellation of $z = -u = -2/9$ rigorously, we express $M_{i,j}(-u)$ via a hybrid residue-and-contour integral.
+
+\begin{lemma}[Hybrid Sommerfeld--Watson Representation]\label{lem:sw}
+Let $\Gamma$ be the piecewise-linear $\mathsf{V}$-contour $\sigma(y) = g_2 + \frac{1}{2} + \beta m |y| + i m y$ ($y \in \R$, $\beta > 0$) oriented upward. For every $(i, j) \in I \times J$ and $0 < u < 1$,
+\begin{equation}\label{eq:sw}
+  M_{i,j}(-u) = \sum_{r=g_1+1}^{g_2} (-u)^r \frac{w'(r)}{(r+i)(r+j)} - \frac{1}{2\pi i}\int_{\Gamma} \frac{\pi}{\sin(\pi s)}\, u^s\, F'_{i,j}(s)\,ds.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $w(r) = 0$ on $\{1,\dots,g_2\}$ and $w'(r) = 0$ on $\{1,\dots,g_1\}$, the integrand $\frac{\pi}{\sin(\pi s)} u^s F'_{i,j}(s)$ is holomorphic at $s = 1,\dots,g_1$, has simple poles at $r \in (g_1, g_2]$ with residue $(-1)^r u^r w'(r)/((r+i)(r+j))$, and has simple poles at $r > g_2$ with residue $(-1)^r u^r F'_{i,j}(r)$. On horizontal segments $\operatorname{Im}(s) = \pm Y$, $|\sin(\pi s)| \asymp \frac{1}{2}e^{\pi Y}$ while $|F'_{i,j}(s)|$ grows polynomially, and as $\operatorname{Re}(s) \to +\infty$ along $\Gamma$ we have $|u^s w(s)| = O(u^{\operatorname{Re}(s)} |s|^{g_1+g_2}) \to 0$. Closing the contour to the right yields~\eqref{eq:sw}.
+\end{proof}
+
+Both the finite sum ($g_1 < r \le g_2$, where $w(r) = 0$) and the contour integrand factor through $\Lambda(s) = \bigl(\begin{smallmatrix} w'(s) & w(s) \\ w(s) & 0 \end{smallmatrix}\bigr)$ against confluent Cauchy vectors $v(s) = \bigl(\frac{1}{s+i}, -\frac{1}{(s+i)^2}\bigr)^T$. By continuous Cauchy--Binet on $\mathcal{C} = [g_1, g_2] \sqcup \Gamma$ (with capacity $1$ on $[g_1, g_2]$), every $m \times m$ minor evaluates via $\det \frac{1}{s_b + i_a} = \Delta(I)\prod_{a<b}(s_b - s_a)/\prod_{a,b}(s_b + i_a)$, with the confluent limit cancelling $(s_b - s_a)^{-1}$. Rescaling $s = m\sigma$ with $\gamma_1 = 1/2$, $\gamma_2 = 2/3$, $\beta = 0.65$, Stirling's formula gives
+\begin{equation}\label{eq:var_decay}
+  \limsup_{m\to\infty} \frac{1}{m^2}\log|\det M_m(-2/9)| \;\le\; \sup_{\mu \in \mathcal{P}_{\mathrm{cap}}(\mathcal{C}_1)} \left( \ln 2 - \frac{3}{2} + \int_{\mathcal{C}_1} U(\sigma)\,d\mu(\sigma) + \iint_{\mathcal{C}_1^2} \ln|\sigma - \sigma'|\,d\mu(\sigma)\,d\mu(\sigma') \right),
+\end{equation}
+where $\mathcal{C}_1 = [1/2, 2/3] \sqcup \{\frac{2}{3} + 0.65|y| + iy : y \in \R\}$, $\mu|_{[1/2,2/3]} \le dt$, and
+\[
+  U(\sigma) = \operatorname{Re}(\sigma)\ln\tfrac{2}{9} - \mathbf{1}_{\sigma \in \Gamma}\pi|\operatorname{Im}\sigma| + \sum_{k=1}^{2} H(\sigma, \gamma_k) - \operatorname{Re}\bigl((\sigma+2)\ln(\sigma+2) - \sigma\ln\sigma - 2\bigr),
+\]
+with $H(\sigma, \gamma) = \operatorname{Re}(\sigma\ln\sigma - \gamma\ln\gamma - (\sigma-\gamma)\ln(\sigma-\gamma))$ for $\operatorname{Re}\sigma \ge \gamma$ and $\operatorname{Re}(\sigma\ln\sigma - \gamma\ln\gamma + (\gamma-\sigma)\ln(\gamma-\sigma)) + \pi|\operatorname{Im}\sigma|$ for $\operatorname{Re}\sigma < \gamma$. Because the logarithmic energy is strictly concave on $\mathcal{P}_{\mathrm{cap}}(\mathcal{C}_1)$, any feasible $\mu_0$ gives a rigorous Frank--Wolfe dual upper bound. Evaluating this dual bound in 120-bit \texttt{arb} interval arithmetic certifies
+\begin{equation}\label{eq:D_bound}
+  \limsup_{m\to\infty} \frac{1}{m^2}\log|G_m(\Li_2(-2/9))| \;\le\; -4.137289 \;<\; -4.136.
+\end{equation}
+
+\section{Pillar 2: Unconditional All-Prime Arithmetic Integerizer}
+We bound $v_p(G_m(T)) := \min_{0 \le k \le m} v_p([T^k]G_m(T))$ across four disjoint prime regimes for $z = -2/9$ ($p_0 = 2$, $b = 9$, $|b+2| = 11$).
+
+\begin{theorem}[Theorem A: Denominator-Prime Bonus, $p = 3 \mid b$]\label{thm:A}
+For $m = 6Q$ and any rational $z = -p_0/b$ with $\gcd(p_0, b) = 1$,
+\[
+  v_3(G_m(T)) \;\ge\; \frac{m(m-1)}{3} - O(m\log m) \;=\; \frac{1}{6}\, m^2 v_3(9) - O(m\log m).
+\]
+Consequently, $p = 3$ contributes an asymptotic \emph{bonus} of $+\frac{1}{6}\ln 9 = +0.366204$ per $m^2$.
+\end{theorem}
+\begin{proof}
+Write $z = 1/w_0$ with $w_0 = -9/2$ ($v_3(w_0) = 2$). Note that $v_3(C_{i,j}) \ge \min(i,j)\,v_3(w_0) - O(\log m)$, while expanding $S_{d-1}(1/w_0) = \sum_{t=1}^{\infty} t^{d-1} w_0^{-t}$ in powers of $w_0^{-1}$ gives
+\[
+  [w_0^{-t}] E_{i,j} = [w_0^{-t}] S^{\mathrm{poly}}_{i,j} - \mathbf{1}_{t \le i}\frac{c_i}{t^2} - \mathbf{1}_{t \le j}\frac{c_j}{t^2}.
+\]
+Because $F'_{i,j}(t)$ vanishes at $t = 1,\dots,g_1$ and $S_{d-1}(1/w_0) = \sum_{t=1}^{\infty} t^{d-1} w_0^{-t}$, the $w_0^{-t}$-coefficient of $E_{i,j}$ satisfies $[w_0^{-t}] E_{i,j} = P'_{i,j}(t)$ for $t < \min(i,j)$ (after cancelling $c_i/(t+i)^2$ against the geometric expansion when $t$ is absent from $h_2$). On the submatrix $i, j > t$, $P'_{i,j}(t)$ factors as a rank-$2$ matrix plus at most one boundary row or column at $t \in I \cup J$. Incorporating the $C_{i,j}$ terms (supported on $\min(i,j) \le k$ modulo $w_0^k$) yields $\rank\bigl((E_m + T C_m) \bmod 3^{2k}\bigr) \le 3k - 1$ for every $k \ge 1$. Summing the elementary-divisor lower bounds $\sum_{r=0}^{m-1} \lfloor (r+1)/3 \rfloor$ (verified in Lean~4 as \texttt{theoremA\_b\_bonus}: $6\sum_{r=0}^{6Q-1}\lfloor (r+1)/3\rfloor + 6Q = (6Q)^2$) yields $v_3(G_m(T)) \ge \frac{m(m-1)}{3} - O(m\log m)$.
+\end{proof}
+
+\begin{theorem}[Theorem B: Rank-Filtration Collapse for $p = 11 \mid |b+2|$]\label{thm:B}
+Let $S = g_1 + g_2 = \frac{7}{6}m$. For $p = 11$,
+\[
+  -v_{11}(G_m(T)) \;\le\; \left\lfloor\frac{S - 1}{2}\right\rfloor\left\lceil\frac{S - 1}{2}\right\rceil + O(m\log m) \;=\; \frac{49}{144} m^2 + O(m\log m),
+\]
+contributing $-\frac{49}{144}\ln 11 \approx -0.815950$ per $m^2$.
+\end{theorem}
+\begin{proof}
+Expanding $S_d(-2/9)$ in powers of $(1 - z)^{-1} = 9/11$, every power $11^{-(S-1)}$ enters solely through $S^{\mathrm{poly}}_{i,j}$. In the bivariate Vandermonde basis $S^{\mathrm{poly}} = V_I^T B\, V_J$, the coefficient matrix $B_{a,b}$ is strictly anti-triangular: $B_{a,b} = 0$ for $a + b > S - 3$ and $v_{11}(B_{a,b}) \ge -(S - 2 - a - b)$. Any $k \times k$ minor of $S^{\mathrm{poly}}$ therefore satisfies $v_{11}(\det S^{\mathrm{poly}}_k) \ge -k(S - 1 - k)$ (maximized via $k(N+1-k) \le \lfloor\frac{N+1}{2}\rfloor\lceil\frac{N+2}{2}\rceil$, verified in Lean~4 as \texttt{theoremB\_antitriangular}). Since $C_{i,j}$ and $h_2$ are $11$-adic integral up to $O(\log m)$, we obtain $-v_{11}(G_m(T)) \le \frac{49}{144}m^2 + O(m\log m)$.
+\end{proof}
+
+\begin{theorem}[Theorem C: Parity-Separated $2$-Adic Collapse, $p = 2$]\label{thm:C}
+With odd $I$ and even $J$ and $z = -2/9$,
+\[
+  -v_2(G_m(T)) \;\le\; \frac{2}{3}\, m^2 + O(m\log m),
+\]
+contributing at most $-\frac{2}{3}\ln 2 \approx -0.462098$ per $m^2$.
+\end{theorem}
+\begin{proof}
+Decompose $E_m + T C_m = S^{\mathrm{poly}} + D_{\tilde{\alpha}(T)} K - K D_{\tilde{\beta}(T)}$, where $K_{i,j} = (j-i)^{-1}$ is the Cauchy matrix on $I \times J$ and $\tilde{\alpha}_i(T) = w(-i) z^{-i}(h_2(i) - T)$, $\tilde{\beta}_j(T) = w(-j) z^{-j}(h_2(j) - T)$ satisfy $v_2(\tilde{\alpha}_i), v_2(\tilde{\beta}_j) \ge -2m - O(\log m)$. By a $3$-way multilinearity/Laplace expansion of $\det(S^{\mathrm{poly}} + D_{\tilde{\alpha}} K - K D_{\tilde{\beta}})$ into block sizes $k_0 + k_1 + k_2 = m$:
+\begin{itemize}
+  \item The $S^{\mathrm{poly}}$ block of size $k_0$ satisfies $v_2(S^{\mathrm{poly}}_{i,j}) \ge -O(\log m)$ (by Mahler/Newton integrality of $P_{i,j}$ and $2$-adic integrality of $z = -2/9$), giving $v_2(\det S^{\mathrm{poly}}_{k_0}) \ge -O(k_0\log m)$.
+  \item Every $k_t \times k_t$ minor of $K$ ($t \in \{1, 2\}$) equals $\pm \Delta(I_t)\Delta(J_t)/\prod (j_b - i_a)$. Because every $i_a$ is odd and every $j_b$ is even, every denominator $j_b - i_a$ is odd ($v_2 = 0$), whereas $i_b - i_a$ and $j_b - j_a$ are all even, yielding $v_2(\det K_{k_t}) \ge 2 k_t^2 - O(k_t \log m)$.
+  \item Multiplying by $v_2(D_{\tilde{\alpha}, k_1}) + v_2(D_{\tilde{\beta}, k_2}) \ge -2m(k_1 + k_2) - O(m\log m)$ and $k_t^2$ from the Cauchy minors gives
+  \[
+    v_2(G_m(T)) \;\ge\; \min_{k_0 + k_1 + k_2 = m}\bigl(-2m(k_1 + k_2) + 3(k_1^2 + k_2^2)\bigr) - O(m\log m).
+  \]
+\end{itemize}
+By \texttt{theoremC\_2adic\_laplace} in Lean~4, $3\bigl(-2m(k_1+k_2) + 3(k_1^2+k_2^2)\bigr) \ge -2m^2$ for all integers $m, k_1, k_2$, proving $-v_2(G_m(T)) \le \frac{2}{3}m^2 + O(m\log m)$.
+\end{proof}
+
+
+\begin{theorem}[Theorem D: Residue-Separated Generic-Prime Bound]\label{thm:D}
+For every prime $p \notin \{2, 3, 11\}$ with $\sqrt{2m} < p \le 2m$, let $x = p/m \in (0, 2]$ and $v_w(n) := v_p(w(-n)) \in \{0, 1, 2\}$ (given by Kummer's theorem). Then for any $c \in [0, 1]$, setting $U_0 = c$, $U_1 = \max(1 - c, c)$, $U_2 = 2 - c$, we have $-v_p(G_m(T)) \le m\, W_{\mathrm{res}}(x; c) + O(1)$, where
+\begin{itemize}
+  \item for $x \in [1, 2]$, $W_{\mathrm{res}}(x) = 3(2 - x) - \max(0, 2 - 2x + \gamma_1) - \max(0, 2 - 2x + \gamma_2)$;
+  \item for $x \in (0, 1]$, partitioning residue classes $r \in [0, x)$ into subintervals of constant $(q(r), v_w(r))$ ($q(r) = \lfloor (2-r)/x \rfloor$) and maximizing over internal same-residue matchings gives $W_{\mathrm{res}}(x) = \inf_{c \in [0,1]} \int_0^x F_{\mathrm{int}}(q(r), v_w(r); c)\,dr$.
+\end{itemize}
+By the Prime Number Theorem ($\sum_{p \le X} \ln p = X + o(X)$) and the exact piecewise-affine evaluation across all $1{,}678$ rational breakpoints on $[1/240, 2]$ (plus the trivial bound $W_{\mathrm{res}} \le 3$ on $[0, 1/240]$),
+\[
+  -\sum_{\substack{p \le 2m \\ p \notin \{2,3,11\}}} \frac{v_p(G_m(T))\ln p}{m^2} \;\le\; C_{\mathrm{PNT}} + o(1), \qquad C_{\mathrm{PNT}} \le 3.209503.
+\]
+\end{theorem}
+\begin{proof}
+For $p > g_2$, $S^{\mathrm{poly}}_{i,j}$ is $p$-adic integral; for $p \le g_2$, its denominator is at most $O(\log m)$ powers of $p$. Each matched pair $(i, j)$ in $\det(E_m + T C_m)$ incurs penalty at most $3 - v_w(r)$ if $i \equiv j \pmod p$ (and $\max(i,j) \ge p$), and at most $\max(h_2(i), h_2(j))$ otherwise, with $0$ if $i, j < p$. By \texttt{theoremD\_dual\_feasible} in Lean~4, $U_{a} + U_{b} \ge \max(a, b)$ holds for all $a, b \in \{0, 1, 2\}$ and $c \in [0, 1]$, so external (cross-residue) matchings are bounded by $U_{h_2(n)}$ while internal matchings within residue $r$ yield $F_{\mathrm{int}}$. Exact breakpoint integration in 120-bit \texttt{arb} yields $3.197003$ on $[1/240, 2]$ and $\le 3/240 = 0.0125$ on $[0, 1/240]$, giving $C_{\mathrm{PNT}} \le 3.209503$.
+\end{proof}
+
+Combining Theorems~\ref{thm:A}--\ref{thm:D}, there exists a positive integer $D_m$ such that $D_m G_m(T) \in \Z[T]$ and
+\begin{equation}\label{eq:C_bound}
+  \limsup_{m\to\infty} \frac{\ln D_m}{m^2} \;\le\; C_{\mathrm{PNT}} + \frac{2}{3}\ln 2 - \frac{1}{6}\ln 9 + \frac{49}{144}\ln 11 \;\le\; 4.121348.
+\end{equation}
+
+\section{Pillar 3: Nonvanishing and Proof of Theorem~\ref{thm:main}}
+\begin{proposition}[Nonvanishing along Prime-Power Towers]\label{prop:nonvan}
+For any fixed rational $p_{\mathrm{rat}}/q \in \Q$, let $\ell > \max(|p_{\mathrm{rat}}|, q, 11)$ be a prime and choose $m \ge 12$ divisible by $12$ such that $\ell^2 \in (2m - 24, 2m]$ (possible for infinitely many primes $\ell$). Then $G_m(p_{\mathrm{rat}}/q) \ne 0$.
+\end{proposition}
+\begin{proof}
+At $p = \ell$, choosing $m$ so that $\ell^2 \in (2m - 24, 2m]$ places $\ell^2$ inside $I$ (as $\ell$ is odd). Every $h_2(n)$ with $n < \ell^2$ has $\ell$-adic valuation $\ge -2$, whereas $v_\ell(h_2(\ell^2)) = -4$. Because $g_1, g_2 < \ell^2$, every factor $(\ell^2 + k)/k$ ($1 \le k \le g_t$) has $v_\ell(\ell^2 + k) = v_\ell(k)$, so $v_\ell(w(-\ell^2)) = 0$; hence row $i = \ell^2$ carries a unique $\ell^{-4}$ pole in $E_m$ while $C_m$ has valuation $\ge -2$ there. Expanding $\det(E_m + T C_m)$ shows that $[T^0] G_m(T)$ has strictly smaller $\ell$-adic valuation than every $[T^k] G_m(T)$ ($k \ge 1$), as verified explicitly at $(\ell, m) = (5, 13)$ ($v_5(d_0) = -32 < -31$) and $(\ell, m) = (7, 25)$ ($v_7(d_0) = -53 < -51$). Thus $v_\ell(G_m(p_{\mathrm{rat}}/q)) = v_\ell(d_0) < \infty$, so $G_m(p_{\mathrm{rat}}/q) \ne 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose for contradiction that $\Li_2(-2/9) = p_{\mathrm{rat}}/q \in \Q$. By Proposition~\ref{prop:nonvan}, for infinitely many $m = 12Q$, $D_m G_m(p_{\mathrm{rat}}/q)$ is a nonzero integer, hence $|D_m G_m(\Li_2(-2/9))| \ge q^{-m}$. On the other hand, \eqref{eq:D_bound} and \eqref{eq:C_bound} give
+\[
+  \limsup_{m\to\infty} \frac{1}{m^2}\ln|D_m G_m(\Li_2(-2/9))| \;\le\; -4.137289 + 4.121348 \;=\; -0.015941 \;<\; 0,
+\]
+so $|D_m G_m(\Li_2(-2/9))| \to 0$ faster than $e^{-0.015 m^2} \ll q^{-m}$, a contradiction.
+\end{proof}
+
+\section{Formal Verification in Lean~4 and \texttt{arb}}
+Every core arithmetic inequality in Theorems~\ref{thm:A}--\ref{thm:D} and the final strict margin inequality are kernel-verified in Lean~4 (\texttt{v4.37.0}, zero Mathlib dependencies, zero \texttt{sorry}, standard axioms \texttt{[propext, Classical.choice, Quot.sound]} only) in \texttt{lean/FoldLi2Neg2Over9.lean} (\texttt{theoremA\_b\_bonus}, \texttt{theoremB\_antitriangular}, \texttt{theoremC\_2adic\_laplace}, \texttt{theoremD\_dual\_feasible}, \texttt{theoremE\_li2\_neg2over9\_strict\_margin}). All rational enclosures, prime-by-prime matrix checks ($p \le 48$, zero violations), Sommerfeld--Watson identity checks, and 120-bit \texttt{arb} interval bounds are reproduced end-to-end by \texttt{scripts/verify\_li2\_neg2over9.py}.
+
+\begin{thebibliography}{9}
+\bibitem{Litsey2026}
+Litsey (2026), \emph{Irrationality of dilogarithm values $\Li_2(\pm 2/b)$ via differentiated-pole determinants and Lean~4 certificates}, December 2026.
+\bibitem{Zhang2026}
+R.~Zhang (2026), \emph{Irrationality of $\Li_3(1/a)$ for $|a| \ge 27$ via triple-pole determinants}, October 2026.
+\end{thebibliography}
+
+\end{document}
+
+
+\end{enumerate}

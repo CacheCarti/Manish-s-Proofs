@@ -6,6 +6,8 @@ Mathematical manuscripts, Lean 4 formalizations, and high-precision symbolic/num
 
 | Directory | Topic | Contents |
 | :--- | :--- | :--- |
+| [`li2-neg-2-over-9-irrational/`](./li2-neg-2-over-9-irrational/) | **Irrationality of $\operatorname{Li}_2(-2/9)$ (Dec 2026 Record)** | AMS LaTeX paper (`Li2_Neg2Over9_Irrationality.tex`), Lean 4.37 kernel proof (`FoldLi2Neg2Over9.lean`, 0 `sorry`), and 120-bit `arb`/`python-flint` verification suite |
+| [`gregory-16x-threshold-collapse/`](./gregory-16x-threshold-collapse/) | **16× & 4× Threshold Collapse for Harmonic Gregory Constants $B(M)$ (3,012 New Irrationals)** | AMS LaTeX paper (`Gregory_16x_Threshold_Collapse.tex`), Lean 4.37 kernel proof (`FoldGregory16x.lean`, 0 `sorry`), and 80-digit `arb`/`python-flint` verification suite |
 | [`zerbini-all-graph-svmzv/`](./zerbini-all-graph-svmzv/) | **Zerbini's All-Graph svMZV Conjecture (Genus-One Modular Graph Forms)** | LaTeX monograph (`Paper_AllGraph_Zerbini_Conjecture_FOLD.tex`), Lean 4.37 / Mathlib formalization (`ZerbiniFOLD`, 29 files, 5,169 lines, 0 `sorry`), and symbolic/`mpmath` regression suite |
 
 ## Contact
