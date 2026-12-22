@@ -1,0 +1,10 @@
+name = "fold_li3_neg23"
+version = "0.1.0"
+defaultTargets = ["FoldLi3Neg23"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "FoldLi3Neg23"

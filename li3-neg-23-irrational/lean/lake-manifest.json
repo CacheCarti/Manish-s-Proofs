@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "fold_li3_neg23",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

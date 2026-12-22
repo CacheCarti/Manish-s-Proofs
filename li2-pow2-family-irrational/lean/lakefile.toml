@@ -1,0 +1,10 @@
+name = "fold_li2_pow2"
+version = "0.1.0"
+defaultTargets = ["FoldLi2Pow2"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "FoldLi2Pow2"

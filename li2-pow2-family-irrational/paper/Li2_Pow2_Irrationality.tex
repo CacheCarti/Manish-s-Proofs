@@ -1,0 +1,109 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\rank}{\operatorname{rank}}
+
+\title[Irrationality of $\Li_2(\pm 4/b)$ and Power-of-2 Numerator Dilogarithms]{Irrationality of $\Li_2(+4/b)$ for Odd $b \ge 77$, $\Li_2(-4/b)$ for Odd $b \ge 79$, and General $\mathbb{Q}_2$-Shift Bounds for $\Li_2(\pm 2^e/b)$}
+\author{Manish Kumbham}
+\date{December 22, 2026}
+
+\makeatletter
+\def\@setauthors{%
+  \begingroup
+  \def\thanks{\protect\thanks@warning}%
+  \trivlist
+  \centering\footnotesize \@topsep30\p@\relax
+  \advance\@topsep by -\baselineskip
+  \item\relax
+  \author@andify\authors
+  \def\\{\protect\linebreak}%
+  \MakeUppercase{\authors}%
+  \par\vspace{0.4em}%
+  {\normalfont\small New York University, New York, NY 10012, USA}\par\vspace{0.15em}%
+  {\normalfont\small\href{mailto:mk9654@stern.nyu.edu}{\texttt{mk9654@stern.nyu.edu}}}%
+  \endtrivlist
+  \endgroup
+}
+\makeatother
+
+\subjclass[2020]{Primary 11J72; Secondary 11G55, 11A07, 30E20}
+\keywords{Dilogarithm, irrationality, $\mathbb{Q}_2$-shift, staggered double-pole determinant, Sommerfeld--Watson transform, Lean 4}
+
+\begin{document}
+
+\begin{abstract}
+We prove unconditionally that $\Li_2(+4/b) \notin \Q$ for every odd integer $b \ge 77$ and $\Li_2(-4/b) \notin \Q$ for every odd integer $b \ge 79$, improving the November 2026 records of Litsey ($+4/167$ and $-4/177$, \texttt{hexagon:2611.00848v1}) by more than a factor of two and establishing $94$ brand-new irrational dilogarithm values ($45$ positive and $49$ negative). The key mechanism is a general $\mathbb{Q}_2$-shift valuation theorem for staggered double-pole Cauchy determinants $G_m(T) = \det(E_m(\pm 2^e/b) + T\,C_m(\pm 2^e/b))$ on parity-separated odd/even index sets $I = \{1,3,\dots,2m-1\}$, $J = \{2,4,\dots,2m\}$: shifting $T \mapsto T - \Li_2^{(2)}(\pm 2^e/b)$ over $\Z_2$ yields the exact, zero-slack asymptotic $2$-adic bound $-v_2(G_m(T)) \le \frac{3e-2}{2}m^2 + O(m\log m)$ for every $e \ge 2$ at $\gamma = (5/12, 7/12)$, saving a full $\ln 2 \approx 0.6931$ per $m^2$ over generic numerator-prime bounds. Combined with exact $3{,}778$-breakpoint integration ($C_{\mathrm{PNT}} \le 3.267407$), Cauchy--Binet and Hybrid Sommerfeld--Watson dual upper bounds certify strict margins $-0.006630 < 0$ at $+4/77$ and $-0.027129 < 0$ at $-4/79$, and ray-slope monotonicity extends both results to all larger odd $b$. Core theorems are kernel-verified in Lean~4 (\texttt{v4.37.0}, $0$~\texttt{sorry}) and all bounds are certified in 120-bit \texttt{arb}.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+In November 2026, Litsey~\cite{Litsey2026} used Tang's normalized Hankel determinants to establish irrationality and measures for $\Li_2(\pm 2/b)$ ($b \ge 13, 11$) as well as the first numerator-$4$ thresholds $\Li_2(+4/b)$ for odd $b \ge 167$ and $\Li_2(-4/b)$ for odd $b \ge 177$. In our companion work on $\Li_2(-2/9)$, we introduced parity-separated staggered double-pole Cauchy determinants with $I = \{1,3,\dots,2m-1\}$, $J = \{2,4,\dots,2m\}$ and $w(r) = \binom{r-1}{g_1}\binom{r-1}{g_2}$. Here we establish the general $\mathbb{Q}_2$-shift theorem for arbitrary power-of-$2$ numerators $z = \pm 2^e / b$ ($e \ge 2$, odd $b$) and apply it at $(\gamma_1, \gamma_2) = (5/12, 7/12)$ ($S = 1$) to cut both numerator-$4$ thresholds by more than half:
+
+\begin{theorem}[Main Theorem]\label{thm:li2_pow2}
+Let $b$ be an odd positive integer.
+\begin{enumerate}
+  \item For every odd $b \ge 77$, $\Li_2(+4/b) \notin \Q$ ($45$ new irrational values below $167$).
+  \item For every odd $b \ge 79$, $\Li_2(-4/b) \notin \Q$ ($49$ new irrational values below $177$).
+\end{enumerate}
+\end{theorem}
+
+
+\section{General $\mathbb{Q}_2$-Shift Valuation Theorem for $z = \pm 2^e / b$}
+Let $m = 12Q$, $g_1 = 5Q$, $g_2 = 7Q$ ($\gamma = (5/12, 7/12)$, $S = 1$), $I = \{1,3,\dots,2m-1\}$, $J = \{2,4,\dots,2m\}$, and $w(r) = \binom{r-1}{g_1}\binom{r-1}{g_2}$. Define $F_{i,j}(r) = \frac{w(r)}{(r+i)(r+j)}$, $K_{i,j}(r) = F'_{i,j}(r)$, and $G_m(T) = \det(E_m(z) + T\,C_m(z))$ where $M_{i,j}(z) = \sum_{r=g_1+1}^\infty z^r K_{i,j}(r) = E_{i,j}(z) + C_{i,j}(z)\Li_2(z)$.
+
+\begin{theorem}[General Power-of-$2$ $\mathbb{Q}_2$-Shift Collapse]\label{thm:pow2_c2}
+Let $z = \pm 2^e / b$ with $e \ge 2$ and odd $b > 2^e$, and $(\gamma_1, \gamma_2) = (5/12, 7/12)$. Then
+\[
+  -v_2(G_m(T)) \;\le\; \frac{3e - 2}{2}\, m^2 + O(m\log m).
+\]
+In particular, for $e = 2$ ($z = \pm 4/b$), $-v_2(G_m(T)) \le 2 m^2 + O(m\log m)$, saving a full $\ln 2$ per $m^2$ relative to generic numerator-prime bounds ($3 m^2$).
+\end{theorem}
+\begin{proof}
+Because $v_2(z) = e \ge 2$, the $2$-adic dilogarithm $\Li_2^{(2)}(z) = \sum_{n=1}^{\infty} z^n/n^2$ lies in $\Z_2$ (as $v_2(z^n/n^2) = en - 2v_2(n) \ge 0$), and $M_m^{(2)}(z) := \sum_{r=g_1+1}^\infty z^r F'_{i,j}(r)$ converges in $\Q_2^{m \times m}$ with every entry satisfying $v_2(M_{i,j}^{(2)}) \ge e g_1 - O(\log m) = \frac{5e}{12}m - O(\log m)$. Shifting $\widetilde{T} = T - \Li_2^{(2)}(z)$ is a $\Z_2$-unimodular substitution preserving $v_2(G_m(T))$ identically, so $G_m(T) = \det(M_m^{(2)}(z) + \widetilde{T}\, C_m(z))$. Expanding $C_m(z) = -(D_\alpha K - K D_\beta)$ via $3$-way Laplace expansion into block sizes $k_0 + k_1 + k_2 = m$:
+\begin{itemize}
+  \item $v_2(\det M_m^{(2)}[k_0]) \ge \frac{5e}{12} m k_0 - O(k_0\log m)$;
+  \item $v_2(D_\alpha[k_1]) + v_2(D_\beta[k_2]) \ge -e(2m k_1 - k_1^2) - e(2m k_2 - k_2^2) - O(m\log m)$;
+  \item since $I$ is odd and $J$ is even, every $j - i$ is odd, so $v_2(\det K[k_t]) \ge 2 k_t^2 - O(k_t\log m)$.
+\end{itemize}
+Adding all contributions and multiplying by $12$ gives the exact algebraic identity (verified in Lean~4 as \texttt{theoremC\_pow2\_general} for all $e \ge 2$ and $s = k_1 + k_2 \le m$):
+\[
+  5e m(m - s) - 24 e m s + 12(e+2)(k_1^2 + k_2^2) + 6(3e-2)m^2
+  = (m - s)\bigl((23e - 12)m - 6(e+2)s\bigr) + 6(e+2)(k_1 - k_2)^2 \;\ge\; 0,
+\]
+proving $-v_2(G_m(T)) \le \frac{3e-2}{2}m^2 + O(m\log m)$.
+\end{proof}
+
+\section{Remaining Arithmetic Bounds, Analytic Decay, and Proof of Theorem~\ref{thm:li2_pow2}}
+By the exact $p$-adic theorems established in our companion work on $\Li_2(-2/9)$ (and verified here at $\gamma = (5/12, 7/12)$):
+\begin{itemize}
+  \item \textbf{Theorem A ($p \mid b$):} $v_p(G_m(T)) \ge \frac{m(m-1)}{6}v_p(b) - O(m\log m)$ (\texttt{theoremA\_b\_bonus}), giving $+\frac{1}{6}\ln b$.
+  \item \textbf{Theorem B ($p \mid |b \mp 4|$):} Since $S = \gamma_1 + \gamma_2 = 1$, $-v_p(G_m(T)) \le \frac{1}{4}m^2 v_p(|b \mp 4|) + O(m\log m)$, giving $-\frac{1}{4}\ln|b \mp 4|$.
+  \item \textbf{Theorem D (Generic primes $p \le 2m$):} Integrating the $1$-parameter residue-separated Kummer dual (\texttt{theoremD\_dual\_feasible}) across all $3{,}778$ rational breakpoints on $[1/360, 2]$ plus tail $3/360$ certifies $C_{\mathrm{PNT}} \le 3.267407 < 3.268$ in 120-bit \texttt{arb}.
+\end{itemize}
+Analytically, at $z = +4/77$, the continuum Cauchy--Binet dual upper bound certifies $D_{\mathrm{CB}}(+4/77) \le -5.008978$ vs.\ $C(+4/77) \ge -5.002349$, giving strict margin $-0.006630 < 0$ (\texttt{theoremE\_li2\_pos4\_77\_strict\_margin}). At $z = -4/79$, the hybrid real-segment + Sommerfeld--Watson $\mathsf{V}$-contour ($\beta = 0.70$) dual bound certifies $D_{\mathrm{SW}}(-4/79) \le -5.057299$ vs.\ $C(-4/79) \ge -5.030170$, giving strict margin $-0.027129 < 0$ (\texttt{theoremE\_li2\_neg4\_79\_strict\_margin}). Combined with prime-power tower nonvanishing ($\ell^2 \in (2m-24, 2m]$) and ray-slope monotonicity (decay slope $\le -5/12$ vs.\ arithmetic slope $\le \frac{1}{4}\frac{77}{73} - \frac{1}{6} < \frac{5}{12}$, formalized as \texttt{theoremF\_slope\_monotonicity}), irrationality holds for every odd $b \ge 77$ ($+4/b$) and every odd $b \ge 79$ ($-4/b$).
+
+\begin{thebibliography}{9}
+\bibitem{Litsey2026}
+S.~Litsey (2026), \emph{Irrationality measures for dilogarithms of rational numbers}, Hexagon preprint \texttt{hexagon:2611.00848v1}, November 23, 2026.
+\end{thebibliography}
+
+\end{document}

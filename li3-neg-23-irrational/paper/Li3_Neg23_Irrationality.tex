@@ -1,0 +1,105 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\rank}{\operatorname{rank}}
+
+\title[Irrationality of $\Li_3(1/a)$ for $a \le -23$ via Staggered Triple-Pole Determinants]{Irrationality of $\Li_3(1/a)$ for Every Integer $a \le -23$ via Staggered Triple-Pole Determinants}
+\author{Manish Kumbham}
+\date{December 22, 2026}
+
+\makeatletter
+\def\@setauthors{%
+  \begingroup
+  \def\thanks{\protect\thanks@warning}%
+  \trivlist
+  \centering\footnotesize \@topsep30\p@\relax
+  \advance\@topsep by -\baselineskip
+  \item\relax
+  \author@andify\authors
+  \def\\{\protect\linebreak}%
+  \MakeUppercase{\authors}%
+  \par\vspace{0.4em}%
+  {\normalfont\small New York University, New York, NY 10012, USA}\par\vspace{0.15em}%
+  {\normalfont\small\href{mailto:mk9654@stern.nyu.edu}{\texttt{mk9654@stern.nyu.edu}}}%
+  \endtrivlist
+  \endgroup
+}
+\makeatother
+
+\subjclass[2020]{Primary 11J72; Secondary 11G55, 11A07, 30E20}
+\keywords{Trilogarithm, irrationality, staggered triple-pole determinant, Sommerfeld--Watson transform, Cauchy--Binet, Lean 4}
+
+\begin{document}
+
+\begin{abstract}
+We prove unconditionally that $\Li_3(1/a) = \sum_{n=1}^{\infty} a^{-n}/n^3 \notin \Q$ for every integer $a \le -23$, improving the October 2026 record of Ruiyi Zhang ($a \le -27$, Zenodo~23395794) by four new integers: $-26, -25, -24, -23$. Our construction replaces equal-order binomial filters $\binom{r-1}{g}^3$ by an asymmetric \emph{staggered triple-pole} filter $w(r) = \binom{r-1}{g_1}\binom{r-1}{g_2}\binom{r-1}{g_3}$ at $(\gamma_1, \gamma_2, \gamma_3) = (1/4, 7/20, 9/20)$ ($m = 20Q$, $(g_1, g_2, g_3) = (5Q, 7Q, 9Q)$) on block-split index sets $I = \{1,\dots,m\}$ and $J = \{m+1,\dots,2m\}$, with second derivative $K_{i,j}(r) = F''_{i,j}(r)$ eliminating $\Li_1$ and $\Li_2$ completely. Analytically, a hybrid real-segment ($[g_1, a_0]$ with capacities $1, 2, 3$ across $(g_1, g_2], (g_2, g_3], (g_3, a_0]$) and Sommerfeld--Watson $\mathsf{V}$-contour ($\sigma(y) = 0.55 + 1.30|y| + iy$) Cauchy--Binet dual bound yields $D_{\mathrm{dual}}(-1/23) \le -5.028235$. Arithmetically, exact $a$-divisibility ($v_a \ge \binom{m/2}{2}$), anti-triangular $|a-1|$ filtration ($-v_{|a-1|} \le \frac{441}{1600}m^2$), and an exact 8-potential asymmetric block dual across $10{,}077$ rational breakpoints ($C_{\mathrm{PNT}} \le 4.539312$) give $C(-23) \ge -5.023326$, certifying strict margin $\le -0.004908 < 0$ at $a = -23$. Slope monotonicity extends the proof to all $a \le -23$. Core arithmetic, dual-feasibility, margin, and slope inequalities are formalized zero-\texttt{sorry} in Lean~4 (\texttt{v4.37.0}), and all rational/analytic bounds are certified in 120-bit \texttt{arb}.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Construction}
+For $|z| \le 1$, the classical trilogarithm is $\Li_3(z) = \sum_{n=1}^{\infty} z^n / n^3$. Following Marcovecchio ($a \ge 486$, $a \le -471$) and Ruiyi Zhang~\cite{Zhang2026} ($a \ge 27$, $a \le -27$ via equal-order filters $\binom{r-1}{g}^3$), we establish:
+
+\begin{theorem}[Main Theorem]\label{thm:li3_main}
+For every integer $a \le -23$, the trilogarithm value $\Li_3(1/a)$ is irrational. In particular, $\Li_3(-1/26)$, $\Li_3(-1/25)$, $\Li_3(-1/24)$, and $\Li_3(-1/23)$ are irrational.
+\end{theorem}
+
+Let $m = 20Q$ ($Q \in \Z_{\ge 1}$), $g_1 = 5Q$, $g_2 = 7Q$, $g_3 = 9Q$ (ratios $\gamma = (1/4, 7/20, 9/20)$, sum $S = 21/20$), $I = \{1, \dots, m\}$, $J = \{m+1, \dots, 2m\}$, and $w(r) = \prod_{t=1}^{3}\binom{r-1}{g_t}$. For $(i, j) \in I \times J$, write $F_{i,j}(r) = \frac{w(r)}{(r+i)(r+j)} = P_{i,j}(r) + \frac{c_i}{r+i} + \frac{c_j}{r+j}$ ($c_i = \frac{w(-i)}{j-i}$, $c_j = -\frac{w(-j)}{j-i}$) and differentiate twice:
+\begin{equation}\label{eq:k3_kernel}
+  K_{i,j}(r) := F''_{i,j}(r) = P''_{i,j}(r) + \frac{2c_i}{(r+i)^3} + \frac{2c_j}{(r+j)^3}.
+\end{equation}
+Summing against $z^r$ ($z = -u = 1/a$, $u = 1/|a|$) yields $M_{i,j}(z) = \sum_{r = g_1 + 1}^{\infty} z^r K_{i,j}(r) = E_{i,j}(z) + C_{i,j}(z)\,\Li_3(z)$ with zero $\Li_1, \Li_2$ leakage, where $C_{i,j}(z) = 2(c_i z^{-i} + c_j z^{-j})$ and $E_{i,j}(z) = S^{\mathrm{poly}}_{i,j}(z) - 2(c_i z^{-i} h_3(i) + c_j z^{-j} h_3(j))$ ($h_3(n) = \sum_{s=1}^{n} z^s / s^3$). Set $G_m(T) := \det(E_m(z) + T\, C_m(z)) \in \Q[T]$.
+
+
+\section{Hybrid Sommerfeld--Watson Decay Bound (Pillar 1)}
+Let $R_{\mathrm{cut}} = \lfloor a_0 m \rfloor$ with $a_0 = 0.55 > \gamma_3 = 0.45$, and let $\Gamma: \sigma(y) = a_0 + 1.30|y| + iy$ ($y \in \R$) oriented upward. For every $(i, j) \in I \times J$ and $0 < u < 1$, Cauchy's residue theorem yields
+\begin{equation}\label{eq:k3_sw}
+  M_{i,j}(-u) = \sum_{r=g_1+1}^{R_{\mathrm{cut}}} (-u)^r F''_{i,j}(r) - \frac{1}{2\pi i}\int_{\Gamma} \frac{\pi}{\sin(\pi s)}\, u^s\, F''_{i,j}(s)\,ds.
+\end{equation}
+On the real segment $[g_1, a_0]$, the $3 \times 3$ coupling matrix $\Lambda(s)$ between confluent Cauchy columns $\bigl(\frac{1}{s+i}, \frac{-1}{(s+i)^2}, \frac{1}{(s+i)^3}\bigr)^T$ has rank $1$ on $(g_1, g_2]$ ($w = w' = 0$), rank $2$ on $(g_2, g_3]$ ($w = 0, w' \ne 0$), and rank $3$ on $(g_3, a_0]$. Applying continuous Cauchy--Binet on $\mathcal{C}_1 = [1/4, 0.55] \sqcup \{0.55 + 1.30|y| + iy\}$ with block-split Vandermonde normalization $\frac{1}{m^2}\ln(\Delta(I)\Delta(J)) \to -\frac{3}{2}$, Stirling's formula gives a strictly concave logarithmic-energy problem whose Frank--Wolfe dual upper bound certifies at $a = -23$ ($u = 1/23$):
+\begin{equation}\label{eq:k3_D}
+  \limsup_{m\to\infty} \frac{1}{m^2}\log|G_m(\Li_3(-1/23))| \;\le\; -5.028235 \;<\; -5.027.
+\end{equation}
+
+\section{All-Prime Arithmetic Integerizer (Pillar 2)}
+For $z = 1/a$ ($a \le -23$), the valuation $v_p(G_m(T))$ satisfies three exact laws:
+\begin{enumerate}
+  \item \textbf{Theorem A ($p \mid a$):} Expanding $E_m + T C_m$ in powers of $a^{-1}$ gives $\rank\bigl((E_m + T C_m) \bmod a^k\bigr) \le 4k - 1$ for all $k \ge 1$. By \texttt{theoremA\_k3\_a\_bonus} in Lean~4 ($\sum_{r=0}^{4Q-1}\lfloor(r+1)/4\rfloor = Q(2Q-1) = \binom{m/2}{2}$), $v_p(G_m(T)) \ge \frac{m(m-2)}{8}v_p(a) - O(m\log m)$, contributing $+\frac{1}{8}\ln|a|$ per $m^2$.
+  \item \textbf{Theorem B ($p \mid |a - 1|$):} Anti-triangular factorization of $S^{\mathrm{poly}}$ of degree $S - 2$ ($S = g_1 + g_2 + g_3 = \frac{21}{20}m$) yields $-v_p(G_m(T)) \le \lfloor\frac{S-2}{2}\rfloor\lceil\frac{S-2}{2}\rceil v_p(|a-1|) + O(m\log m)$ (\texttt{theoremB\_antitriangular}), contributing $-\frac{441}{1600}\ln|a - 1|$ per $m^2$.
+  \item \textbf{Theorem D (Generic primes $p \le 2m$, $p \nmid a(a-1)$):} On $I = [0, 1]$ and $J = [1, 2]$, each node $n \ge p$ carries type $a(n) = \max(0, 3 - v_w(n)) \in \{0, 1, 2, 3\}$ and each $n < p$ has type $0$. For each bitmask $\mu \in \{0, \dots, 7\}$, the asymmetric dual potentials $(U_I^{(\mu)}, U_J^{(\mu)})$ choosing either constant cover $(0, 1)$ or active cover $(1_{a \ge t}, 1_{b \ge t})$ on each layer $t \in \{1, 2, 3\}$ satisfy $U_I^{(\mu)}(a) + U_J^{(\mu)}(b) \ge \max(a, b)$ (\texttt{theoremD\_k3\_block\_8potentials}). Integrating $\min_\mu W_{\mathrm{block}}^{(\mu)}(x)$ exactly across all $10{,}077$ rational breakpoints on $[1/600, 2]$ plus the tail bound $4/600$ on $[0, 1/600]$ certifies $C_{\mathrm{PNT}} \le 4.539312 < 4.540$.
+\end{enumerate}
+Hence there exists $D_m \in \Z_{>0}$ with $D_m G_m(T) \in \Z[T]$ and, at $a = -23$,
+\begin{equation}\label{eq:k3_C}
+  \limsup_{m\to\infty}\frac{\ln D_m}{m^2} \;\le\; 4.539312 - \frac{1}{8}\ln 23 + \frac{441}{1600}\ln 24 \;\le\; 5.023326.
+\end{equation}
+
+\section{Nonvanishing, Ray Monotonicity, and Proof of Theorem~\ref{thm:li3_main}}
+Along prime-power towers $\ell^2 \in (2m - 40, 2m]$ ($\ell > \max(|p_{\mathrm{rat}}|, q, |a|+1)$), $h_3(\ell^2)$ produces a unique $\ell^{-6}$ pole at $j = \ell^2 \in J$ with $v_\ell(w(-\ell^2)) = 0$ (since $g_t < \ell^2$), forcing $v_\ell(d_0) < \min_{k \ge 1} v_\ell(d_k)$ and hence $G_m(p_{\mathrm{rat}}/q) \ne 0$. At $a = -23$, \eqref{eq:k3_D} and \eqref{eq:k3_C} certify the strict margin $-5.028235 + 5.023326 = -0.004908 < 0$ (\texttt{theoremE\_li3\_neg23\_strict\_margin}), proving $\Li_3(-1/23) \notin \Q$. For all $a \le -23$, differentiating the dual bound in $\ln|a|$ gives decay slope $-\int \operatorname{Re}(\sigma)\,d\mu(\sigma) \le -\gamma_1 = -1/4 = -400/1600$, while the arithmetic slope is $\frac{441}{1600}\frac{|a|}{|a|+1} - \frac{1}{8} < \frac{241}{1600} < \frac{400}{1600}$ (\texttt{theoremF\_slope\_monotonicity}). Thus the margin strictly decreases for all $a \le -23$, completing the proof.
+
+\section{Formal Certification}
+All core algebraic, dual-feasibility, margin, and ray-slope theorems are verified in Lean~4 (\texttt{v4.37.0}, zero Mathlib, zero \texttt{sorry}, standard axioms only) in \texttt{lean/FoldLi3Neg23.lean}. All 120-bit \texttt{arb} interval certificates, exact FLINT checks, and Sommerfeld--Watson identity checks (\texttt{err = 2.65e-23}) are reproduced by \texttt{scripts/verify\_li3\_neg23.py}.
+
+\begin{thebibliography}{9}
+\bibitem{Zhang2026}
+R.~Zhang (2026), \emph{Irrationality of the trilogarithm at reciprocals of integers of absolute value at least $27$}, Zenodo preprint, DOI:\,\texttt{10.5281/zenodo.23395794}, October 15, 2026.
+\end{thebibliography}
+
+\end{document}
