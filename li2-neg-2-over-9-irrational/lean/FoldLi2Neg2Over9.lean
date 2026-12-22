@@ -121,10 +121,38 @@ theorem theoremE_li2_neg2over9_strict_margin :
       < -1440000 := by
   omega
 
+/-! ### Theorem C' (Session 8 Upgrade): 2-Adic Shift `c_2 <= 15/28` via `M_m^{(2)} + (T - Li_2^{(2)}) C_m` -/
+
+theorem theoremC_prime_2adic_shift (m k1 k2 : Int) :
+    -15 * m^2 ≤ 7 * (2 * m * (m - k1 - k2) + (m - k1 - k2)^2 - 8 * m * (k1 + k2) + 12 * (k1^2 + k2^2)) := by
+  have hsq : 0 ≤ (7 * (k1 + k2) - 6 * m) * (7 * (k1 + k2) - 6 * m)
+               + 42 * ((k1 - k2) * (k1 - k2)) := by
+    have sq_nn : ∀ x : Int, 0 ≤ x * x := fun x => by
+      rcases Int.le_total 0 x with hx | hx
+      · exact Int.mul_nonneg hx hx
+      · have : (-x) * (-x) = x * x := by grind
+        rw [← this]; exact Int.mul_nonneg (by omega) (by omega)
+    have h1 := sq_nn (7 * (k1 + k2) - 6 * m)
+    have h2 := Int.mul_nonneg (by decide : (0 : Int) ≤ 42) (sq_nn (k1 - k2))
+    omega
+  have hid : 7 * (2 * m * (m - k1 - k2) + (m - k1 - k2)^2 - 8 * m * (k1 + k2) + 12 * (k1^2 + k2^2)) + 15 * m^2
+           = (7 * (k1 + k2) - 6 * m) * (7 * (k1 + k2) - 6 * m) + 42 * ((k1 - k2) * (k1 - k2)) := by
+    grind
+  omega
+
+theorem theoremE_li2_neg2over9_sharp_margin :
+    -- With c_2 <= 15/28, common denominator 1008 * 1000000 = 1008000000:
+    -- Strict margin < -1/10 = -100800000 / 1008000000 (6.7x wider safety margin!)
+    1008 * (-4136000 : Int) + 1008 * 3212000 + 540 * 693148 - 168 * 2197224 + 343 * 2397896
+      < -100800000 := by
+  omega
+
 #print axioms theoremA_b_bonus
 #print axioms theoremB_antitriangular
 #print axioms theoremC_2adic_laplace
+#print axioms theoremC_prime_2adic_shift
 #print axioms theoremD_dual_feasible
 #print axioms theoremE_li2_neg2over9_strict_margin
+#print axioms theoremE_li2_neg2over9_sharp_margin
 
 end FoldLi2Neg2Over9
