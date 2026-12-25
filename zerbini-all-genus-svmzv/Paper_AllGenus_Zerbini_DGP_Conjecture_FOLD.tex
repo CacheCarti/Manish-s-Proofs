@@ -1,6 +1,6 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,microtype,xcolor}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -59,13 +59,12 @@ We verify the framework on genus-two Sunset ($\Theta$) benchmarks at weights $1,
 
 \subsection{Higher-Genus Arakelov--Bergman Modular Graph Functions}
 Let $\Sigma_h$ be a compact Riemann surface of genus $h \ge 2$ with canonical homology basis $\{A_I, B_I\}_{I=1}^h$, normalized holomorphic abelian differentials $\omega_I$ ($\oint_{A_I}\omega_J = \delta_{IJ}$), period matrix $\Omega_{IJ} = \oint_{B_I}\omega_J$, and imaginary part $Y := \Impart\Omega > 0$. The canonical $(1,1)$ Bergman volume form ($\int_{\Sigma_h}\kappa = 1$) and Arakelov Green function $G(x,y\mid\Omega)$ satisfy
-\begin{equation}\label{eq:bergman-arakelov}
-\kappa(x) := \frac{i}{2h}\sum_{I,J=1}^{h} (Y^{-1})_{IJ}\,\omega_I(x)\wedge\overline{\omega_J(x)},
-\qquad
+\begin{gather}\label{eq:bergman-arakelov}
+\kappa(x) := \frac{i}{2h}\sum_{I,J=1}^{h} (Y^{-1})_{IJ}\,\omega_I(x)\wedge\overline{\omega_J(x)}, \\
 \partial_x\bar{\partial}_x G(x,y\mid\Omega) = -\pi\delta^2(x,y) + \pi\kappa(x),
 \qquad
-\int_{\Sigma_h} G(x,y\mid\Omega)\,\kappa(x) = 0.
-\end{equation}
+\int_{\Sigma_h} G(x,y\mid\Omega)\,\kappa(x) = 0. \nonumber
+\end{gather}
 Near the diagonal $x \to y$ in any local holomorphic chart, $G(x,y\mid\Omega) = -\ln|x-y|^2 + O(1)$, matching D'Hoker--Green--Pioline~\cite{DGP2017,DGP2018}.
 
 \begin{definition}[Scalar Arakelov--Bergman Modular Graph Function]\label{def:mgf}
@@ -76,7 +75,7 @@ C_{\Gamma,\sigma}(\Omega) := \int_{\Sigma_h^N} \left(\prod_{e=(i,j)\in E_\Gamma}
 \end{definition}
 Because $G(x,y\mid\Omega)$ has only logarithmic diagonal singularities while $d\mu_{\Gamma,\sigma}$ is smooth on $\Sigma_h^N$, every $C_{\Gamma,\sigma}(\Omega)$ is unconditionally absolutely integrable ($L^1(\Sigma_h^N)$) for all $w \ge 1$. Meromorphic DHS tensor extensions $\partial_z^a\bar{\partial}_z^b G$ in the strict power-counting class are treated separately in Section~\ref{sec:dhs}.
 
-\subsection{Contrast with the Literature and the Rigid $3$-Punctured $\CP^1$ Miracle}
+\subsection{Contrast with the Literature and the Rigid \texorpdfstring{$3$-Punctured $\CP^1$}{3-Punctured CP1} Miracle}
 In genus-one closed superstring perturbation theory, Zerbini~\cite{Zerbini2015} conjectured that every coefficient of the cusp Laurent polynomial of any convergent Modular Graph Function lies in Brown's $\Q$-algebra $\Q[\zeta^{\mathrm{sv}}]$ of single-valued multiple zeta values~\cite{Brown2014}, free of all $\zeta(2)$ contamination. That genus-one conjecture was proved for arbitrary connected multigraphs in the strict power-counting class in~\cite{KumbhamAllGraph2026} by working directly on the real-space worldsheet torus via Finite Orbit-Lattice Decomposition (FOLD), bypassing $\nabla_\tau$ differential equations, Tsunogai's derivation algebra, and Brown's unproved equivariant iterated Eisenstein integral conjecture.
 
 At higher genus $h \ge 2$, the frontier prior to the present work stood as follows:
@@ -192,7 +191,7 @@ I(T) = \Coeff_{\boldsymbol{\Lambda}^0}\!\left(\sum_{\Pi} I_\Pi^{\mathrm{asymp}}(
 Write $\sum_\Pi I_\Pi^{\mathrm{asymp}}(T; \boldsymbol{\Lambda}) = \sum_{\mathbf{k}\in\Z_{\ge 0}^M} A_{\mathbf{k}}(T)\,c_1^{k_1}\cdots c_M^{k_M}$ where $A_{\mathbf{k}}(T) = a_{\mathbf{k}}(T)\,T^{\sum_m k_m \mu_m}$ with $a_{\mathbf{k}}(T) \in \mathcal{A}[T^{\pm 1}]$. Choose a finite product grid $\mathcal{G} = \prod_{m=1}^M \{c_{m,0},\dots,c_{m,K}\} \subset (\frac{1}{2}, 2)^M$ ($K \ge \max \deg_{\Lambda_m}$). Applying the multivariate Vandermonde inverse (iterated finite differences $\prod_m \Delta_{c_m}^{k_m}$) to the $\mathbf{c}$-independent quantity $I(T)$ gives $A_{\mathbf{k}}(T) = O(e^{-c T^\alpha})$ as $T \to \infty$ for every $\mathbf{k} \neq \mathbf{0}$. Because $A_{\mathbf{k}}(T)$ is a finite Laurent--Puiseux polynomial in $T$, exponential decay forces $a_{\mathbf{k}}(T) \equiv 0$ identically for all $\mathbf{k} \neq \mathbf{0}$, establishing~\eqref{eq:annih}.
 \end{proof}
 
-\section{Uniform Plumbing Remainder and Exact $O(1/T)$ Bergman Collar Matching}\label{sec:plumbing}
+\section{Uniform Plumbing Remainder and Exact \texorpdfstring{$O(1/T)$}{O(1/T)} Bergman Collar Matching}\label{sec:plumbing}
 On each trivalent junction $P_v \cong \CP^1 \setminus \{0, 1, \infty\}$, fix canonical $S_3$-rigid plumbing coordinates $(\xi_{v,1}, \xi_{v,2}, \xi_{v,3}) := (z, 1 - z, 1/z)$ (each having unit derivative $|\xi'_{v,a}(p_a)| = 1$ at its puncture $p_a \in \{0,1,\infty\}$) and glue along each edge $e \in E(\Delta)$ via $\xi_{e,+}\xi_{e,-} = q_e = e^{-2\pi L_e T + i\theta_e}$.
 
 \begin{lemma}[Yamada--Fay Contracting Sewing and Exact Vanishing $Y_0(\Delta) \equiv 0$ for All $h \ge 2$]\label{lem:sewing}
@@ -231,7 +230,13 @@ and all $\ln\delta$ boundary integrals cancel identically across tubes and junct
 \begin{equation}\label{eq:Phiv}
 \Phi_v(z) := \frac{1}{2\pi h}\Bigl[A_{11}^{(v)}(\ln|z|)^2 + A_{22}^{(v)}(\ln|z-1|)^2 + 2 A_{12}^{(v)}\ln|z|\ln|z-1|\Bigr]
 \end{equation}
-satisfies $\partial_z\bar{\partial}_z(T^{-1}\Phi_v) = \pi\kappa_{\mathrm{model}}|_{P_v}$ identically and matches the quadratic tube term $\frac{2\pi T}{h}\rho_{e_a} L_{e_a} u_{e_a}^2$ at all three exits $\{0, 1, \infty\}$. Likewise, the harmonic potentials $\psi_v(z) = \alpha_{v,1}\ln|z| + \alpha_{v,2}\ln|z-1|$ ($\sum_{a=1}^3 \alpha_{v,a} = 2$) and $H_{v,\mathrm{ext}}(z; y) = -\beta_{v,1}(y)\ln|z| - \beta_{v,2}(y)\ln|z-1|$ ($\beta_{v,a}(y) = s_{v,a}(y)/L_{e_a}$, $\sum_{a=1}^3 \beta_{v,a}(y) = 0$) match every linear tropical slope identically at all three exits.
+satisfies $\partial_z\bar{\partial}_z(T^{-1}\Phi_v) = \pi\kappa_{\mathrm{model}}|_{P_v}$ identically and matches the quadratic tube term $\frac{2\pi T}{h}\rho_{e_a} L_{e_a} u_{e_a}^2$ at all three exits $\{0, 1, \infty\}$. Likewise, the harmonic potentials
+\[
+\psi_v(z) = \alpha_{v,1}\ln|z| + \alpha_{v,2}\ln|z-1| \quad\Bigl(\sum_{a=1}^3 \alpha_{v,a} = 2\Bigr),
+\qquad
+H_{v,\mathrm{ext}}(z; y) = -\beta_{v,1}(y)\ln|z| - \beta_{v,2}(y)\ln|z-1|
+\]
+with $\beta_{v,a}(y) = s_{v,a}(y)/L_{e_a}$ ($\sum_{a=1}^3 \beta_{v,a}(y) = 0$) match every linear tropical slope identically at all three exits.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
@@ -242,7 +247,11 @@ satisfies $\partial_z\bar{\partial}_z(T^{-1}\Phi_v) = \pi\kappa_{\mathrm{model}}
 \partial_z\bar{\partial}_z\bigl[(\ln|z - p_a|)(\ln|z - p_b|)\bigr]
 = \frac{1}{4(z - p_a)(\bar{z} - p_b)} + \frac{1}{4(z - p_b)(\bar{z} - p_a)}
 \]
-on $P_v$. Multiplying by $\frac{1}{2\pi h T}$ and summing over $a, b \in \{1, 2\}$ reproduces $\pi\kappa_{\mathrm{model}}|_{P_v} = \frac{1}{4\pi h T}\sum_{a,b} A_{ab}^{(v)}\frac{1}{(z-p_a)(\bar{z}-p_b)}$ identically! At exit $z \to 0$ ($\ln|z| = -2\pi L_{e_1} T u_1$, $\ln|z-1| = O(|z|)$), $T^{-1}\Phi_v(z) = \frac{1}{2\pi h T} A_{11}^{(v)}(2\pi L_{e_1} T u_1)^2 + O(e^{-2\pi L_{e_1} T u_1}) = \frac{2\pi T}{h}\rho_{e_1} L_{e_1} u_1^2$; the identical check holds at $z \to 1$; and at $z \to \infty$ ($\ln|z| = \ln|z-1| + O(|z|^{-1}) = +2\pi L_{e_3} T u_3$), $A_{11}^{(v)} + A_{22}^{(v)} + 2A_{12}^{(v)} = (v_{e_1}+v_{e_2})^T Y_{\mathrm{trop}}^{-1}(v_{e_1}+v_{e_2}) = v_{e_3}^T Y_{\mathrm{trop}}^{-1} v_{e_3} = \rho_{e_3}/L_{e_3}$, matching $\frac{2\pi T}{h}\rho_{e_3} L_{e_3} u_3^2$ identically! Finally, for $H_{v,\mathrm{ext}}(z; y)$, near $z \to p_a$ ($-\ln|\xi_{v,a}| = 2\pi L_{e_a} T u_a$), $-\beta_{v,a}(y)\ln|\xi_{v,a}| = 2\pi T s_{v,a}(y) u_a$, and at $z \to \infty$ ($\xi_{v,3}=1/z$), $-(\beta_{v,1}+\beta_{v,2})\ln|z| = +\beta_{v,3}\ln|z| = -\beta_{v,3}\ln|\xi_{v,3}|$ by Kirchhoff flux conservation $\sum_{a=1}^3 \beta_{v,a}(y) = 0$.
+on $P_v$. Multiplying by $\frac{1}{2\pi h T}$ and summing over $a, b \in \{1, 2\}$ reproduces $\pi\kappa_{\mathrm{model}}|_{P_v} = \frac{1}{4\pi h T}\sum_{a,b} A_{ab}^{(v)} (z-p_a)^{-1}(\bar{z}-p_b)^{-1}$ identically. At exit $z \to 0$, where $\ln|z| = -2\pi L_{e_1} T u_1$ and $\ln|z-1| = O(|z|)$, we obtain
+\[
+T^{-1}\Phi_v(z) = \frac{1}{2\pi h T} A_{11}^{(v)}(2\pi L_{e_1} T u_1)^2 + O(e^{-2\pi L_{e_1} T u_1}) = \frac{2\pi T}{h}\rho_{e_1} L_{e_1} u_1^2;
+\]
+the identical check holds at $z \to 1$; and at $z \to \infty$ ($\ln|z| = \ln|z-1| + O(|z|^{-1}) = +2\pi L_{e_3} T u_3$), $A_{11}^{(v)} + A_{22}^{(v)} + 2A_{12}^{(v)} = (v_{e_1}+v_{e_2})^T Y_{\mathrm{trop}}^{-1}(v_{e_1}+v_{e_2}) = v_{e_3}^T Y_{\mathrm{trop}}^{-1} v_{e_3} = \rho_{e_3}/L_{e_3}$, matching $\frac{2\pi T}{h}\rho_{e_3} L_{e_3} u_3^2$ identically. Finally, for $H_{v,\mathrm{ext}}(z; y)$, near $z \to p_a$ ($-\ln|\xi_{v,a}| = 2\pi L_{e_a} T u_a$), $-\beta_{v,a}(y)\ln|\xi_{v,a}| = 2\pi T s_{v,a}(y) u_a$, and at $z \to \infty$ ($\xi_{v,3}=1/z$), $-(\beta_{v,1}+\beta_{v,2})\ln|z| = +\beta_{v,3}\ln|z| = -\beta_{v,3}\ln|\xi_{v,3}|$ by Kirchhoff flux conservation $\sum_{a=1}^3 \beta_{v,a}(y) = 0$.
 \end{proof}
 
 \begin{theorem}[$y$-Adaptive Uniform Plumbing Remainder with Explicit $T^{5/2}$ Sobolev Bound]\label{thm:plumbing-rem}
@@ -296,13 +305,17 @@ Merged free-tube vertex ($\int d\mu/T$) & $+1$ & $\le +1$ (genus-$1$ SV Stokes) 
 \end{tabular}
 \end{table}
 
-\begin{corollary}[Noncanonical Motivic Lift into $\mathcal{P}^{\mathfrak{m},\mathrm{sv}}(\mathsf{MT}(\Z))$]\label{cor:motivic}
-Every Laurent coefficient $c_k(L) \in \Q[\zeta^{\mathrm{sv}}][L, \Psi_\Delta(L)^{-1}]$ of Theorem~\ref{thm:main1} admits a (noncanonical) motivic lift $c_k^{\mathfrak{m}}(L) \in \mathcal{P}^{\mathfrak{m},\mathrm{sv}}(\mathsf{MT}(\Z))[L, \Psi_\Delta(L)^{-1}]$ satisfying $\operatorname{per}(c_k^{\mathfrak{m}}(L)) = c_k(L)$ and $\wt(c_k^{\mathfrak{m}}) \le k$, stable under Brown's cosmic Galois coaction $\Delta$ with $D_2 = 0$ (zero $\zeta^{\mathfrak{m},\mathrm{sv}}(2)$ contamination).
+\begin{corollary}[Noncanonical Motivic Lift into \texorpdfstring{$\mathcal{P}^{\mathfrak{m},\mathrm{sv}}(\mathsf{MT}(\Z))$}{P^{m,sv}(MT(Z))}]\label{cor:motivic}
+Every Laurent coefficient $c_k(L) \in \Q[\zeta^{\mathrm{sv}}][L, \Psi_\Delta(L)^{-1}]$ of Theorem~\ref{thm:main1} admits a (noncanonical) motivic lift
+\[
+c_k^{\mathfrak{m}}(L) \in \mathcal{P}^{\mathfrak{m},\mathrm{sv}}(\mathsf{MT}(\Z))[L, \Psi_\Delta(L)^{-1}]
+\]
+satisfying $\operatorname{per}(c_k^{\mathfrak{m}}(L)) = c_k(L)$ and $\wt(c_k^{\mathfrak{m}}) \le k$, stable under Brown's cosmic Galois coaction $\Delta$ with $D_2 = 0$ (zero $\zeta^{\mathfrak{m},\mathrm{sv}}(2)$ contamination).
 \end{corollary}
 
 \section{Proofs of Theorems~\ref{thm:main2} and~\ref{thm:main3} and Nested-Limit Commutation}\label{sec:proof23}
 
-\subsection{Non-Separating Step-Down $h \to h - 1$ (Proof of Theorem~\ref{thm:main2})}
+\subsection{Non-Separating Step-Down \texorpdfstring{$h \to h - 1$}{h -> h - 1} (Proof of Theorem~\ref{thm:main2})}
 Pinch a single non-separating handle $\xi_a\xi_b = q = e^{-2\pi t + i\theta}$ ($t \to \infty$) on $\Sigma_h$, leaving a $2$-punctured genus-$(h-1)$ surface $(\Sigma_{h-1}; p_a, p_b)$ with period matrix $\Omega'$ ($Y' := \Impart\Omega'$), off-diagonal vector $v := \Impart\int_{p_b}^{p_a}\vec{\omega}'$, and Schur-complement invariant
 \begin{equation}\label{eq:t-inv}
 t_{\mathrm{inv}} := Y_{hh} - v^T (Y')^{-1} v, \qquad \widehat{t} := \pi t_{\mathrm{inv}}, \qquad \alpha := \frac{h-1}{h}, \qquad \beta := \frac{1}{h}, \qquad C := \frac{1}{6 h^2}.
@@ -320,23 +333,23 @@ Define the collar-matched model Green function $G_{\mathrm{model}}^{\mathrm{non\
 \begin{align}
 G_{\mathrm{model}}^{\mathrm{non\text{-}sep}}(z, w) &= 2C\widehat{t} + G_{h-1}(z, w) - \frac{\beta}{2}\bigl[G_{h-1}(z,p_a)+G_{h-1}(z,p_b)+G_{h-1}(w,p_a)+G_{h-1}(w,p_b)\bigr] \nonumber\\
 &\quad + \frac{\beta}{2}G_{h-1}(p_a, p_b) + \frac{\beta}{8\widehat{t}}\bigl[g_{ab}(z)^2 + g_{ab}(w)^2 - \overline{g_{ab}^2}\bigr] \qquad (z, w \in \Sigma_{h-1}), \label{eq:G-nonsep-1}\\
-G_{\mathrm{model}}^{\mathrm{non\text{-}sep}}(u, w) &= 2\widehat{t}\bigl(\beta u^2 - \beta u + C\bigr) + \Bigl(1 - \frac{\beta}{2} - u\Bigr)G_{h-1}(w, p_a) + \Bigl(u - \frac{\beta}{2}\Bigr)G_{h-1}(w, p_b) + c_0(u) \qquad (u \in C_{\mathrm{handle}}), \label{eq:G-nonsep-2}
+G_{\mathrm{model}}^{\mathrm{non\text{-}sep}}(u, w) &= 2\widehat{t}\bigl(\beta u^2 - \beta u + C\bigr) + \Bigl(1 - \frac{\beta}{2} - u\Bigr)G_{h-1}(w, p_a) \nonumber\\
+&\quad + \Bigl(u - \frac{\beta}{2}\Bigr)G_{h-1}(w, p_b) + c_0(u) \qquad (u \in C_{\mathrm{handle}}), \label{eq:G-nonsep-2}
 \end{align}
 and $G_{\mathrm{model}}^{\mathrm{non\text{-}sep}}(u, v) = 2\widehat{t}\bigl(\frac{\beta}{2}(u^2+v^2) - \max(u,v) + C\bigr) + G_{1,\mathrm{osc}}(u-v, \phi_u-\phi_v) + O(1)$ on $C_{\mathrm{handle}}^2$. Direct integration verifies $\int_{\Sigma_h} G_{\mathrm{model}}^{\mathrm{non\text{-}sep}}(x, y)\,\kappa_h(x) = O(t_{\mathrm{inv}}^{-1})$ uniformly, and exact matching of $\partial\bar{\partial} G_{\mathrm{model}}^{\mathrm{non\text{-}sep}} = -\pi\delta^2 + \pi\kappa_h$ on both $\Sigma_{h-1}$ and $C_{\mathrm{handle}}$ (with $y$-adaptive gluing at $u_* \in \{\frac{1}{4}, \frac{3}{4}\}$ and the fixed-chart $L^2 \to L^\infty$ Sobolev bound of Theorem~\ref{thm:plumbing-rem}) yields $\sup_{\Sigma_h^2}|G_h - G_{\mathrm{model}}^{\mathrm{non\text{-}sep}}| = O(t_{\mathrm{inv}}^{9/2} e^{-\frac{\pi}{2} t_{\mathrm{inv}}})$.
 
 Applying Blueprint~E (Lemma~\ref{lem:bell-metric}) with pinned vertices $\{p_a, p_b\}$ splits $\Sigma_h^N$ into macroscopic $\Sigma_{h-1}$-blocks, free tube clusters on $C_{\mathrm{handle}}$ (evaluated in $\Q[\zeta^{\mathrm{sv}}][\boldsymbol{\Lambda}]$ via~\cite[Thm.~6.3]{KumbhamAllGraph2026}), and $1$-punctured collar clusters around $p_a$ or $p_b$. On each collar around $p_a$, expanding smooth $\Sigma_{h-1}$-factors in Taylor jets around $p_a$ and integrating by moving-puncture single-valued Stokes (Lemma~\ref{lem:rigid-junc} with $p_1 = 0$) evaluates every collar cluster into $\Q[\zeta^{\mathrm{sv}}][\boldsymbol{\Lambda}]$ times derivatives of $G_{h-1}$ and $\omega'_I$ at $p_a, p_b$ (which reduce by integration by parts on $\Sigma_{h-1}$ to $2$-punctured genus-$(h-1)$ Arakelov--Bergman MGFs). Theorem~\ref{thm:annihilation} cancels all positive powers of $\Lambda_m$ identically, establishing~\eqref{eq:thm2}.
 \end{proof}
 
-\subsection{Separating Polynomial Factorization $h = h_1 + h_2$ (Proof of Theorem~\ref{thm:main3})}
+\subsection{Separating Polynomial Factorization \texorpdfstring{$h = h_1 + h_2$}{h = h1 + h2} (Proof of Theorem~\ref{thm:main3})}
 \begin{proof}[Proof of Theorem~\ref{thm:main3}]
 Pinch a homologically trivial separating neck $\xi_1\xi_2 = v \to 0$ splitting $\Sigma_h$ into $(\Sigma_{h_1}, p_1)$ and $(\Sigma_{h_2}, p_2)$, with $\widehat{T}_{\mathrm{sep}} = -\frac{1}{2}\ln|v| - \frac{1}{4}(R_1(p_1)+R_2(p_2))$. Because the neck carries zero homology cycle, Fay's pinching formulas~\cite{Fay1973} yield
-\begin{equation}\label{eq:sep-diff}
+\begin{gather}\label{eq:sep-diff}
 \omega_I|_{\Sigma_{h_a}} = \omega_I^{(a)} + O(|v|) \;\;(I \in \mathcal{I}_a),
 \qquad
-\omega_I|_{\Sigma_{h_b}} = O(|v|) \;\;(I \in \mathcal{I}_a,\, b \neq a),
-\qquad
-Y^{-1} = \operatorname{diag}\bigl((Y^{(1)})^{-1}, (Y^{(2)})^{-1}\bigr) + O(|v|).
-\end{equation}
+\omega_I|_{\Sigma_{h_b}} = O(|v|) \;\;(I \in \mathcal{I}_a,\, b \neq a), \\
+Y^{-1} = \operatorname{diag}\bigl((Y^{(1)})^{-1}, (Y^{(2)})^{-1}\bigr) + O(|v|). \nonumber
+\end{gather}
 On the neck $C_{\mathrm{neck}} = \{|v|/\delta \le |\xi_1| \le \delta\}$, every $\omega_I$ is holomorphic across the node and vanishes linearly: $\omega_I|_{C_{\mathrm{neck}}} = O(d\xi_1)$ ($I\in\mathcal{I}_1$) and $O(|v|\xi_1^{-2}\,d\xi_1)$ ($I\in\mathcal{I}_2$). Consequently:
 \begin{enumerate}
 \item \emph{Exponentially suppressed neck measure:} $\int_{C_{\mathrm{neck}}} \kappa_h = O\bigl(\int_{|v|/\delta}^\delta (r + |v|^2 r^{-3})\,dr\bigr) = O(|v|\ln|v|)$, and even with $(\ln|\xi_1|)^w$ Green factors the neck integral is $O(|v|(\ln|v|)^{w+1})$.
@@ -366,13 +379,12 @@ On the overlap cone $1 \ll \tau_2 \ll t$ of $\Mbar_2$, both Theorem~\ref{thm:mai
 
 \section{Explicit Genus-Two Sunset Benchmarks, Weight-Three Predictions, and Verification}\label{sec:benchmarks}
 Let $\Theta$ be the genus-$2$ Sunset metric graph with two trivalent vertices $A, B$ and three parallel edges $e_1, e_2, e_3$ of lengths $L_1, L_2, L_3 > 0$. Setting $e_1 := L_1 + L_2 + L_3$, $\Psi_\Theta(L) := L_1L_2 + L_2L_3 + L_3L_1$, $P := L_1L_2L_3$, $R_{AB} := P/\Psi_\Theta$, and period vectors $v_1 = (1, 0)^T, v_2 = (0, 1)^T, v_3 = (-1, -1)^T$, we have
-\begin{equation}\label{eq:sunset-setup}
+\begin{gather}\label{eq:sunset-setup}
 Y_{\mathrm{trop}}(L) = \begin{pmatrix} L_1 + L_3 & L_3 \\ L_3 & L_2 + L_3 \end{pmatrix},
 \qquad
-A = Y_{\mathrm{trop}}(L)^{-1} = \frac{1}{\Psi_\Theta}\begin{pmatrix} L_2 + L_3 & -L_3 \\ -L_3 & L_1 + L_3 \end{pmatrix},
-\qquad
-\rho_i = 1 - \frac{R_{AB}}{L_i}\;\; \Bigl(\sum_{i=1}^3 \rho_i = 2\Bigr).
-\end{equation}
+A = Y_{\mathrm{trop}}(L)^{-1} = \frac{1}{\Psi_\Theta}\begin{pmatrix} L_2 + L_3 & -L_3 \\ -L_3 & L_1 + L_3 \end{pmatrix}, \\
+\rho_i = 1 - \frac{R_{AB}}{L_i} \qquad \Bigl(\sum_{i=1}^3 \rho_i = 2\Bigr). \nonumber
+\end{gather}
 The effective resistance $r(x, y)$ between $x = (e_i, u)$ and $y = (e_j, v)$ ($u, v \in [0, 1]$) is $r(x, y) = L_i|u - v| - \rho_i L_i(u - v)^2$ ($i = j$) and $r(x, y) = u(1-u)L_i + v(1-v)L_j + (u-v)^2 R_{AB}$ ($i \neq j$). Eliminating vertex delta functions from Zhang's admissible measure $\mu_{\mathrm{Zh}} = 2\kappa_{\mathrm{trop}} - \frac{1}{2}(\delta_A + \delta_B)$ yields the exact zero-vertex-delta tropical Arakelov Green function
 \begin{equation}\label{eq:g-sunset}
 \tilde{g}_\kappa(x, y) = -r(x, y) + \tfrac{1}{4}\bigl[r(x, A) + r(x, B) + r(y, A) + r(y, B)\bigr] + C_\Theta(L),
@@ -381,14 +393,15 @@ C_\Theta(L) = \tfrac{1}{24}(e_1 - 5 R_{AB}),
 \end{equation}
 satisfying $\int_\Theta \tilde{g}_\kappa(x, y)\,d\kappa_{\mathrm{trop}}(x) \equiv 0$, zero Kirchhoff vertex flux at $A, B$, and $\tilde{g}_\kappa(A, A) = C_\Theta + \frac{1}{2}R_{AB} = \frac{1}{24}(e_1 + 7 R_{AB})$, $\tilde{g}_\kappa(A, B) = C_\Theta - \frac{1}{2}R_{AB} = \frac{1}{24}(e_1 - 17 R_{AB})$.
 
-\subsection{Weight-1 Benchmark: Kawazumi--Zhang Invariant $\varphi(\Omega)$ and $J_{IL;KJ}$ Derivation}
+\subsection{Weight-1 Benchmark: Kawazumi--Zhang Invariant \texorpdfstring{$\varphi(\Omega)$}{phi(Omega)} and \texorpdfstring{$J_{IL;KJ}$}{J\_\{IL;KJ\}} Derivation}
 For $\varphi(\Omega) = \iint_{\Sigma_2^2} G(x, y \mid \Omega)\,(\mu_{\mathrm{KZ}}(x, y) - 2\kappa(x)\kappa(y))$, Lemma~\ref{lem:bell-metric} with $N = 2, V(\Theta) = \{A, B\}$ yields four stratum classes (Table~\ref{tab:phi-strata}).
 
 \begin{table}[ht]
 \centering
 \caption{Blueprint-E stratum decomposition of $\varphi(\Omega)$ on Sunset $\Theta$.}
 \label{tab:phi-strata}
-\footnotesize
+\scriptsize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lccl@{}}
 \toprule
 \textbf{Stratum Class} & \textbf{Measure Scaling} & \textbf{Net $T$-Order} & \textbf{Blueprint-E Outcome} \\
@@ -415,7 +428,7 @@ Contracting with $A = Y_{\mathrm{trop}}^{-1}$ gives $S_{\mathrm{berg}} = -4\pi^2
 \end{equation}
 matching D'Hoker--Green--Pioline's $\frac{5\zeta(3)}{4\pi^2 t\tau_2}$ identically as $L_1 \gg L_2, L_3$.
 
-\subsection{Weight-2 Benchmark: Three-Stratum Audited Banana $B_2(\Omega)$ and Exact $\zeta(4)=0$}
+\subsection{Weight-2 Benchmark: Three-Stratum Audited Banana \texorpdfstring{$B_2(\Omega)$}{B2(Omega)} and Exact \texorpdfstring{$\zeta(4)=0$}{zeta(4)=0}}
 For $B_2(\Omega) = \iint_{\Sigma_2^2} G(x, y \mid \Omega)^2\,\kappa(x)\kappa(y)$, exact symbolic integration yields the complete general-$(L_1, L_2, L_3)$ leading tropical term
 \begin{equation}\label{eq:B2-trop-gen}
 B_2^{\mathrm{trop}}(L) = \frac{\widehat{T}^{\,2}}{720}\Bigl(13\,e_1^2 - 16\,\Psi_\Theta - 34\,e_1 R_{AB} + 69\,R_{AB}^2\Bigr),
@@ -433,9 +446,10 @@ B_{2,-1}^{\mathrm{tube}}(L) = \frac{\zeta(3)}{4\pi T}\sum_{e=1}^{3}\frac{\rho_e^
 B_{2,-1}^{\mathrm{jj}}(L) = 2\cdot 4\pi T\tilde{g}_\kappa(A,A)\cdot\frac{S_{\mathrm{berg}}}{(8\pi^2 T)^2} = -\frac{\zeta(3)(S + 10 P)}{48\pi T\,\Psi_\Theta^2} \qquad \Bigl(-\frac{\zeta(3)}{27\pi T}\text{ at }(1,1,1)\Bigr).
 \end{equation}
 \item \emph{Junction--macro harmonic-slope stratum ($P_v \times C_e$ and $C_e \times P_v$):} On $P_A \times C_j$, squaring $G_{\mathrm{model}}(z, y) = 2\pi T\tilde{g}_\kappa(A, y) + H_{A,\mathrm{ext}}(z; y) + T^{-1}\Phi_A(z)$ produces $\int_{P_A} H_{A,\mathrm{ext}}(z; y)^2\,\kappa|_{P_A}(z)$ (the $2(2\pi T\tilde{g}_\kappa)(T^{-1}\Phi_A)$ cross-term integrates to $0$ over $y$ by zero-mean). Using the $1$-point Parseval integrals $\Coeff_{\Lambda^0}\int_{P_A}(\ln|z-1|)^2\frac{d^2z}{|z|^2} = +\pi\zeta(3)$ and $\Coeff_{\Lambda^0}\int_{P_A}\ln|z|\ln|z-1|\frac{d^2z}{z(\bar{z}-1)} = -\frac{\pi}{2}\zeta(3)$ yields
-\begin{equation}\label{eq:B2-jm}
-B_{2,-1}^{\mathrm{jm}}(L) = 4\sum_{j=1}^3 \frac{\rho_j}{2}\int_0^1 \frac{\zeta(3)}{8\pi T}\Bigl(A_{11}\beta_{A,2}^2 + A_{22}\beta_{A,1}^2 - 2A_{12}\beta_{A,1}\beta_{A,2}\Bigr)dv = \frac{\zeta(3)(5S + 2P)}{24\pi T\,\Psi_\Theta^2} \qquad \Bigl(+\frac{4\zeta(3)}{27\pi T}\text{ at }(1,1,1)\Bigr).
-\end{equation}
+\begin{align}\label{eq:B2-jm}
+B_{2,-1}^{\mathrm{jm}}(L) &= 4\sum_{j=1}^3 \frac{\rho_j}{2}\int_0^1 \frac{\zeta(3)}{8\pi T}\Bigl(A_{11}\beta_{A,2}^2 + A_{22}\beta_{A,1}^2 - 2A_{12}\beta_{A,1}\beta_{A,2}\Bigr)dv \nonumber\\
+&= \frac{\zeta(3)(5S + 2P)}{24\pi T\,\Psi_\Theta^2} \qquad \Bigl(+\frac{4\zeta(3)}{27\pi T}\text{ at }(1,1,1)\Bigr).
+\end{align}
 \end{enumerate}
 Summing~\eqref{eq:B2-tube}--\eqref{eq:B2-jm} cancels a factor of $3$ and unifies identically into
 \begin{equation}\label{eq:B2-m1-total}
@@ -447,13 +461,13 @@ As $L_1 = s \to \infty$ ($L_2=x, L_3=1-x$), $T B_{2,-1}^{\mathrm{total}} \to (\f
 
 For the $O(T^{-2})$ $\zeta(4)$ cancellation, integrating $(-\ln|z-w|^2)^2$ over $w$ gives $I_w^{(2)}(z) = 2\pi[\frac{4}{3}\Lambda^3 + 4\Lambda(\ln|z-1|)^2 + \frac{8}{3}(\ln|z-1|)^3 + 2\zeta(3)]$. Integrating $(\ln|z-1|)^3$ against $\frac{d^2z}{|z|^2}$ splits into inner disk ($-\frac{3}{8}\sum_{m,n\ge 1}\frac{1}{mn(m+n)^2} = -\frac{3}{16}\zeta(4)$ via Tornheim $(1,1,2)$), outer cube ($-\frac{3}{16}\zeta(4)$), and outer radial-log cross-term ($\int_0^1 3(-\ln s)\frac{1}{2}\Li_2(s^2)\frac{ds}{s} = +\frac{3}{8}\zeta(4)$), summing identically to $0$.
 
-\subsection{Weight-3 ($D^{10}R^4$-Class) Sunset Predictions: $B_3(\Omega)$ and $C_{1,1,1}(\Omega)$}
+\subsection{Weight-3 (\texorpdfstring{$D^{10}R^4$}{D10R4}-Class) Sunset Predictions: \texorpdfstring{$B_3(\Omega)$}{B3(Omega)} and \texorpdfstring{$C_{1,1,1}(\Omega)$}{C\_\{1,1,1\}(Omega)}}
 Exact symbolic integration yields the complete general-$(L_1, L_2, L_3)$ leading tropical polynomials:
 \begin{align}
-B_3^{\mathrm{trop}}(L) &= \frac{\widehat{T}^{\,3}}{15120}\Bigl(41\,e_1^3 - 102\,e_1\Psi_\Theta - 3\,e_1^2 R_{AB} + 150\,\Psi_\Theta R_{AB} - 195\,e_1 R_{AB}^2 - 115\,R_{AB}^3\Bigr),
-\quad B_3^{\mathrm{trop}}(1,1,1) = \frac{88}{5103}\,\widehat{T}^{\,3}, \label{eq:B3-trop-gen}\\
-C_{1,1,1}^{\mathrm{trop}}(L) &= \frac{\widehat{T}^{\,3}}{20160}\Bigl(39\,e_1^3 - 68\,e_1\Psi_\Theta - 177\,e_1^2 R_{AB} + 100\,\Psi_\Theta R_{AB} + 409\,e_1 R_{AB}^2 + 145\,R_{AB}^3\Bigr),
-\quad C_{1,1,1}^{\mathrm{trop}}(1,1,1) = \frac{64}{8505}\,\widehat{T}^{\,3}. \label{eq:C111-trop-gen}
+B_3^{\mathrm{trop}}(L) &= \frac{\widehat{T}^{\,3}}{15120}\Bigl(41\,e_1^3 - 102\,e_1\Psi_\Theta - 3\,e_1^2 R_{AB} + 150\,\Psi_\Theta R_{AB} - 195\,e_1 R_{AB}^2 - 115\,R_{AB}^3\Bigr), \label{eq:B3-trop-gen}\\
+&\quad B_3^{\mathrm{trop}}(1,1,1) = \frac{88}{5103}\,\widehat{T}^{\,3}, \nonumber\\
+C_{1,1,1}^{\mathrm{trop}}(L) &= \frac{\widehat{T}^{\,3}}{20160}\Bigl(39\,e_1^3 - 68\,e_1\Psi_\Theta - 177\,e_1^2 R_{AB} + 100\,\Psi_\Theta R_{AB} + 409\,e_1 R_{AB}^2 + 145\,R_{AB}^3\Bigr), \label{eq:C111-trop-gen}\\
+&\quad C_{1,1,1}^{\mathrm{trop}}(1,1,1) = \frac{64}{8505}\,\widehat{T}^{\,3}. \nonumber
 \end{align}
 On the tubes, the $O(T^0)$ $\zeta(3)$ term of $B_3$ is $B_{3,0}^{\mathrm{tube}}(L) = \frac{3\zeta(3)}{2}\sum_{e=1}^3 \frac{\rho_e^2}{L_e}(\frac{1}{6}\rho_e L_e + \frac{1}{2}R_{AB} + C_\Theta(L))$ (nested limit $\frac{1}{16}\frac{t}{\tau_2}\zeta(3)$), the $O(T^{-1})$ $\zeta(4)$ terms cancel identically on every edge ($+\frac{3\zeta(4)}{2\pi L_e T} - \frac{3\zeta(4)}{2\pi L_e T} = 0$), and the $O(T^{-2})$ $\zeta(5)$ coefficients are
 \begin{equation}\label{eq:wt3-z5}
@@ -470,7 +484,8 @@ Table~\ref{tab:verify} summarizes our independent symbolic (\texttt{verify\_suns
 \centering
 \caption{Exact symbolic, 30-digit \texttt{mpmath}, and zero-axiom Lean~4 verification ledger.}
 \label{tab:verify}
-\footnotesize
+\scriptsize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lll@{}}
 \toprule
 \textbf{Result / Identity} & \textbf{Verified Formula / Property} & \textbf{Certification} \\
@@ -511,17 +526,14 @@ The Finite Orbit-Lattice Decomposition (FOLD) methodology, the Rigid $3$-Punctur
 \section{Index of Notation and Main Results}\label{app:index}
 
 \subsection{Index of Symbols and Notation}
-\begin{longtable}{@{}p{0.24\textwidth}p{0.58\textwidth}p{0.12\textwidth}@{}}
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
 \toprule
 \textbf{Symbol} & \textbf{Meaning / Definition} & \textbf{Ref.} \\
 \midrule
-\endfirsthead
-\toprule
-\textbf{Symbol} & \textbf{Meaning / Definition} & \textbf{Ref.} \\
-\midrule
-\endhead
-\bottomrule
-\endfoot
 $\Sigma_h, \Omega, Y$ & Compact genus-$h$ Riemann surface, period matrix, $Y = \Impart\Omega$ & Sec.~\ref{sec:intro} \\
 $\kappa(x), G(x,y\mid\Omega)$ & Canonical unit-mass Bergman form and Arakelov Green function & \eqref{eq:bergman-arakelov} \\
 $C_{\Gamma,\sigma}(\Omega), \mu_{\mathrm{KZ}}$ & Scalar Arakelov--Bergman MGF and Kawazumi--Zhang kernel & \eqref{eq:mgf-def} \\
@@ -535,12 +547,15 @@ $t_{\mathrm{inv}}, \widehat{t}, \widehat{T}_{\mathrm{sep}}$ & Non-separating Sch
 $\Theta, R_{AB}, C_\Theta, \tilde{g}_\kappa$ & Genus-$2$ Sunset graph, parallel resistance, zero-mean constant, Green fn. & \eqref{eq:sunset-setup}--\eqref{eq:g-sunset} \\
 $J_{IL;KJ}, S_{\mathrm{berg}}, S_{\mathrm{kz}}$ & $16$-component $S_3$-invariant junction tensor and contractions & Prop.~\ref{prop:J-tensor} \\
 $\varphi, B_2, B_3, C_{1,1,1}$ & Kawazumi--Zhang ($w=1$), banana ($w=2,3$), and triangle ($w=3$) MGFs & Sec.~\ref{sec:benchmarks} \\
-\end{longtable}
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Index of Theorems, Lemmas, Propositions, and Corollaries}
 \begin{table}[ht]
 \centering
-\footnotesize
+\scriptsize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lll@{}}
 \toprule
 \textbf{Result} & \textbf{Summary} & \textbf{Location} \\
