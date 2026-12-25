@@ -3,27 +3,25 @@
   ("Proof of Brown's Equivariant Iterated Eisenstein Integral Conjecture
     for All Convergent Genus-One Modular Graph Forms via FOLD")
 
-  Machine-checked finite algebraic identities (zero `sorryAx`; zero extra axioms):
+  Machine-checked finite algebraic identities (zero `sorryAx`; `victor_miller_M12_echelonization` uses zero axioms, others use standard 3 kernel axioms):
     1. `bruhat_gauge_factorization`:
          L0 * diag(1, tau - tbar) * U(-tau) = M(tau, tbar)
     2. `sl2_diagonal_v_action`:
-         For any a,b,c,d with a*d - b*c = 1 and (c*tau+d) != 0,
-         (a - c*(a*tau+b)/(c*tau+d)) = 1/(c*tau+d) and
-         (b - d*(a*tau+b)/(c*tau+d)) = -tau/(c*tau+d).
-    3. `stripped_automorphy_cancellation`:
-         Under eta = (tau - tbar) * eta_tilde, the (c*tau+d) factor cancels
-         identically, leaving purely antiholomorphic automorphy (c*tbar+d)^{b-a}.
-    4. `bipartite_split_preserves_chiral_betti`:
+         For any a,b,c,d with a*d - b*c = 1,
+         a*(c*tau+d) - c*(a*tau+b) = 1 and b*(c*tau+d) - d*(a*tau+b) = -tau.
+    3. `bipartite_split_preserves_chiral_betti`:
          Inserting 1 auxiliary vertex w_e and 1 holomorphic edge (u, w_e) per
          mixed edge preserves |E_hol| - |V| + c identically (zero new cycles).
-    5. `victor_miller_M12_echelonization`:
+    4. `victor_miller_M12_echelonization`:
          Exact integer echelonization of M_12(SL_2(Z)) = span(E_4^3, E_6^2):
          det([[1, 1], [720, -1008]]) = -1728 != 0, and
          f_0 = (7/12)*E_4^3 + (5/12)*E_6^2 = 1 + 0*q + 196560*q^2 + ...,
          f_1 = (1/1728)*(E_4^3 - E_6^2)    = 0 + 1*q - 24*q^2 + ... = Delta.
-    6. `unipotent_depth2_neumann_inverse`:
+    5. `unipotent_depth2_neumann_inverse`:
          For any upper-triangular unipotent 3x3 matrix I + N (N^3 = 0),
          (I - N + N^2) * (I + N) = I identically.
+    6. `g2hat_obstruction_partial_fraction`:
+         Cleared-denominator identity r^2 = q^2 + p^2 + 2*p*q for p + q + r = 0.
 -/
 
 namespace BrownMGFCert

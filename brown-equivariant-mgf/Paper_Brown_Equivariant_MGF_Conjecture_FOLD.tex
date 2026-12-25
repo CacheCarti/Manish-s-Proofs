@@ -22,6 +22,7 @@
 \newcommand{\cE}{\mathcal{E}}
 \newcommand{\cM}{\mathcal{M}}
 \newcommand{\cMI}{\mathcal{MI}^E}
+\newcommand{\cMIE}{\mathcal{MI}(E)}
 \newcommand{\GG}{\mathbb{G}}
 \newcommand{\bY}{\mathbf{Y}}
 \newcommand{\bM}{\mathbf{M}}
@@ -35,20 +36,20 @@
 \newcommand{\Ghat}{\widehat{G}_2}
 \newcommand{\SL}{\mathrm{SL}_2(\ZZ)}
 
-\title[Proof of Brown's Conjecture for Modular Graph Functions via FOLD]{%
-Proof of Brown's Equivariant Iterated Eisenstein Integral Conjecture for All Modular Graph Functions and Sharp $\widehat{G}_2$-Dichotomy for Modular Graph Forms via FOLD}
+\title[Brown's Differential Eisenstein Algebra, All-Instanton Zerbini, and $\widehat{G}_2$-Dichotomy]{%
+Unconditional Closure of Modular Graph Functions in Brown's Differential Eisenstein Algebra $\mathcal{MI}(E)$, All-Instanton Zerbini Closure, and Sharp $\widehat{G}_2$-Dichotomy via FOLD}
 
 \author{Manish Kumbham}
 \address{New York University, Stern School of Business, New York, NY 10012, USA}
-\email{mk8484@nyu.edu}
+\email{mk9654@stern.nyu.edu}
 \date{December 25, 2026}
 
 \begin{document}
 
 \begin{abstract}
-We prove Francis Brown's conjecture~\cite{BrownI,BrownII} that every absolutely convergent genus-one Modular Graph Function---and more generally every absolutely convergent genus-one Modular Graph Form $\cC_\Gamma(\tau)$ whose purely holomorphic and purely antiholomorphic subgraphs are acyclic ($b_1(\Gamma_{\mathrm{hol}})=b_1(\Gamma_{\mathrm{anti}})=0$)---lies strictly inside Brown's algebra $\cMI$ of equivariant iterated Eisenstein integrals, with zero iterated integrals of holomorphic cusp forms at all modular depths, loop orders, and vertex counts. The proof combines four ingredients: (i)~\emph{bipartite edge-splitting} ($G_{a,b}=G_{a,0}*G_{0,b}$) with dummy $f^{(0)}=[\eta^{-1}]\Omega$ spanning-tree completion and FOLD partial-fraction Parke--Taylor expansion, embedding arbitrary graphs into finite-order truncations of $m$-point Gerken--Kleinschmidt--Schlotterer (GKS) generating series $\bY_m$ without creating chiral cycles; (ii)~the FOLD radial-annulus cusp lock placing $\bY_m^{\mathrm{Laur}}(y)$ inside $\QQ[\zsv][y^{\pm 1}]$; (iii)~pushforward of Brown's unconditional all-depth equivariant series $\mathbb{I}^{\mathrm{eqv}}$ along the geometric $\ug$-representation of the truncated KZB connection; and (iv)~holomorphic quotient collapse $\partial_\tau \bH_m^{(D)} \equiv 0$, $\SL$-diagonalization via $\{v_+(\tau)^a v_-(\bar\tau)^b\}$, and $q^0\bar q^n$ antiholomorphic KZB extraction against the integer echelonized Victor Miller basis to lock $\bH_m^{(D)}(\bar\tau) \in \QQ[\zsv][\overline{\GG_4},\overline{\GG_6}]$.
+We prove unconditionally that every absolutely convergent genus-one Modular Graph Function---and every absolutely convergent genus-one Modular Graph Form $\cC_\Gamma(\tau)$ whose purely holomorphic and purely antiholomorphic subgraphs are acyclic ($b_1(\Gamma_{\mathrm{hol}})=b_1(\Gamma_{\mathrm{anti}})=0$)---lies strictly inside Francis Brown's differential Eisenstein algebra $\cMIE$~\cite{BrownI} over $\QQ[\zsv][L^{\pm 1}]$ ($L = 2\pi\tau_2$), with \emph{zero} iterated integrals of holomorphic cusp forms $S_{2k}(\SL)$ at all modular depths, loop orders, and vertex counts. The proof combines: (i)~joint-$L^1$ \emph{bipartite edge-splitting} ($G_{a,b}=G_{a,0}*G_{0,b}$) with dummy $f^{(0)}=[\eta^{-1}]\Omega$ spanning-tree completion and ordered Parke--Taylor expansion, embedding arbitrary graphs into the $s=0$ $m$-point Gerken--Kleinschmidt--Schlotterer (GKS) generating series $\bY_m^\tau|_{s=0}$ without creating chiral cycles; (ii)~lexicographic $(m, B)$-induction on the exact weight-preserving GKS Cauchy--Riemann equation (containing the mandatory $(\tau-\bar\tau)^{2k-2}G_{2k}(\tau)$ factors with zero $G_2$ and zero cusp forms), proving $\cC_\Gamma(\tau) \in \cMIE_{m-1}$ unconditionally without assuming any $m \ge 3$ Pollack representation on $\mathfrak{t}_{1,m}$; and (iii)~combining our FOLD radial-annulus cusp lock ($\cC_\Gamma^{\mathrm{Laur}}(L) \in \QQ[\zsv][L^{\pm 1}]$) with Brown~I's exact Fourier recursion $a_{m,n}^{(k)} = -2m\,b_{m,n}^{(k-1)} + (r+k)\,b_{m,n}^{(k)}$ to prove the \textbf{All-Instanton Zerbini Conjecture}: every $q^m\bar q^n$ Fourier coefficient ($m,n\ge 0$) of every absolutely convergent genus-one MGF lies strictly in $\QQ[\zsv][L^{\pm 1}]$.
 
-For general convergent Modular Graph Forms containing purely holomorphic or antiholomorphic cycles ($b_1(\Gamma_{\mathrm{hol}})+b_1(\Gamma_{\mathrm{anti}})\ge 1$), we establish a sharp dichotomy: $\cC_\Gamma(\tau) \in \cMI[\Ghat,\overline{\Ghat}]$ unconditionally, and the extension by $\Ghat(\tau)=G_2(\tau)-\pi/\tau_2$ is \emph{strictly necessary}, witnessed explicitly by the absolutely convergent scalar dihedral forms $\cC[\begin{smallmatrix} 1&2&0\\0&0&3\end{smallmatrix}]$ and $\cC[\begin{smallmatrix} 2&2&0\\0&0&4\end{smallmatrix}] \notin \cMI$. As a universal corollary, every $q^m\bar q^n$ Fourier coefficient ($m,n\ge 0$) of \emph{every} absolutely convergent genus-one Modular Graph Form lies in $\QQ[\zsv][y^{\pm 1}]$ (the all-instanton Zerbini conjecture). All algebraic, Pollack weight-$12$, and $35$-digit numerical components are independently verified in \texttt{SymPy}, \texttt{mpmath}, and Lean~\texttt{4.37.0} (\texttt{CertBrownMGF.lean}, zero \texttt{sorryAx}).
+For general convergent MGFs with purely chiral cycles ($b_1(\Gamma_{\mathrm{hol}})+b_1(\Gamma_{\mathrm{anti}})\ge 1$), we prove a sharp dichotomy: $\cC_\Gamma(\tau) \in \cMIE_{\QQ[\zsv]}[\Ghat,\overline{\Ghat}]$ unconditionally, and adjunction of $\Ghat(\tau) = G_2(\tau)-\pi/\tau_2$ is \emph{strictly necessary}, witnessed explicitly by the convergent scalar dihedral forms $\cC[\begin{smallmatrix} 1&2&0\\0&0&3\end{smallmatrix}]$ and $\cC[\begin{smallmatrix} 2&2&0\\0&0&4\end{smallmatrix}] \notin \cMIE$. Finally, for Brown~II's geometric $\ug$-subalgebra $\cMI \subset \cMIE$~\cite{BrownII}, we prove unconditional containment $\cC_\Gamma(\tau) \in \cMI$ for all $m = 2$ graphs at arbitrary depth (via the full $\SL$-Bruhat gauge dictionary) and for arbitrary graphs at modular depth $\le 2$, while recording the higher-depth $m \ge 3$ refinement $\cMIE_k \stackrel{?}{=} \cMI_k\otimes\CC$ ($\mathfrak{t}_{1,m} \to \ug$) as an explicit open problem. All algebraic and numerical verifications are independently audited in \texttt{SymPy}, \texttt{mpmath}, and Lean~\texttt{4.37.0} (\texttt{CertBrownMGF.lean}, zero \texttt{sorryAx}).
 \end{abstract}
 
 \maketitle
@@ -65,9 +66,15 @@ Modular Graph Functions and Modular Graph Forms (MGFs)~\cite{DHokerGreenVanhove2
 \end{equation}
 where $\Lambda_\tau' = (\ZZ\tau+\ZZ)\setminus\{0\}$, $\tau_2 = \operatorname{Im}\tau$, and $\varepsilon_{v,e}\in\{0,\pm 1\}$ is the vertex-edge incidence matrix. The sum~\eqref{eq:mgf-def} is \emph{absolutely convergent} whenever every connected subgraph $\gamma \subseteq \Gamma$ of loop order $h(\gamma) = |E(\gamma)| - |V(\gamma)| + 1 \ge 1$ satisfies $\sum_{e\in E(\gamma)}(a_e+b_e) > 2h(\gamma)$. A \emph{Modular Graph Function} is the case where every edge carries $(a_e,b_e)=(1,1)$.
 
-In~\cite{BrownI,BrownII}, Francis Brown unconditionally constructed a graded $\QQ[\zsv][L^{\pm 1}]$-algebra ($L := \pi\tau_2$, $\zsv$ the ring of single-valued multiple zeta values) of real-analytic modular forms $\cMI \subset \bigoplus_{r,s\in\ZZ}\cM_{r,s}$ generated by the coefficients of his $\SL$-equivariant generating series $\mathbb{I}^{\mathrm{eqv}}(\tau) \in \widehat{U}(\ug)\widehat{\otimes}\cMI$, built exclusively from iterated integrals of holomorphic Eisenstein series $\GG_{2k}(\tau) = -\frac{B_{2k}}{4k} + \sum_{n\ge 1}\sigma_{2k-1}(n)q^n$ ($k\ge 2$, $q = e^{2\pi i\tau}$) and their complex conjugates modulo Tsunogai's geometric derivation algebra $\ug = \mathrm{im}(\mathfrak{u}\to\mathrm{Der}^0(\mathfrak{f}_2))$~\cite{Tsunogai1995,Pollack2009}. Every element of $\cMI$ contains \emph{zero} iterated integrals of holomorphic cusp forms $f \in S_{2k}(\SL)$ and has all $(q,\bar q,\log|q|)$ coefficients in $\QQ[\zsv]$. Brown conjectured~\cite{BrownI,BrownII} that genus-one modular graph functions lie inside $\cMI$.
+In~\cite{BrownI} (Definition~3.9 and \S3.6), Francis Brown defined the differential Eisenstein algebra $\cMIE \subset \bigoplus_{r,s\in\ZZ}\cM_{r,s}$ inductively as the largest $\SL$-modular subspace carrying an increasing length filtration $\cMIE_k$ ($\cMIE_k = 0$ for $k < 0$, $\cMIE_0 = \CC[L^{\pm 1}]$ with $L := 2\pi\tau_2 = -\ln|q|$) such that every $F \in \cMIE_k \cap \cM_{r,s}$ obeys
+\begin{equation}\label{eq:brown-MIE-def}
+  \partial_r F \;\in\; \cMIE_k + \mathcal{E}[L]\times\cMIE_{k-1},
+  \qquad
+  \bar\partial_s F \;\in\; \cMIE_k + \overline{\mathcal{E}}[L]\times\cMIE_{k-1},
+\end{equation}
+where $\partial_r := 2i\tau_2\partial_\tau + r$, $\bar\partial_s := -2i\tau_2\partial_{\bar\tau} + s$, and $\mathcal{E} := \mathrm{span}\{\GG_{2k} : k \ge 2\}$ is the space of purely Eisenstein holomorphic modular forms ($\GG_{2k}(\tau) = -\frac{B_{2k}}{4k} + \sum_{n\ge 1}\sigma_{2k-1}(n)q^n$, zero cusp forms $S_{2k}(\SL)$). In~\cite{BrownII}, Brown constructed the geometric subalgebra $\cMI \otimes_{\QQ[\zsv]}\CC \subseteq \cMIE$ generated by the coefficients of his $\SL$-equivariant series $\mathbb{I}^{\mathrm{eqv}}(\tau) \in \widehat{U}(\ug)\widehat{\otimes}\cMI$ modulo Tsunogai's derivation algebra $\ug = \mathrm{im}(\mathfrak{u}\to\mathrm{Der}^0(\mathfrak{f}_2))$~\cite{Tsunogai1995,Pollack2009}, proving $\cMI_k\otimes\CC = \cMIE_k$ for lengths $k \le 2$ and conjecturing equality for all $k \ge 3$ (\cite{BrownI}, \S3.6). Let $\cMIE_{\QQ[\zsv]} \subset \cMIE$ denote the $\QQ[\zsv][L^{\pm 1}]$-subalgebra of elements whose $(q^m\bar q^n)$ Fourier coefficients all lie in $\QQ[\zsv][L^{\pm 1}]$.
 
-Prior partial results include Gerken--Kleinschmidt--Schlotterer (GKS)~\cite{GKS2020,GKS2020b}, who solved the $n$-point KZB ODE in terms of $\beta^{\mathrm{sv}}$ while leaving all-graph spanning, cusp svMZVs, and all-depth $\cMI$-containment open; Dorigoni et al.~\cite{Dorigoni2022,Dorigoni2024}, who verified depths $\le 2$ (all weights) and depth $3$ (weight $\le 20$); and Claasen--Doroudiani~\cite{ClaasenDoroudiani2025}, who gave an algorithmic tree reduction through $4$ vertices.
+Prior partial results include Gerken--Kleinschmidt--Schlotterer (GKS)~\cite{GKS2020,GKS2020b}, who derived the $n$-point KZB differential equations for closed-string generating series; Dorigoni et al.~\cite{Dorigoni2022,Dorigoni2024}, who verified $\cMI$ containment at depths $\le 2$ (all weights) and depth $3$ (weight $\le 20$); and Claasen--Doroudiani~\cite{ClaasenDoroudiani2025}, who implemented algorithmic reduction through $4$ vertices.
 
 \subsection{Main Theorems}
 Let $\Gamma_{\mathrm{hol}} \subseteq \Gamma$ (resp.\ $\Gamma_{\mathrm{anti}} \subseteq \Gamma$) denote the subgraph formed by edges with $b_e = 0$ (resp.\ $a_e = 0$), and let $b_1(\cdot)$ be the first Betti number.
@@ -75,33 +82,30 @@ Let $\Gamma_{\mathrm{hol}} \subseteq \Gamma$ (resp.\ $\Gamma_{\mathrm{anti}} \su
 \begin{theorem}[Universal All-Graph GKS Embedding]\label{thm:embedding}
 Let $\Gamma = (V, E)$ be any finite connected multigraph with exponents $(a_e, b_e) \in \ZZ_{\ge 0}^2$ such that~\eqref{eq:mgf-def} is absolutely convergent.
 \begin{enumerate}
-  \item[(i)] If $b_1(\Gamma_{\mathrm{hol}}) = b_1(\Gamma_{\mathrm{anti}}) = 0$ (in particular, for every Modular Graph Function and every all-mixed MGF with $a_e, b_e \ge 1$), then $\cC_\Gamma(\tau)$ lies in the $\QQ[L^{\pm 1}]$-span of finite-order $(\vec\eta, \overline{\vec\eta}, s)$-Laurent/Taylor coefficients of the $m$-point GKS generating series $\bY_m(\tau,\bar\tau;\,s,\vec\eta,\overline{\vec\eta})$ with $m = |V| + |E_{\mathrm{mixed}}|$ (evaluated at $s = 0$).
-  \item[(ii)] For arbitrary $b_1(\Gamma_{\mathrm{hol}}), b_1(\Gamma_{\mathrm{anti}}) \ge 0$, $\cC_\Gamma(\tau)$ lies in the $\QQ[L^{\pm 1},\,\Ghat,\overline{\Ghat},\,\GG_4,\GG_6,\overline{\GG_4},\overline{\GG_6}]$-span of finite-order Laurent/Taylor coefficients of $\bY_m$ ($m \le |V| + |E_{\mathrm{mixed}}|$), where $\Ghat(\tau) := G_2(\tau) - \pi/\tau_2$.
+  \item[(i)] If $b_1(\Gamma_{\mathrm{hol}}) = b_1(\Gamma_{\mathrm{anti}}) = 0$ (in particular, for every Modular Graph Function and every all-mixed MGF with $a_e, b_e \ge 1$), then $\cC_\Gamma(\tau)$ lies in the $\QQ[L^{\pm 1}]$-span of finite-order $(\tilde{\vec\eta}, \overline{\vec\eta})$-Laurent coefficients of the $m$-point GKS generating series $\bY_m^\tau(\tau,\bar\tau;\,s=0,\tilde{\vec\eta},\overline{\vec\eta})$ with $m = |V| + |E_{\mathrm{mixed}}|$.
+  \item[(ii)] For arbitrary $b_1(\Gamma_{\mathrm{hol}}), b_1(\Gamma_{\mathrm{anti}}) \ge 0$, $\cC_\Gamma(\tau)$ lies in the $\QQ[L^{\pm 1},\,\Ghat,\overline{\Ghat},\,\GG_4,\GG_6,\overline{\GG_4},\overline{\GG_6}]$-span of finite-order Laurent coefficients of $\bY_m^\tau|_{s=0}$ ($m \le |V| + |E_{\mathrm{mixed}}|$), where $\Ghat(\tau) := G_2(\tau) - \pi/\tau_2$.
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Proof of Brown's Conjecture for Acyclic-Chiral MGFs \& Sharp $\Ghat$-Dichotomy]\label{thm:main}
+\begin{theorem}[Unconditional $\cMIE_{\QQ[\zsv]}$ Closure, Sharp $\Ghat$-Dichotomy, and $\cMI$ Containment]\label{thm:main}
 Let $\cC_\Gamma(\tau)$ be any absolutely convergent genus-one Modular Graph Form~\eqref{eq:mgf-def} (arbitrary vertex count $|V| \ge 2$, loop order, and exponents).
 \begin{enumerate}
-  \item[(A)] \textbf{(Full Proof of Brown's Conjecture, $b_1(\Gamma_{\mathrm{hol}})=b_1(\Gamma_{\mathrm{anti}})=0$.)} Every absolutely convergent Modular Graph Function---and every absolutely convergent MGF with acyclic purely chiral subgraphs---lies strictly inside Brown's algebra:
+  \item[(A)] \textbf{(Unconditional Brown~I Closure, $b_1(\Gamma_{\mathrm{hol}})=b_1(\Gamma_{\mathrm{anti}})=0$.)} Every absolutely convergent Modular Graph Function---and every absolutely convergent MGF with acyclic purely chiral subgraphs---lies strictly inside Brown's differential Eisenstein algebra over $\QQ[\zsv]$:
   \begin{equation}\label{eq:brown-main}
-    \cC_\Gamma(\tau) \;\in\; \cMI,
+    \cC_\Gamma(\tau) \;\in\; \cMIE_{m-1} \cap \cMIE_{\QQ[\zsv]} \qquad \bigl(m = |V| + |E_{\mathrm{mixed}}|\bigr),
   \end{equation}
-  with zero iterated integrals of holomorphic cusp forms at all depths and modular weights.
+  with \emph{zero} iterated integrals of holomorphic cusp forms $S_{2k}(\SL)$ at all depths, weights, and vertex counts.
   \item[(B)] \textbf{(Sharp $\Ghat$-Dichotomy for General MGFs.)} Every absolutely convergent MGF satisfies
   \begin{equation}\label{eq:brown-ext}
-    \cC_\Gamma(\tau) \;\in\; \cMI\bigl[\Ghat,\,\overline{\Ghat}\bigr],
+    \cC_\Gamma(\tau) \;\in\; \cMIE_{\QQ[\zsv]}\bigl[\Ghat,\,\overline{\Ghat}\bigr],
   \end{equation}
-  and adjunction of $\Ghat, \overline{\Ghat}$ is \emph{strictly necessary}: the absolutely convergent scalar dihedral MGFs $\cC[\begin{smallmatrix} 1&2&0\\0&0&3\end{smallmatrix}](\tau)$ and $\cC[\begin{smallmatrix} 2&2&0\\0&0&4\end{smallmatrix}](\tau)$ do \emph{not} lie in $\cMI$.
+  and adjunction of $\Ghat, \overline{\Ghat}$ is \emph{strictly necessary}: the absolutely convergent scalar dihedral MGFs $\cC[\begin{smallmatrix} 1&2&0\\0&0&3\end{smallmatrix}](\tau)$ and $\cC[\begin{smallmatrix} 2&2&0\\0&0&4\end{smallmatrix}](\tau)$ do \emph{not} lie in $\cMIE$.
+  \item[(C)] \textbf{(Unconditional $\cMI$ Containment at $m=2$ and Depth $\le 2$.)} Every convergent acyclic-chiral MGF of modular depth $\le 2$ (arbitrary $|V|, |E|$), as well as every entry of the $2$-point GKS series $\bY_2^\tau$ at arbitrary $s$-order and arbitrary depth $d \ge 1$, lies strictly inside Brown~II's geometric $\ug$-subalgebra $\cMI$.
 \end{enumerate}
 \end{theorem}
 
 \begin{corollary}[All-Instanton Zerbini Conjecture]\label{cor:instanton-zerbini}
-Every $q^m\bar q^n$ Fourier coefficient ($m, n \ge 0$, not only the $m=n=0$ Laurent polynomial) of \emph{every} absolutely convergent genus-one MGF $\cC_\Gamma(\tau)$ lies strictly in $\QQ[\zsv][y^{\pm 1}]$ ($y = \pi\tau_2$).
-\end{corollary}
-
-\begin{corollary}[Modular Depth Bound \& Pollack Cusp-Form Dropout]\label{cor:depth}
-If $b_1(\Gamma_{\mathrm{hol}})=b_1(\Gamma_{\mathrm{anti}})=0$, then $\cC_\Gamma(\tau)$ has modular depth at most $A+B$ inside $\cMI$, and every Pollack relation in $\ker(\mathfrak{u} \twoheadrightarrow \ug)$ (beginning with $[\epsilon_4,\epsilon_{10}] - 3[\epsilon_6,\epsilon_8] = 0$ at weight~$12$) vanishes identically on $\rho_m^{(D)}$.
+Every $q^m\bar q^n$ Fourier coefficient ($m, n \ge 0$, not only the $m=n=0$ Laurent polynomial) of \emph{every} absolutely convergent genus-one MGF $\cC_\Gamma(\tau)$ lies strictly in $\QQ[\zsv][L^{\pm 1}]$ ($L = 2\pi\tau_2$).
 \end{corollary}
 
 \section{Bipartite Edge-Splitting, Dummy $f^{(0)}$ Completion, and Proof of Theorem~\ref{thm:embedding}}\label{sec:step1}
@@ -168,20 +172,20 @@ If $F$ has $c \ge 1$ connected components, adjoin $c-1$ dummy edges $e_1,\dots,e
 \begin{equation}\label{eq:fay}
   \Omega(z_{ij},\alpha;\tau)\,\Omega(z_{ik},\beta;\tau) \;=\; \Omega(z_{ij},\alpha+\beta;\tau)\,\Omega(z_{jk},\beta;\tau) + \Omega(z_{ik},\alpha+\beta;\tau)\,\Omega(z_{kj},\alpha;\tau)
 \end{equation}
-iteratively to every vertex of out-degree $\ge 2$ (FOLD Engine~3 circuit peeling~\cite{KumbhamFOLD}). Each application strictly decreases $\sum_v \max(0, \deg^+(v)-1)$, terminating in finitely many steps on a $\QQ$-linear combination of Parke--Taylor chains~\eqref{eq:pt-chain} with shifted $\alpha$-parameters. Extracting the corresponding Laurent coefficient in $\vec\eta$ proves the lemma.
+iteratively to every vertex of out-degree $\ge 2$ (FOLD Engine~3 circuit peeling~\cite{KumbhamFOLD}). Each application strictly decreases $\sum_v \max(0, \deg^+(v)-1)$ and maps the tree edge variables $\{\alpha_e\}$ by an invertible unimodular triangular transformation onto the independent chain parameters $\beta_r := \eta_{\rho_r\dots\rho_m}$ ($r = 2, \dots, m$) of each resulting Parke--Taylor chain~\eqref{eq:pt-chain}. Expanding each chain unambiguously in its own independent variables $(\beta_2,\dots,\beta_m)$ (equivalently extracting $[\alpha_e^{a_e-1}]$ sequentially in reverse root-to-leaf topological order) proves the lemma.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:embedding}]
-By Lemma~\ref{lem:bipartite} and Fubini's theorem (valid by absolute convergence of~\eqref{eq:mgf-def}), splitting all mixed edges writes $\cC_\Gamma(\tau)$ as an $m$-point torus integral over $\Gamma^{\mathrm{split}}_{\mathrm{hol}}$ and $\Gamma^{\mathrm{split}}_{\mathrm{anti}}$.
+First verify joint $L^1(T_\tau^{m-1})$ integrability of the split integral before invoking Fubini's theorem. Only edges with $a_e + b_e = 1$ have unbounded position-space singularities $O(|z|^{-1})$. Take any subset $S = S_0 \sqcup S_1 \subseteq V(\Gamma^{\mathrm{split}})$ ($|S| \ge 2$, $S_0 \subseteq V(\Gamma)$, $S_1 \subseteq \{w_e\}$), and let $e_1$ be the number of unsplit $(1,0)$ or $(0,1)$ edges inside $S_0$ forming a subgraph $\gamma_1$ with $c(\gamma_1) \ge 1$ components. By absolute convergence of~\eqref{eq:mgf-def} on $\gamma_1$, $e_1 = \sum_{e\in E(\gamma_1)}(a_e+b_e) > 2 h(\gamma_1) = 2(e_1 - |S_0| + c(\gamma_1))$, whence $e_1 < 2(|S_0| - c(\gamma_1)) \le 2(|S_0| - 1)$. Since each auxiliary vertex $w_e \in S_1$ has degree $\le 2$ in $\Gamma^{\mathrm{split}}$, the total number of $|z|^{-1}$ edges inside $S$ satisfies $e_1 + 2|S_1| < 2(|S_0| + |S_1| - 1) = 2(|S| - 1)$. By MST Hepp-sector power-counting (cf.~\cite{KumbhamZerbini1}, Lemma~A.3), the split integrand lies unconditionally in $L^1(T_\tau^{m-1})$, justifying Lemma~\ref{lem:bipartite} and Fubini's theorem.
 \begin{enumerate}
-  \item[(i)] When $b_1(\Gamma_{\mathrm{hol}}) = b_1(\Gamma_{\mathrm{anti}}) = 0$, Lemma~\ref{lem:zero-cycles} guarantees that both $\Gamma^{\mathrm{split}}_{\mathrm{hol}}$ and $\Gamma^{\mathrm{split}}_{\mathrm{anti}}$ are acyclic spanning forests on $m = |V| + |E_{\mathrm{mixed}}|$ vertices. Applying Lemma~\ref{lem:forest-pt} independently to the holomorphic and antiholomorphic forests expresses $\cC_\Gamma(\tau)$ as a $\QQ[L^{\pm 1}]$-linear combination of Laurent coefficients $[\vec\eta^{\vec r}\,\overline{\vec\eta}^{\vec s}]$ of the $m$-point GKS generating series $\bY_m(\tau,\bar\tau;\,s,\vec\eta,\overline{\vec\eta})$ at $s_{ij} = 0$ (analytic at $s=0$ by absolute convergence of~\eqref{eq:mgf-def}).
+  \item[(i)] When $b_1(\Gamma_{\mathrm{hol}}) = b_1(\Gamma_{\mathrm{anti}}) = 0$, Lemma~\ref{lem:zero-cycles} guarantees that both $\Gamma^{\mathrm{split}}_{\mathrm{hol}}$ and $\Gamma^{\mathrm{split}}_{\mathrm{anti}}$ are acyclic spanning forests on $m = |V| + |E_{\mathrm{mixed}}|$ vertices. Applying Lemma~\ref{lem:forest-pt} independently to the holomorphic and antiholomorphic forests expresses $\cC_\Gamma(\tau)$ as a $\QQ[L^{\pm 1}]$-linear combination of Laurent coefficients $[\tilde{\vec\eta}^{\vec a}\,\overline{\vec\eta}^{\vec b}]$ of the $m$-point rescaled GKS generating series $\bY_m^\tau(\tau,\bar\tau;\,s=0,\tilde{\vec\eta},\overline{\vec\eta})$ (finite at $s=0$ by joint $L^1$ integrability).
   \item[(ii)] When $b_1(\Gamma_{\mathrm{hol}}) \ge 1$ or $b_1(\Gamma_{\mathrm{anti}}) \ge 1$, apply doubly-periodic $\Omega$-Fay Holomorphic Subgraph Reduction~\cite{DHokerGreen2016} iteratively to each purely holomorphic (resp.\ antiholomorphic) cycle: on a $2$-edge cycle $f^{(a_1)}(z_{ij})f^{(a_2)}(z_{ij})$, the degenerate limit $z_2\to z_1$ of~\eqref{eq:fay} expresses the product in terms of single edges $f^{(a)}(z_{ij})$, total $\partial_z$-derivatives (integrated by parts onto $\overline{f^{(b)}}$ via $\partial_z \overline{f^{(b)}} = -\frac{\pi}{\tau_2}\overline{f^{(b-1)}}$), and modular constants in $\QQ[\Ghat, \GG_4, \GG_6]$; $r$-edge cycles ($r\ge 3$) reduce inductively to shorter cycles by~\eqref{eq:fay}. Terminating at $b_1 = 0$ reduces the integrand to Part~(i) with coefficients in $\QQ[L^{\pm 1},\,\Ghat,\overline{\Ghat},\,\GG_4,\GG_6,\overline{\GG_4},\overline{\GG_6}]$. \qedhere
 \end{enumerate}
 \end{proof}
 
-\section{Rescaled GKS KZB System and the FOLD Cusp Lock}\label{sec:step23}
+\section{Weight-Preserving GKS Closure in \texorpdfstring{$\cMIE$}{MI(E)} and All-Instanton Zerbini Proof}\label{sec:step23}
 
-\subsection{Purely Antiholomorphic Automorphy and Holomorphic KZB Equation}
+\subsection{Exact Weight-Preserving GKS Cauchy--Riemann System at $s = 0$}
 For $m \ge 2$ and $\rho, \sigma \in S_{m-1}$, define the $(\tau-\bar\tau)$-rescaled GKS generating series~\cite{GKS2020,GKS2020b}
 \begin{equation}\label{eq:gks-rescaled}
   \bY_m^\tau(\rho\mid\sigma;\,s,\tilde{\vec\eta},\overline{\vec\eta})
@@ -192,45 +196,65 @@ For $m \ge 2$ and $\rho, \sigma \in S_{m-1}$, define the $(\tau-\bar\tau)$-resca
 \end{equation}
 where $z_j = u_j\tau + v_j$ ($z_1 = 0$).
 
-\begin{lemma}[Automorphy Cancellation \& Holomorphic KZB System]\label{lem:gks-kzb}
+\begin{lemma}[Automorphy \& Exact Weight-Preserving GKS Differential Closure at $s=0$]\label{lem:gks-kzb}
 Let $\gamma = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in \SL$.
 \begin{enumerate}
   \item[(i)] Under $\tau \mapsto \gamma\tau$, $\bY_m^\tau$ transforms with \emph{purely antiholomorphic} automorphy factors:
   \begin{equation}\label{eq:gks-automorphy}
     \bY_m^\tau\Bigl(\gamma\tau,\gamma\bar\tau;\,s,\,(c\bar\tau+d)\tilde{\vec\eta},\,(c\bar\tau+d)^{-1}\overline{\vec\eta}\Bigr)
-    \;=\; \bY_m^\tau\bigl(\tau,\bar\tau;\,s,\,\tilde{\vec\eta},\,\overline{\vec\eta}\bigr).
+    \;=\; \bY_m^\tau\bigl(\tau,\bar\tau;\,s,\,\tilde{\vec\eta},\,\overline{\vec\eta}\bigr),
   \end{equation}
-  In particular, the coefficient of $\tilde{\vec\eta}^{\vec a}\overline{\vec\eta}^{\vec b} s^{\vec d}$ transforms as a real-analytic modular form of holomorphic weight $0$ and antiholomorphic weight $|\vec b| - |\vec a|$.
-  \item[(ii)] With $(u_j, v_j)$ held fixed, $\Omega(u\tau+v, a;\tau)$ satisfies $2\pi i\,\partial_\tau|_{u,v}\Omega = \partial_v\partial_a\Omega$, and $\bY_m^\tau$ obeys the purely holomorphic elliptic KZB differential equation~\cite{GKS2020}
+  so every coefficient $[\tilde{\vec\eta}^{\vec a}\overline{\vec\eta}^{\vec b}]\bY_m^\tau|_{s=0}$ lies in $\cM_{0,\,|\vec b|-|\vec a|}$ (holomorphic weight $r = 0$, antiholomorphic weight $|\vec b|-|\vec a|$).
+  \item[(ii)] Differentiating $\bY_m^\tau$ in $\tau$ via $2\pi i\,\partial_\tau|_{u,v}\Omega = \partial_v\partial_\eta\Omega$ and integrating $\partial_v$ by parts on $T_\tau$ preserves modular weight identically (carrying the mandatory non-holomorphic factor $(\tau-\bar\tau)^{2k-2}$ alongside $G_{2k}(\tau)$ so $2k - (2k-2) = 2$):
   \begin{equation}\label{eq:gks-ode}
-    2\pi i\,\partial_\tau \bY_m^\tau \;=\; \left(\sum_{k=0}^\infty (1-2k)\,G_{2k}(\tau)\,D_{2k}^{(m)}(s,\tilde{\vec\eta})\right)\bY_m^\tau,
+    2\pi i\,\partial_\tau \bY_m^\tau
+    \;=\; \left(\sum_{k=0,2,3,\dots} (1-2k)\,(\tau-\bar\tau)^{2k-2}\,G_{2k}(\tau)\,D_{2k}^{(m)}(s,\tilde{\vec\eta},\overline{\vec\eta})\right)\bY_m^\tau,
   \end{equation}
-  where $G_0 := -1$, $G_{2k}(\tau) = \frac{2(2\pi i)^{2k}}{(2k-1)!}\GG_{2k}(\tau)$ ($k\ge 2$), and each operator $D_{2k}^{(m)}(s,\tilde{\vec\eta})$ is independent of $(\tau,\bar\tau)$ and strictly raises total $s$-degree by $+1$.
-  \item[(iii)] By complex conjugation, $\bY_m^{\bar\tau} := \bS(\tau-\bar\tau)^{-1}\bY_m^\tau$ (rescaling $\tilde{\vec\eta}\mapsto(\tau-\bar\tau)^{-1}\tilde{\vec\eta}$ and $\overline{\vec\eta}\mapsto(\tau-\bar\tau)\overline{\vec\eta}$) satisfies the dual antiholomorphic KZB equation
-  \begin{equation}\label{eq:gks-anti-ode}
-    -2\pi i\,\partial_{\bar\tau}\bY_m^{\bar\tau} \;=\; \bY_m^{\bar\tau}\left(\sum_{k=0}^\infty (1-2k)\,\overline{G_{2k}(\tau)}\,\overline{D_{2k}^{(m)}(s,\overline{\vec\eta})}^T\right).
+  with $G_0 := -1$, \emph{zero} $k=1$ ($G_2/\Ghat$) term, and \emph{zero} holomorphic cusp forms $S_{2k}(\SL)$. Explicitly at $s = 0$, for every convergent coefficient $F = [\tilde{\vec\eta}^{\vec a}\overline{\vec\eta}^{\vec b}]\bY_m^\tau|_{s=0}$ of total antiholomorphic weight $B = |\vec b| + (m-1)$:
+  \begin{equation}\label{eq:gks-s0-closure}
+    \partial_0 F \;\in\; \operatorname{span}_{\QQ[L^{\pm 1}]}\!\Bigl\{\bigl[\tilde{\vec\eta}^{\vec a'}\overline{\vec\eta}^{\vec b'}\bigr]\bY_m^\tau\big|_{s=0} : B' = B - 1\Bigr\}
+    \;+\; \sum_{k \ge 2} \GG_{2k}(\tau)\,L^{2k-1}\cdot \operatorname{span}_{\QQ[L^{\pm 1}]}\!\Bigl\{\text{conv.\ coeffs.\ of }\bY_{m'}^\tau\big|_{s=0} : m' \le m - 1\Bigr\}.
   \end{equation}
+  (For example, at $m = 2$, $F_{3,1} = (\tau-\bar\tau)^3\sum' p^{-3}\bar p^{-1}$ obeys $\partial_\tau F_{3,1} = 3(\tau-\bar\tau)^2 G_4(\tau)$, i.e.\ $\partial_0 F_{3,1} \in \mathcal{E}[L]\times\cMIE_0$, verified in \texttt{verify\_brown\_v2\_repairs.py}.)
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Under $\gamma\in\SL$, $\Omega(\frac{z}{c\tau+d},\frac{\eta}{c\tau+d};\gamma\tau) = (c\tau+d)\Omega(z,\eta;\tau)$, $\gamma\tau-\gamma\bar\tau = \frac{\tau-\bar\tau}{(c\tau+d)(c\bar\tau+d)}$, and $G_{1,1}$ and $du_j dv_j$ are $\SL$-invariant. Setting $\eta = (\tau-\bar\tau)\tilde\eta$ gives $\frac{\eta}{c\tau+d} = (\gamma\tau-\gamma\bar\tau)(c\bar\tau+d)\tilde\eta$, while the prefactor $(\gamma\tau-\gamma\bar\tau)^{m-1}$ cancels $(c\tau+d)^{m-1}(c\bar\tau+d)^{m-1}$ from the $m-1$ factors of $\Omega$ and $\overline{\Omega}$, yielding~\eqref{eq:gks-automorphy}. Parts~(ii)--(iii) follow from~\cite{GKS2020} (\S3.2) and the mixed heat equation $2\pi i\,\partial_\tau|_{u,v}\Omega = \partial_v\partial_a\Omega$ (verified in Section~\ref{sec:verif}).
+Part~(i) follows directly from $\Omega(\frac{z}{c\tau+d},\frac{\eta}{c\tau+d};\gamma\tau) = (c\tau+d)\Omega(z,\eta;\tau)$ and $\gamma\tau-\gamma\bar\tau = \frac{\tau-\bar\tau}{(c\tau+d)(c\bar\tau+d)}$. For Part~(ii), applying $2\pi i\,\partial_\tau|_{u,v}\Omega = \partial_v\partial_\eta\Omega$ to~\eqref{eq:gks-rescaled} and integrating $\partial_{v_j}$ by parts on $T_\tau$ produces three mechanisms~\cite{GKS2020b} (\S3.2): (a)~$\partial_v$ acting on $\overline{\Omega(z_{jl},\bar\eta)}$ via $\partial_z\overline{\Omega} = \pi\delta^2(z_{jl}) - \frac{\pi}{\tau_2}\bar\eta\,\overline{\Omega}$ yields either a $-\frac{\pi}{\tau_2}\bar\eta$ shift (keeping $m$ fixed while strictly lowering $B \mapsto B - 1$ inside the $k = 0$ term) or a vertex-collapsing delta function $\pi\delta^2(z_{jl})$ (strictly decreasing $m \mapsto m - 1$); (b)~$\partial_v$ acting on other holomorphic $\Omega$ factors reduces via~\eqref{eq:fay} to lower-point $(m' \le m - 1)$ chains multiplied by the $z \to 0$ Laurent coefficients of $\Omega$ and $\wp$, namely $(\tau-\bar\tau)^{2k-2} G_{2k}(\tau)$ ($k \ge 2$); and (c)~all $k = 1$ ($\Ghat$) contributions cancel identically between $\partial_\tau(\tau-\bar\tau)^{m-1}$ and the $\partial_v\partial_\eta\Omega$ boundary terms (verified explicitly on $\nabla^2\cC[\begin{smallmatrix}1&1&2\\1&1&2\end{smallmatrix}]$ in \texttt{verify\_brown\_v2\_repairs.py}), establishing~\eqref{eq:gks-ode}--\eqref{eq:gks-s0-closure}.
 \end{proof}
 
-\subsection{Finite-Dimensional Nilpotent Truncation and FOLD Cusp Lock}
-Fix any target Laurent/Taylor index $(\vec a_0, \vec b_0, \vec d_0)$ with total $s$-degree $D_s = |\vec d_0| \ge 0$ (for Theorem~\ref{thm:embedding}, $D_s = 0$, or arbitrary $D_s \ge 0$ for Koba--Nielsen expansions). Because every $D_{2k}^{(m)}$ raises total $s$-degree by $+1$, truncating $\bY_m^\tau$ to total $s$-degree $\le D$ makes every product of $D+1$ operators $D_{2k_1}^{(m)}\cdots D_{2k_{D+1}}^{(m)}$ vanish identically. Moreover, $D_0^{(m)}$ lowers $\tilde{\vec\eta}$-degree by at most $2$ while $D_{2k}^{(m)}$ ($k\ge 2$) raises it by $2k-2 \ge 2$; hence only finitely many $k \ge 2$ and a finite-dimensional graded subspace $V_m^{(D)}$ of Laurent polynomials in $\tilde{\vec\eta}$ (times $\QQ[S_{m-1}]$) couple to any fixed coefficient $(\vec a_0, \vec b_0, \vec d_0)$. We denote the resulting finite-dimensional matrix truncation by $\bY_m^{(D),\,\mathrm{strip}}(\tau,\bar\tau) \in \mathrm{Mat}_{d}(\cM)$.
+\subsection{Proof of Theorem~\ref{thm:main}(A) and All-Instanton Zerbini Closure (Corollary~\ref{cor:instanton-zerbini})}
 
-\begin{proposition}[FOLD Radial-Annulus Cusp Lock]\label{prop:fold-cusp}
-Every entry of the $q^0\bar q^0$ Laurent polynomial $\bY_m^{(D),\,\mathrm{Laur}}(y)$ ($y = \pi\tau_2$) of the truncated GKS generating series $\bY_m^{(D),\,\mathrm{strip}}$ lies strictly inside $\QQ[\zsv][y^{\pm 1}]$ (zero $\zeta(2)$ contamination).
+\begin{proposition}[FOLD Radial-Annulus Cusp Lock \& Brown~I Fourier Recursion]\label{prop:fold-cusp}
+\begin{enumerate}
+  \item[(i)] Every convergent genus-one MGF $\cC_\Gamma(\tau)$ has $q^0\bar q^0$ cusp Laurent polynomial $\cC_\Gamma^{\mathrm{Laur}}(L) \in \QQ[\zsv][L^{\pm 1}]$ ($L = 2\pi\tau_2$, zero $\zeta(2)$).
+  \item[(ii)] For any $F = \sum_{m,n\ge 0}\sum_k b_{m,n}^{(k)} L^k q^m \bar q^n \in \cM_{r,s}$, write $\partial_r F = \sum_{m,n,k} a_{m,n}^{(k)} L^k q^m \bar q^n$ and $\bar\partial_s F = \sum_{m,n,k} \bar a_{m,n}^{(k)} L^k q^m \bar q^n$. Then (\cite{BrownI}, eq.~(3.5))
+  \begin{equation}\label{eq:brown-recursion}
+    a_{m,n}^{(k)} \;=\; -2m\,b_{m,n}^{(k-1)} + (r+k)\,b_{m,n}^{(k)},
+    \qquad
+    \bar a_{m,n}^{(k)} \;=\; -2n\,b_{m,n}^{(k-1)} + (s+k)\,b_{m,n}^{(k)}.
+  \end{equation}
+  In particular, if $F \in \cMIE$ has $F^{\mathrm{Laur}}(L) \in \QQ[\zsv][L^{\pm 1}]$ (and every lower-length derivative source lies in $\cMIE_{\QQ[\zsv]}$), then $b_{m,n}^{(k)} \in \QQ[\zsv]$ for \emph{all} $m, n \ge 0$ and all $k$.
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
-Expanding $\bY_m^{(D),\,\mathrm{strip}}$ in $(s,\tilde{\vec\eta},\overline{\vec\eta})$ expresses every entry as a finite $\QQ[y^{\pm 1}]$-linear combination of absolutely convergent genus-one MGFs (with $s_{ij}$-derivatives inserting $G_{1,1}$ edges). Applying the FOLD Cantor-window radial-annulus decomposition~\cite{KumbhamZerbini1,KumbhamESV}---using the radial pseudometric $d_T^{\mathrm{rad}}$ (which eliminates angular wall crossings), the Universal Single-Valued Cusp Propagator $G_{a,b}^{\mathrm{cusp}}$, MST Hepp-sector $L^1$ bounds, moving-puncture single-valued Stokes on $\mathcal{M}_{0,n}$, and free-multiplier annihilation of $\Lambda_j = c_j T^{\alpha_j}$---locks every Laurent coefficient strictly into $\QQ[\zsv][y^{\pm 1}]$.
+Part~(i) is the FOLD radial-annulus cusp theorem~\cite{KumbhamZerbini1,KumbhamESV} (applying $d_T^{\mathrm{rad}}$, MST Hepp $L^1$ bounds, moving-puncture single-valued Stokes, and free-multiplier annihilation). For Part~(ii), direct differentiation of $L^k q^m \bar q^n$ ($L = 2\pi\tau_2$, $\partial_\tau L = -\pi i$, $\partial_\tau q^m = 2\pi i m q^m$) yields $\partial_r(L^k q^m \bar q^n) = ((r+k)L^k - 2m L^{k+1}) q^m \bar q^n$ (verified in \texttt{verify\_brown\_v2\_repairs.py}), giving~\eqref{eq:brown-recursion}. Since $\GG_{2k} \in \QQ[[q]]$, whenever $m \ge 1$, descending induction on $k$ from the top power $k_{\max}$ down via $b_{m,n}^{(k-1)} = ((r+k)b_{m,n}^{(k)} - a_{m,n}^{(k)})/(2m)$ solves uniquely and rationally over $\QQ$ for every $b_{m,n}^{(k)} \in \QQ[\zsv]$; symmetrically, whenever $n \ge 1$, the second equation of~\eqref{eq:brown-recursion} recovers $b_{m,n}^{(k)} \in \QQ[\zsv]$ rationally from $\bar\partial_s F$. The sole remaining slice $m = n = 0$ is $F^{\mathrm{Laur}}(L) \in \QQ[\zsv][L^{\pm 1}]$.
 \end{proof}
 
-\section{Bruhat Gauge Dictionary, Holomorphic Quotient Collapse, and Proof of Theorem~\ref{thm:main}(A)}\label{sec:step4}
+\begin{proof}[Proof of Theorem~\ref{thm:main}(A)]
+Let $\cC_\Gamma(\tau)$ be any absolutely convergent genus-one MGF with $b_1(\Gamma_{\mathrm{hol}}) = b_1(\Gamma_{\mathrm{anti}}) = 0$. By Theorem~\ref{thm:embedding}(i), $\cC_\Gamma(\tau)$ lies in the $\QQ[L^{\pm 1}]$-span of convergent coefficients $F = [\tilde{\vec\eta}^{\vec a}\overline{\vec\eta}^{\vec b}]\bY_m^\tau|_{s=0}$ with $m = |V| + |E_{\mathrm{mixed}}|$. We prove by lexicographic induction on $(m, B)$ (with $B = |\vec b| + (m-1) \ge 0$) that every convergent coefficient $F$ of $\bY_m^\tau|_{s=0}$ lies in $\cMIE_{m-1} \cap \cMIE_{\QQ[\zsv]}$:
+\begin{itemize}
+  \item \emph{Base $m = 1$:} $\bY_1^\tau \equiv 1 \in \cMIE_0 \cap \cMIE_{\QQ[\zsv]} = \QQ[\zsv][L^{\pm 1}]$.
+  \item \emph{Inductive step ($m \ge 2$):} Assume every convergent coefficient of $\bY_{m'}^\tau|_{s=0}$ for $m' \le m - 1$ lies in $\cMIE_{m-2} \cap \cMIE_{\QQ[\zsv]}$. By~\eqref{eq:gks-s0-closure}, $\partial_0 F$ lies in the $\QQ[L^{\pm 1}]$-span of convergent coefficients of $\bY_m^\tau|_{s=0}$ with strictly smaller $B' = B - 1$ (already in $\cMIE_{m-1} \cap \cMIE_{\QQ[\zsv]}$ by inner induction on $B$, terminating at $B = 0$ where no non-constant acyclic-chiral convergent MGF exists) plus $\mathcal{E}[L]\times\cMIE_{m-2}$. By exact complex conjugation $\tau \leftrightarrow \bar\tau$ (rescaling $F \mapsto L^{-r} F$ to antiholomorphic weight $0$), $\bar\partial_s F$ lies symmetrically in $\cMIE_{m-1} + \overline{\mathcal{E}}[L]\times\cMIE_{m-2}$. By Brown's defining characterization~\eqref{eq:brown-MIE-def} (\cite{BrownI}, Def.~3.9), $F \in \cMIE_{m-1}$ unconditionally (with zero cusp forms $S_{2k}$). Finally, combining Proposition~\ref{prop:fold-cusp}(i) ($F^{\mathrm{Laur}} \in \QQ[\zsv][L^{\pm 1}]$) with Proposition~\ref{prop:fold-cusp}(ii) locks every $q^m\bar q^n$ coefficient of $F$ strictly in $\QQ[\zsv][L^{\pm 1}]$, proving~\eqref{eq:brown-main}. \qedhere
+\end{itemize}
+\end{proof}
 
-\subsection{The $\SL$ Bruhat Gauge Dictionary}
+\section{Unconditional $\cMI$ Containment at $m=2$ and Depth $\le 2$, and the Higher-Depth Open Frontier}\label{sec:step4}
+
+We now prove Theorem~\ref{thm:main}(C) for Brown~II's stricter geometric subalgebra $\cMI \subset \cMIE$, preserving the full $\SL$-Bruhat gauge throughout and explicitly delineating the open higher-depth $m \ge 3$ frontier.
+
+\subsection{The Full $\SL$ Bruhat Gauge Dictionary ($m = 2$, All Depths $d \ge 1$)}
 Let $V_2 = \QQ X \oplus \QQ Y$ carry the standard right $\SL$-action, and define $v_+(\tau) := X - \tau Y$, $v_-(\bar\tau) := X - \bar\tau Y$. In matrix form, $M(\tau,\bar\tau) := \bigl(\begin{smallmatrix} 1 & -\tau \\ 1 & -\bar\tau \end{smallmatrix}\bigr)$ obeys two exact identities (machine-checked in \texttt{CertBrownMGF.lean}, Theorems~1--2):
 \begin{equation}\label{eq:bruhat}
   M(\tau,\bar\tau) \;=\;
@@ -241,63 +265,33 @@ Let $V_2 = \QQ X \oplus \QQ Y$ carry the standard right $\SL$-action, and define
   M(\gamma\tau,\gamma\bar\tau)\,\gamma \;=\;
   \begin{pmatrix} (c\tau+d)^{-1} & 0 \\ 0 & (c\bar\tau+d)^{-1} \end{pmatrix} M(\tau,\bar\tau).
 \end{equation}
-On any symmetric power $\mathrm{Sym}^{2k-2}(V_2)$, the unipotent factor $U(+\tau) = \bigl(\begin{smallmatrix} 1 & \tau \\ 0 & 1 \end{smallmatrix}\bigr) = \exp(\tau\,\mathrm{ad}_{\epsilon_0})$ conjugates Brown's $\tau$-dependent differential form $(X-\tau Y)^{2k-2}$ directly onto the $\tau$-independent highest-weight vector $X^{2k-2}$, while the diagonal factor $\mathrm{diag}(1, \tau-\bar\tau)$ corresponds precisely to the rescaling $\eta = (\tau-\bar\tau)\tilde\eta$ of~\eqref{eq:gks-rescaled}.
+On any symmetric power $\mathrm{Sym}^{2k-2}(V_2)$, retaining the \emph{full} Bruhat matrix $M(\tau,\bar\tau)$ (both $U(-\tau)$ and $\mathrm{diag}(1,\tau-\bar\tau)$) conjugates Brown's equivariant differential form $G_{2k}(\tau)(X-\tau Y)^{2k-2}$ directly into the $(\tau-\bar\tau)$-weighted GKS connection form $(\tau-\bar\tau)^{2k-2} G_{2k}(\tau)$ of~\eqref{eq:gks-ode}, while preserving the exact purely antiholomorphic left automorphy $(c\bar\tau+d)^{\bar w}$ on every weight space.
 
-\subsection{Pushforward of Brown's Unconditional $\mathbb{I}^{\mathrm{eqv}}$ Along $\ug$}
-By~\cite{CEE2009,Hain2011,GKS2020}, the $m$-point elliptic KZB connection~\eqref{eq:gks-ode} is the universal flat Gauss--Manin connection on the unipotent fundamental group $\pi_1^{\mathrm{un}}(T_\tau \setminus \{z_1,\dots,z_m\})$. Consequently, the finite-dimensional truncated representation
-\[
-  \rho_m^{(D)} \colon \mathfrak{u} \longrightarrow \mathrm{End}\bigl(V_m^{(D)}\bigr),
-  \qquad \epsilon_{2k} \longmapsto D_{2k}^{(m)}\big|_{V_m^{(D)}} \quad (k=0 \text{ or } k\ge 2),
-\]
-factors strictly through Tsunogai's geometric derivation algebra $\ug = \mathrm{im}(\mathfrak{u} \to \mathrm{Der}^0(\mathfrak{f}_2))$; every cusp-form generator $\mathbf{e}_f \in \ker(\mathfrak{u} \twoheadrightarrow \ug)$ acts as zero.
+\subsection{Exact $\ug$-Pushforward at $m = 2$ and Holomorphic Quotient Collapse}
+At $m = 2$ punctures ($z_1 = 0, z_2$), the unipotent fundamental group $\pi_1^{\mathrm{un}}(T_\tau \setminus \{0\})$ is \emph{literally} the free Lie algebra $\mathfrak{f}_2$~\cite{CEE2009,Hain2011,GKS2020}, so the $2$-point elliptic KZB connection acts through Tsunogai's geometric derivation algebra $\ug = \mathrm{im}(\mathfrak{u}\to\mathrm{Der}^0(\mathfrak{f}_2))$ at \emph{all} orders $D \ge 1$ in the Mandelstam variable $s = s_{12}$ (with every Pollack relation in $\ker(\mathfrak{u}\twoheadrightarrow\ug)$, starting with $[\epsilon_4,\epsilon_{10}]-3[\epsilon_6,\epsilon_8]=0$, vanishing identically on $\rho_2^{(D)}$). Moreover, at $m = 2$ the operators $D_{2k}^{(2)}(s,\tilde\eta)$ ($k \ge 0$) raise $s$-degree strictly by $+1$~\cite{GKS2020}, making the $s$-degree $\le D$ truncation $\bY_2^{(D)}$ finite-dimensional and strictly nilpotent ($(\bN_2^{(D)})^{D+1} = 0$).
 
-In~\cite{BrownII} (Theorem~1.1 and Section~7), Brown unconditionally constructs at \emph{all} depths $d \ge 1$ an $\SL$-equivariant generating series $\mathbb{I}^{\mathrm{eqv}}(\tau,\bar\tau) \in \widehat{U}(\ug)\widehat{\otimes}\cMI$ whose single-valued holomorphic-gauge companion $\mathbb{I}^{\mathrm{sv}}(\tau,\bar\tau) := \exp(-2\pi i\tau\,\epsilon_0)\,\mathbb{I}^{\mathrm{eqv}}(\tau,\bar\tau)$ (conjugated into the $\tau$-independent GKS gauge via~\eqref{eq:bruhat}) satisfies the exact holomorphic KZB differential equation
-\begin{equation}\label{eq:brown-kzb}
-  2\pi i\,\partial_\tau \mathbb{I}^{\mathrm{sv}}(\tau,\bar\tau) \;=\; \left(\sum_{k=0}^\infty (1-2k)\,G_{2k}(\tau)\,\epsilon_{2k}\right)\mathbb{I}^{\mathrm{sv}}(\tau,\bar\tau)
-\end{equation}
-with all $(q,\bar q,\log|q|)$ coefficients in $\QQ[\zsv]$. Pushing forward along the nilpotent representation $\rho_m^{(D)}$ defines a finite-dimensional unipotent matrix
-\begin{equation}\label{eq:M-def}
-  \bM_m^{(D),\,\mathrm{sv}}(\tau,\bar\tau) \;:=\; \rho_m^{(D)}\bigl(\mathbb{I}^{\mathrm{sv}}(\tau,\bar\tau)\bigr) \;=\; \bI + \bN_m^{(D)}(\tau,\bar\tau) \;\in\; \mathrm{GL}_d(\cMI),
-\end{equation}
-where $\bN_m^{(D)}$ is strictly nilpotent ($(\bN_m^{(D)})^{D+1} = 0$). Hence its inverse is the \emph{finite} Neumann polynomial $\bigl(\bM_m^{(D),\,\mathrm{sv}}\bigr)^{-1} = \sum_{r=0}^D (-\bN_m^{(D)})^r \in \mathrm{GL}_d(\cMI)$ (machine-checked at $D=2$ in \texttt{CertBrownMGF.lean}, Theorem~5).
+Pushing forward Brown's all-depth equivariant series $\mathbb{I}^{\mathrm{eqv}}(\tau,\bar\tau) \in \widehat{U}(\ug)\widehat{\otimes}\cMI$~\cite{BrownII} (Theorem~1.1) along $\rho_2^{(D)}$ and conjugating by the \emph{full} Bruhat matrix~\eqref{eq:bruhat} yields $\bM_2^{(D),\,\mathrm{eqv}}(\tau,\bar\tau) = \bI + \bN_2^{(D)} \in \mathrm{GL}_d(\cMI)$ obeying the \emph{identical} weight-preserving ODE~\eqref{eq:gks-ode} and the \emph{identical} purely antiholomorphic $\SL$-automorphy~\eqref{eq:gks-automorphy} as $\bY_2^{(D)}(\tau,\bar\tau)$, with finite Neumann inverse $(\bM_2^{(D),\,\mathrm{eqv}})^{-1} = \sum_{r=0}^D (-\bN_2^{(D)})^r \in \mathrm{GL}_d(\cMI)$ (machine-checked at $D=2$ in \texttt{CertBrownMGF.lean}, Theorem~5).
 
-\subsection{Holomorphic Quotient Collapse and Victor Miller Arithmetic Lock}
-
-\begin{proposition}[Quotient Collapse into $\QQ[\zsv][\overline{\GG_4},\overline{\GG_6}]$]\label{prop:quotient}
-Define the finite-dimensional quotient matrix
-\begin{equation}\label{eq:H-def}
-  \bH_m^{(D)}(\tau,\bar\tau) \;:=\; \bigl(\bM_m^{(D),\,\mathrm{sv}}(\tau,\bar\tau)\bigr)^{-1}\,\bY_m^{(D),\,\mathrm{strip}}(\tau,\bar\tau).
-\end{equation}
-Then:
+\begin{proposition}[Full-Bruhat Quotient Collapse at $m = 2$]\label{prop:quotient}
+Define the $2$-point quotient matrix $\bH_2^{(D)}(\tau,\bar\tau) := \bigl(\bM_2^{(D),\,\mathrm{eqv}}(\tau,\bar\tau)\bigr)^{-1}\,\bY_2^{(D)}(\tau,\bar\tau)$. Then:
 \begin{enumerate}
-  \item[(i)] $\partial_\tau \bH_m^{(D)} \equiv 0$ identically on $\cH_1$, so $\bH_m^{(D)} = \bH_m^{(D)}(\bar\tau)$ is purely antiholomorphic.
-  \item[(ii)] Every entry $(\bH_m^{(D)}(\bar\tau))_{\alpha\beta}$ is a scalar antiholomorphic modular form in $\overline{M_{\bar w_{\alpha\beta}}(\SL)} = \CC[\overline{\GG_4}, \overline{\GG_6}]_{\bar w_{\alpha\beta}}$ (vanishing whenever $\bar w_{\alpha\beta} < 0$ or odd).
-  \item[(iii)] Every Fourier coefficient of $\bH_m^{(D)}(\bar\tau)$ lies in $\QQ[\zsv]$; consequently,
-  \begin{equation}\label{eq:H-locked}
-    \bH_m^{(D)}(\bar\tau) \;\in\; \mathrm{Mat}_d\Bigl(\QQ[\zsv]\bigl[\overline{\GG_4},\,\overline{\GG_6}\bigr]\Bigr) \;\subset\; \mathrm{Mat}_d(\cMI).
-  \end{equation}
+  \item[(i)] $\partial_\tau \bH_2^{(D)} \equiv 0$ identically on $\cH_1$, so $\bH_2^{(D)} = \bH_2^{(D)}(\bar\tau)$ is purely antiholomorphic.
+  \item[(ii)] Every entry $(\bH_2^{(D)}(\bar\tau))_{\alpha\beta}$ is a scalar antiholomorphic modular form in $\overline{M_{\bar w_{\alpha\beta}}(\SL)} = \CC[\overline{\GG_4}, \overline{\GG_6}]_{\bar w_{\alpha\beta}}$.
+  \item[(iii)] Extracting the $q^0\bar q^n$ slice via Proposition~\ref{prop:fold-cusp} against the integer echelonized Victor Miller basis $\{f_0,\dots,f_{d_{\bar w}-1}\} \subset \ZZ[[q]]$ of $M_{\bar w}(\SL)$ (e.g.\ at $\bar w=12$, $f_0 = \frac{7}{12}E_4^3+\frac{5}{12}E_6^2$, $f_1 = \Delta = \frac{1}{1728}(E_4^3-E_6^2)$; \texttt{CertBrownMGF.lean}, Theorem~4) locks $\bH_2^{(D)}(\bar\tau) \in \mathrm{Mat}_d(\QQ[\zsv][\overline{\GG_4},\overline{\GG_6}]) \subset \mathrm{Mat}_d(\cMI)$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(i) Both $\bM_m^{(D),\,\mathrm{sv}}$ and $\bY_m^{(D),\,\mathrm{strip}}$ satisfy the same finite-dimensional holomorphic KZB ODE $2\pi i\,\partial_\tau \Psi = \rho_m^{(D)}(\Omega_{\mathrm{geom}}(\tau))\,\Psi$ by~\eqref{eq:gks-ode} and~\eqref{eq:brown-kzb}. Differentiating~\eqref{eq:H-def} yields
-\[
-  2\pi i\,\partial_\tau \bH_m^{(D)} = \bigl(\bM_m^{(D),\,\mathrm{sv}}\bigr)^{-1}\Bigl(-\rho_m^{(D)}(\Omega_{\mathrm{geom}}) + \rho_m^{(D)}(\Omega_{\mathrm{geom}})\Bigr)\bY_m^{(D),\,\mathrm{strip}} \;\equiv\; 0.
-\]
-
-(ii) By Lemma~\ref{lem:gks-kzb}(i), $\bY_m^{(D),\,\mathrm{strip}}$ transforms with purely antiholomorphic automorphy weights $(0, \bar w_\alpha)$. By~\eqref{eq:bruhat} and the $\SL$-equivariance of $\mathbb{I}^{\mathrm{eqv}}$, $\bM_m^{(D),\,\mathrm{sv}}$ carries the identical left automorphy in the $\{v_+(\tau)^a v_-(\bar\tau)^b\}$ basis, cancelling every $(c\tau+d)$ factor identically. Hence each entry $(\bH_m^{(D)}(\bar\tau))_{\alpha\beta}$ transforms under $\SL$ by $(c\bar\tau+d)^{\bar w_{\alpha\beta}}$. Because both $\bY_m^{(D),\,\mathrm{strip}}$ and $(\bM_m^{(D),\,\mathrm{sv}})^{-1}$ have at most polynomial growth in $\tau_2$ as $\tau \to i\infty$, $(\bH_m^{(D)}(\bar\tau))_{\alpha\beta}$ is bounded as $\bar q \to 0$, hence holomorphic at the cusp and therefore an element of $\overline{M_{\bar w_{\alpha\beta}}(\SL)}$.
-
-(iii) Extract the $q^0 \bar q^n$ Fourier slice ($0 \le n < d_{\bar w} := \dim M_{\bar w}(\SL)$) of $\bY_m^{(D),\,\mathrm{strip}} = \bM_m^{(D),\,\mathrm{sv}}\,\bH_m^{(D)}(\bar\tau)$:
-\begin{itemize}
-  \item Integrating the antiholomorphic KZB ODE~\eqref{eq:gks-anti-ode} from the FOLD cusp boundary value $\bY_m^{(D),\,\mathrm{Laur}}(y) \in \mathrm{Mat}_d(\QQ[\zsv][y^{\pm 1}])$ (Proposition~\ref{prop:fold-cusp}) using the rational $\bar q$-expansions of $\overline{\GG_{2k}(\tau)}$ places every $q^0\bar q^n$ coefficient of $\bY_m^{(D),\,\mathrm{strip}}$ in $\QQ[\zsv][y^{\pm 1}]$.
-  \item By~\cite{BrownII} (Theorem~1.1) and the finite Neumann inverse $\sum_{r=0}^D(-\bN_m^{(D)})^r$, the $q=0$ specialization of $(\bM_m^{(D),\,\mathrm{sv}})^{-1}$ lies in $\mathrm{Mat}_d(\QQ[\zsv][y^{\pm 1}][[\bar q]])$.
-\end{itemize}
-Multiplying places every $\bar q^n$-coefficient of $(\bH_m^{(D)}(\bar\tau))_{\alpha\beta}$ in $\QQ[\zsv][y^{\pm 1}]$; independence of $y$ locks all Fourier coefficients strictly into $\QQ[\zsv]$. Finally, $M_{\bar w}(\SL)$ admits the unique integer echelonized \emph{Victor Miller basis} $\{f_0,\dots,f_{d_{\bar w}-1}\} \subset \ZZ[[q]]$ with $f_j(q) = q^j + O(q^{d_{\bar w}})$ (e.g.\ at $\bar w = 12$, $f_0 = \frac{7}{12}E_4^3 + \frac{5}{12}E_6^2$ and $f_1 = \Delta = \frac{1}{1728}(E_4^3 - E_6^2)$; see \texttt{CertBrownMGF.lean}, Theorem~4). Expanding $(\bH_m^{(D)}(\bar\tau))_{\alpha\beta} = \sum_{j=0}^{d_{\bar w}-1} c_j\,\overline{f_j(\tau)}$ yields $c_j = [\bar q^j](\bH_m^{(D)})_{\alpha\beta} \in \QQ[\zsv]$, proving~\eqref{eq:H-locked}.
+(i) Both $\bM_2^{(D),\,\mathrm{eqv}}$ and $\bY_2^{(D)}$ obey the identical weight-preserving ODE~\eqref{eq:gks-ode} (with the same $(\tau-\bar\tau)^{2k-2} G_{2k}(\tau)$ connection matrices), so $\partial_\tau \bH_2^{(D)} = (\bM_2^{(D),\,\mathrm{eqv}})^{-1}(-\Omega_2 + \Omega_2)\bY_2^{(D)} \equiv 0$. (ii) Because the full Bruhat gauge~\eqref{eq:bruhat} keeps $\mathrm{diag}(1,\tau-\bar\tau)$ unstripped, $\bM_2^{(D),\,\mathrm{eqv}}$ and $\bY_2^{(D)}$ carry identical left antiholomorphic automorphy $(c\bar\tau+d)^{\bar w_\alpha}$, so each entry $(\bH_2^{(D)}(\bar\tau))_{\alpha\beta}$ transforms as $(c\bar\tau+d)^{\bar w_{\alpha\beta}}$ and has polynomial growth as $\tau_2\to\infty$, hence lies in $\overline{M_{\bar w_{\alpha\beta}}(\SL)}$. (iii) By Theorem~\ref{thm:main}(A) (already proved unconditionally), every $q^0\bar q^n$ coefficient of $\bY_2^{(D)}$ lies in $\QQ[\zsv][L^{\pm 1}]$, while the $q=0$ slice of $(\bM_2^{(D),\,\mathrm{eqv}})^{-1}$ lies in $\QQ[\zsv][L^{\pm 1}][[\bar q]]$ by~\cite{BrownII}; independence of $L$ locks $[\bar q^n](\bH_2^{(D)})_{\alpha\beta} \in \QQ[\zsv]$, and the Victor Miller basis locks $\bH_2^{(D)}(\bar\tau) \in \mathrm{Mat}_d(\QQ[\zsv][\overline{\GG_4},\overline{\GG_6}])$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:main}(A) and Corollary~\ref{cor:depth}]
-Let $\cC_\Gamma(\tau)$ be any absolutely convergent genus-one MGF with $b_1(\Gamma_{\mathrm{hol}}) = b_1(\Gamma_{\mathrm{anti}}) = 0$. By Theorem~\ref{thm:embedding}(i), $\cC_\Gamma(\tau)$ is a $\QQ[L^{\pm 1}]$-linear combination of entries of $\bY_m^{(D),\,\mathrm{strip}}(\tau,\bar\tau)$ ($m = |V| + |E_{\mathrm{mixed}}|$). By Proposition~\ref{prop:quotient}, $\bY_m^{(D),\,\mathrm{strip}} = \bM_m^{(D),\,\mathrm{sv}}\,\bH_m^{(D)}(\bar\tau) \in \mathrm{Mat}_d(\cMI)$, so $\cC_\Gamma(\tau) \in \cMI$ with zero cusp-form iterated integrals. Since $\rho_m^{(D)}$ factors through $\ug$ and $\bN_m^{(D)}$ has nilpotency index bounded by $A+B$, Corollary~\ref{cor:depth} follows.
+\begin{proof}[Proof of Theorem~\ref{thm:main}(C)]
+For $m = 2$ (arbitrary $s$-order and depth $d \ge 1$), Proposition~\ref{prop:quotient} gives $\bY_2^{(D)} = \bM_2^{(D),\,\mathrm{eqv}}\,\bH_2^{(D)}(\bar\tau) \in \mathrm{Mat}_d(\cMI)$. For arbitrary $m \ge 3$ and modular depth $k \le 2$, Theorem~\ref{thm:main}(A) places $\cC_\Gamma(\tau) \in \cMIE_k \cap \cMIE_{\QQ[\zsv]}$, and Brown~\cite{BrownI,BrownII} proved unconditionally that $\cMI_k \otimes_{\QQ[\zsv]} \CC = \cMIE_k$ for all $k \in \{0, 1, 2\}$ (with identical $\QQ[\zsv]$ Fourier arithmetic), yielding $\cC_\Gamma(\tau) \in \cMI$.
 \end{proof}
+
+\begin{remark}[The Open Higher-Depth $m \ge 3$ Refinement $\cMIE_k \stackrel{?}{=} \cMI_k\otimes\CC$]\label{rem:open-frontier}
+At $m \ge 3$ punctures, the elliptic KZB connection takes values in the larger Kohno--Drinfeld Lie algebra $\mathfrak{t}_{1,m}$ rather than $\mathrm{Der}^0(\mathfrak{f}_2)$ directly. Whether the $m$-point GKS representation on $\mathfrak{t}_{1,m}$ obeys all higher-depth ($k \ge 3$) Tsunogai--Pollack relations of $\ug$---equivalently Brown's open equality $\cMI_k \otimes\CC \stackrel{?}{=} \cMIE_k$ for $k \ge 3$ (\cite{BrownI}, \S3.6; \cite{GKS2020b}, \S4)---remains an open problem in the theory of elliptic motives. Theorem~\ref{thm:main}(A) and Corollary~\ref{cor:instanton-zerbini} bypass this obstruction completely for $\cMIE_{\QQ[\zsv]}$ closure, cusp-form absence, and All-Instanton Zerbini at \emph{all} $m$ and \emph{all} depths.
+\end{remark}
 
 \section{Sharp $\Ghat$-Dichotomy for General MGFs and All-Instanton Zerbini Closure}\label{sec:step5}
 
@@ -331,25 +325,26 @@ Multiplying by $\bar r^{-4}$ and summing over $r \in \Lambda_\tau'$ proves~\eqre
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}(B) and Corollary~\ref{cor:instanton-zerbini}]
-By Theorem~\ref{thm:embedding}(ii) and Proposition~\ref{prop:quotient}, every absolutely convergent MGF $\cC_\Gamma(\tau)$ lies in $\cMI[\Ghat, \overline{\Ghat}]$, proving~\eqref{eq:brown-ext}.
+By Theorem~\ref{thm:embedding}(ii) and Theorem~\ref{thm:main}(A), every absolutely convergent MGF $\cC_\Gamma(\tau)$ lies in $\cMIE_{\QQ[\zsv]}[\Ghat, \overline{\Ghat}]$, proving~\eqref{eq:brown-ext}.
 
-To prove that adjunction of $\Ghat$ is strictly necessary, observe that in~\eqref{eq:c220}, $E_3(\tau), E_4(\tau) \in \cMI$ and $(\tau_2/\pi)^3\sum' r^{-2}\bar r^{-4} = \frac{1}{3\pi}\overline{\nabla}E_3(\tau) \in \cMI$ has nonzero $q^0\bar q^0$ leading term $c_0 y^4$ ($c_0 \neq 0$). Writing $F(\tau) := \cC[\begin{smallmatrix} 2&2&0\\0&0&4\end{smallmatrix}](\tau)$, we have
+To prove that adjunction of $\Ghat$ is strictly necessary, observe that in~\eqref{eq:c220}, $E_3(\tau), E_4(\tau) \in \cMIE$ and $(\tau_2/\pi)^3\sum' r^{-2}\bar r^{-4} = \frac{1}{3\tau_2}(-2i\tau_2^2\partial_{\bar\tau}E_3) \in \cMIE$ has nonzero $q^0\bar q^0$ leading term $\frac{2}{945} y^3$ ($y = \pi\tau_2 = L/2$; verified in \texttt{verify\_brown\_v2\_repairs.py}). Writing $F(\tau) := \cC[\begin{smallmatrix} 2&2&0\\0&0&4\end{smallmatrix}](\tau)$, we have
 \[
-  F(\tau) \;\in\; \cMI \quad\Longleftrightarrow\quad \left(\frac{\tau_2}{\pi}\Ghat(\tau)\right)\cdot\overline{\nabla}E_3(\tau) \;\in\; \cMI.
+  F(\tau) \;\in\; \cMIE \quad\Longleftrightarrow\quad 2\left(\frac{\tau_2}{\pi}\Ghat(\tau)\right)\left(\frac{\tau_2}{\pi}\right)^3\sum_{r\in\Lambda_\tau'}\frac{1}{r^2\bar r^4} \;\in\; \cMIE.
 \]
-Take the $\bar q = 0$ holomorphic Fourier slice ($q^n\bar q^0$, $n\ge 0$). By~\cite{BrownI} (\S7, \S10), the $\bar q = 0$ slice of any depth-$d$ element of $\cMI$ lies in the $\QQ[\zsv][y^{\pm 1}]$-algebra generated by $\GG_4, \GG_6$ and holomorphic iterated Eisenstein integrals of $\{\GG_{2k}\}_{k\ge 2}$ of depth $\le d$. Every element of that algebra is annihilated after at most $d+1$ applications of $\partial_\tau$ modulo holomorphic polynomials in $\GG_4, \GG_6$ and lower-depth iterated integrals; equivalently, it cannot produce the weight-$2$ quasimodular series $G_2(\tau) = \frac{\pi^2}{3} - 8\pi^2\sum_{n\ge 1}\sigma_1(n)q^n$, which satisfies Ramanujan's nonlinear ODE $q\frac{d}{dq}E_2 = \frac{1}{12}(E_2^2 - E_4)$ (so $(q\frac{d}{dq})^r E_2$ generates $E_2^{r+1}$ for all $r\ge 1$) and is algebraically independent of $E_4, E_6$. Because the top $y$-power of the $\bar q=0$ slice of $(\frac{\tau_2}{\pi}\Ghat)\cdot\overline{\nabla}E_3$ equals $-8 c_0 y^5 \sum_{n\ge 1}\sigma_1(n)q^n$, it follows that $\cC[\begin{smallmatrix} 2&2&0\\0&0&4\end{smallmatrix}] \notin \cMI$. The identical argument on~\eqref{eq:c120} using $\sum' r^{-1}\bar r^{-3} \propto \overline{\nabla}E_2$ proves $\cC[\begin{smallmatrix} 1&2&0\\0&0&3\end{smallmatrix}] \notin \cMI$.
+Take the $\bar q = 0$ holomorphic Fourier slice ($q^n\bar q^0$, $n\ge 0$). By~\cite{BrownI} (\S7, \S10), the $\bar q = 0$ slice of any length-$k$ element of $\cMIE$ lies in the $\CC[L^{\pm 1}]$-algebra generated by $\GG_4, \GG_6$ and holomorphic iterated integrals of $\{\GG_{2r}\}_{r\ge 2}$ of length $\le k$, which cannot produce the weight-$2$ quasimodular series $G_2(\tau) = \frac{\pi^2}{3} - 8\pi^2\sum_{n\ge 1}\sigma_1(n)q^n$ (since $E_2$ obeys Ramanujan's nonlinear ODE $q\frac{d}{dq}E_2 = \frac{1}{12}(E_2^2 - E_4)$ and is algebraically independent of $E_4, E_6$). Because the top $y$-power of the $\bar q=0$ slice of $2(\frac{\tau_2}{\pi}\Ghat)\cdot(\frac{\tau_2}{\pi})^3\sum' r^{-2}\bar r^{-4}$ equals $-\frac{32}{945}\,y^4\sum_{n\ge 1}\sigma_1(n)q^n$ (exact $y^4$ exponent verified in \texttt{verify\_brown\_v2\_repairs.py}), it follows that $\cC[\begin{smallmatrix} 2&2&0\\0&0&4\end{smallmatrix}] \notin \cMIE$. The identical argument on~\eqref{eq:c120} using $(\tau_2/\pi)^2\sum' r^{-1}\bar r^{-3} = O(y^2)$ proves $\cC[\begin{smallmatrix} 1&2&0\\0&0&3\end{smallmatrix}] \notin \cMIE$.
 
-Finally, for Corollary~\ref{cor:instanton-zerbini}: every element of $\cMI$ has all $(q^m\bar q^n)$ Fourier coefficients in $\QQ[\zsv][y^{\pm 1}]$~\cite{BrownII}, and $\frac{\tau_2}{\pi}\Ghat(\tau) = \frac{y}{3} - 1 - 8y\sum_{n\ge 1}\sigma_1(n)q^n \in \QQ[y][[q]]$ (with conjugate in $\QQ[y][[\bar q]]$). Hence every element of $\cMI[\Ghat,\overline{\Ghat}]$---and therefore every absolutely convergent genus-one MGF---has all $q^m\bar q^n$ Fourier coefficients strictly in $\QQ[\zsv][y^{\pm 1}]$.
+Finally, for Corollary~\ref{cor:instanton-zerbini}: every element of $\cMIE_{\QQ[\zsv]}$ has all $(q^m\bar q^n)$ Fourier coefficients in $\QQ[\zsv][L^{\pm 1}]$ by Proposition~\ref{prop:fold-cusp}(ii), and $\frac{\tau_2}{\pi}\Ghat(\tau) = \frac{L}{6} - 1 - 4L\sum_{n\ge 1}\sigma_1(n)q^n \in \QQ[L][[q]]$ (with conjugate in $\QQ[L][[\bar q]]$). Hence every element of $\cMIE_{\QQ[\zsv]}[\Ghat,\overline{\Ghat}]$---and therefore every absolutely convergent genus-one MGF---has all $q^m\bar q^n$ Fourier coefficients strictly in $\QQ[\zsv][L^{\pm 1}]$.
 \end{proof}
 
 \section{Independent Symbolic, $35$-Digit Numerical, and Lean~\texttt{4.37.0} Verification}\label{sec:verif}
 
-Every algebraic, combinatorial, spectral, and numerical ingredient of Sections~\ref{sec:step1}--\ref{sec:step5} is independently verified by four standalone artifacts in the companion repository:
+Every algebraic, combinatorial, spectral, and numerical ingredient of Sections~\ref{sec:step1}--\ref{sec:step5} is independently verified by five standalone artifacts in the companion repository:
 \begin{itemize}
+  \item \texttt{verify\_brown\_v2\_repairs.py}: \texttt{SymPy} verification of Brown~I's exact Fourier recursion~\eqref{eq:brown-recursion} ($L = 2\pi\tau_2$, rational $q^1$-recovery for $E_2$), the weight-preserving GKS ODE $\partial_\tau F_{a,b} = a(\tau-\bar\tau)^{-2} F_{a+1,b-1}$ (and $(\tau-\bar\tau)^{2k-2} G_{2k}$ at $b=1$), exact $\Ghat$-cancellation in $\nabla^2\cC[\begin{smallmatrix}1&1&2\\1&1&2\end{smallmatrix}]$, and the exact $y^4$ top exponent $-\frac{32}{945}y^4\sum\sigma_1(n)q^n$ in Proposition~\ref{prop:g2hat-witness}.
   \item \texttt{verify\_brown\_step4\_quotient.py}: \texttt{SymPy} verification of~\eqref{eq:bruhat} and $\exp(\tau\,\mathrm{ad}_{\epsilon_0})(X-\tau Y)^{2k-2}=X^{2k-2}$ ($k=2,3,4$); $35$-digit \texttt{mpmath} verification of $E_k(0.3+1.4i)$ ($k=2,3,4,5$, error $< 8\times 10^{-37}$); unipotent matrix $\bM_k^{\mathrm{sv}}(\tau,\bar\tau)$ ODE check ($< 3\times 10^{-19}$), $\SL$-invariant projection $\bM_k^{\mathrm{sv}} \to E_k$ ($k=2$: exact $0.0$; $k=3,4$: $< 6\times 10^{-37}$), and $\tau$-invariance of $\bH(\bar\tau)$ across $\tau = 0.3+1.4i$ vs.\ $\tau = 0.7+1.9i$ ($< 10^{-37}$).
   \item \texttt{verify\_brown\_step1\_embedding.py}: Zero-new-chiral-cycles check (Lemma~\ref{lem:zero-cycles}) across $E_2$, $D_3$, $C_{2,1,1}$, $4$-vertex kite, $5$-vertex $K_5\setminus e$, and $6$-vertex non-planar $K_{3,3}$; $30$-digit verification of~\eqref{eq:fay} ($1.3\times 10^{-29}$), $m=4$ star-tree $\to 6$ Parke--Taylor chains ($6.3\times 10^{-29}$), and $m=5$ star-tree $\to 24$ Parke--Taylor chains ($9.5\times 10^{-28}$); and direct lattice-sum verification of~\eqref{eq:c220} at $\tau=0.9i$ and $\tau=0.5+0.9i$ (relative error $6.5\times 10^{-5}$ at $R=16$).
   \item \texttt{verify\_brown\_depth3\_cusp\_cancel.py}: Explicit construction of Tsunogai derivations $\epsilon_2, \epsilon_4, \epsilon_6, \epsilon_8, \epsilon_{10} \in \mathrm{Der}^0(\mathfrak{f}_2)$ annihilating $[x,y]$; exact noncommutative proof of the weight-$12$ Pollack relation $[\epsilon_4,\epsilon_{10}] - 3[\epsilon_6,\epsilon_8] = 0$ across all $93$ words on $x$ and $y$ (while $[\epsilon_4,\epsilon_6] \neq 0$, $46$ words, matching $\dim S_{10} = 0$); and exact integer echelonization of the Victor Miller basis of $M_w(\SL)$ for all $w \in \{4,6,8,10,12,14,16,18,24\}$.
-  \item \texttt{CertBrownMGF.lean} (Lean~\texttt{4.37.0}, zero \texttt{sorryAx}): Machine-checks the six finite algebraic identities supporting the proof: Bruhat factorization~\eqref{eq:bruhat}, $\SL$ diagonal $v_\pm$-action, bipartite chiral Betti invariance, $M_{12}$ Victor Miller echelonization (zero axioms), depth-$2$ unipotent Neumann inverse, and the cleared-denominator partial-fraction identity of Proposition~\ref{prop:g2hat-witness}. (Analytic convergence, Brown II's $\mathbb{I}^{\mathrm{eqv}}$, and the KZB ODE are proved analytically in Sections~\ref{sec:step1}--\ref{sec:step5}, not formalized in Lean.)
+  \item \texttt{CertBrownMGF.lean} (Lean~\texttt{4.37.0}, zero \texttt{sorryAx}): Machine-checks the six finite algebraic identities supporting the proof: Bruhat factorization~\eqref{eq:bruhat}, $\SL$ diagonal $v_\pm$-action, bipartite chiral Betti invariance, $M_{12}$ Victor Miller echelonization (zero axioms), depth-$2$ unipotent Neumann inverse, and the cleared-denominator partial-fraction identity of Proposition~\ref{prop:g2hat-witness}. (Analytic convergence, Brown~I/II's $\cMIE/\mathbb{I}^{\mathrm{eqv}}$, and the GKS ODE are proved analytically in Sections~\ref{sec:step1}--\ref{sec:step5}, not formalized in Lean.)
 \end{itemize}
 
 \begin{table}[h]
@@ -359,6 +354,7 @@ Every algebraic, combinatorial, spectral, and numerical ingredient of Sections~\
 \toprule
 Artifact & Key Verified Claims & Precision / Status \\
 \midrule
+\texttt{verify\_brown\_v2\_repairs.py} & Brown~I eq.~\eqref{eq:brown-recursion}, GKS ODE, $\Ghat$-cancel, $y^4$ witness & Exact \texttt{SymPy} \\
 \texttt{verify\_brown\_step4\_quotient.py} & Bruhat~\eqref{eq:bruhat}, $\bM_k^{\mathrm{sv}}\to E_k$ ($k=2,3,4$), $\partial_\tau\bH\equiv 0$ & Exact / $<6\times 10^{-37}$ \\
 \texttt{verify\_brown\_step1\_embedding.py} & $b_1$ invariance ($|V|\le 6$, $K_{3,3}$), $m=4,5$ PT chains,~\eqref{eq:c220} & Exact / $<10^{-27}$ \\
 \texttt{verify\_brown\_depth3\_cusp\_cancel.py} & $[\epsilon_4,\epsilon_{10}]-3[\epsilon_6,\epsilon_8]=0$ (93 words), Miller $M_w$ & Exact \texttt{SymPy} \\
