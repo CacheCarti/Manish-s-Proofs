@@ -1,5 +1,5 @@
 /-!
-# Zero-Axiom Lean 4 Algebraic Certificates for All-Genus Zerbini / DGP / KZ via FOLD
+# Lean 4 Algebraic Certificates (Zero sorryAx, Standard Kernel Axioms) for All-Genus Zerbini / DGP / KZ via FOLD
 Certifies the core Sunset (Theta) Kirchhoff, Foster, Arakelov zero-mean,
 16-component junction tensor contraction (phi_{-2}), and three-stratum
 B_{2,-1}^{total} unification identities over `Rat`.
