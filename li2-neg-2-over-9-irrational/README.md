@@ -1,8 +1,8 @@
-# Irrationality of $\operatorname{Li}_2(-2/9)$ via Staggered Double-Pole Determinants
+# Irrationality of $\mathrm{Li}_2(-2/9)$ via Staggered Double-Pole Determinants
 
 **Author:** Manish Kumbham (New York University, `mk9654@stern.nyu.edu`)
 
-Unconditional proof that $\operatorname{Li}_2(-2/9) \notin \mathbb{Q}$, improving the December 14, 2026 threshold of Litsey ($\operatorname{Li}_2(-2/b) \notin \mathbb{Q}$ for odd $b \ge 11$) to $b = 9$.
+Unconditional proof that $\mathrm{Li}_2(-2/9) \notin \mathbb{Q}$, improving the December 14, 2026 threshold of Litsey ($\mathrm{Li}_2(-2/b) \notin \mathbb{Q}$ for odd $b \ge 11$) to $b = 9$.
 
 ## Repository Layout
 

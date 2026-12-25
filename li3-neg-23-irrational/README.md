@@ -1,8 +1,8 @@
-# Irrationality of $\operatorname{Li}_3(1/a)$ for Every Integer $a \le -23$
+# Irrationality of $\mathrm{Li}_3(1/a)$ for Every Integer $a \le -23$
 
 **Author:** Manish Kumbham (New York University, `mk9654@stern.nyu.edu`)
 
-Unconditional proof that $\operatorname{Li}_3(1/a) \notin \mathbb{Q}$ for **every integer $a \le -23$**, improving Ruiyi Zhang's October 15, 2026 world record ($a \le -27$, DOI `10.5281/zenodo.23395794`) by **four brand-new irrational trilogarithms**: $\operatorname{Li}_3(-1/26)$, $\operatorname{Li}_3(-1/25)$, $\operatorname{Li}_3(-1/24)$, and $\operatorname{Li}_3(-1/23)$.
+Unconditional proof that $\mathrm{Li}_3(1/a) \notin \mathbb{Q}$ for **every integer $a \le -23$**, improving Ruiyi Zhang's October 15, 2026 world record ($a \le -27$, DOI `10.5281/zenodo.23395794`) by **four brand-new irrational trilogarithms**: $\mathrm{Li}_3(-1/26)$, $\mathrm{Li}_3(-1/25)$, $\mathrm{Li}_3(-1/24)$, and $\mathrm{Li}_3(-1/23)$.
 
 ## Repository Layout
 
