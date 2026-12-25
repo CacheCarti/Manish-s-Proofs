@@ -41,13 +41,31 @@ def test_repaired_theoremA_SL2_matrix():
     tau, taubar, z3s, z5s = sp.symbols("tau taubar z3 z5")
     T = tau - taubar
     F = sp.Function("F")(tau)
+    Fb = sp.Function("Fb")(taubar)
     for m in range(1, 6):
-        lhs = F
+        lhs, lhs_b = F, Fb
         for _ in range(m):
             lhs = sp.expand(T**2 * sp.diff(lhs, tau))
+            lhs_b = sp.expand(T**2 * sp.diff(lhs_b, taubar))
         rhs = sp.expand(T ** (m + 1) * sp.diff(T ** (m - 1) * F, tau, m))
-        assert sp.simplify(lhs - rhs) == 0
-    print("[PASS] Exact Bol Identity ((tau-taubar)^2 d_tau)^m F == (tau-taubar)^{m+1} d_tau^m [(tau-taubar)^{m-1} F] (m=1..5)!")
+        rhs_b = sp.expand(T ** (m + 1) * sp.diff(T ** (m - 1) * Fb, taubar, m))
+        assert sp.simplify(lhs - rhs) == 0 and sp.simplify(lhs_b - rhs_b) == 0
+    print("[PASS] Exact holomorphic & antiholomorphic Bol identities (no (-1)^{m-1} sign!) verified m=1..5!")
+
+    # Verify exact homological invariance sum_{a=0}^2 M(a, b) == sum_{a=0}^2 M(b, a) == 0:
+    R = sp.Matrix([[0, -1], [1, -1]])
+    M = {}
+    M[(1, 1)] = sp.Matrix([[-1, 0], [0, 0]])
+    M[(2, 2)] = R * M[(1, 1)] * R.T
+    M[(0, 0)] = R * M[(2, 2)] * R.T
+    M[(0, 1)] = sp.Matrix([[1, -1], [2, 0]])
+    M[(1, 2)] = R * M[(0, 1)] * R.T
+    M[(2, 0)] = R * M[(1, 2)] * R.T
+    M[(1, 0)], M[(2, 1)], M[(0, 2)] = M[(0, 1)].T, M[(1, 2)].T, M[(2, 0)].T
+    for b in range(3):
+        assert M[(0, b)] + M[(1, b)] + M[(2, b)] == sp.zeros(2, 2)
+        assert M[(b, 0)] + M[(b, 1)] + M[(b, 2)] == sp.zeros(2, 2)
+    print("[PASS] Homological invariance sum_{a=0}^2 M(a,b) == sum_{a=0}^2 M(b,a) == 0 verified for all b=0,1,2!")
 
     # Live check on D_3(tau, taubar) including 3*z5/(4*y^2) ~ (tau-taubar)^{-2} AND all instantons:
     c = 2 * sp.pi * sp.I
