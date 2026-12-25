@@ -144,7 +144,25 @@ def test_p1_fatal4_nonsep_jump():
     print(f"  Jump at exit p_a (u small) = {jump_a}")
     print(f"  Jump at exit p_b (1-u sm.) = {jump_b}")
     assert jump_a == 0 and jump_b == 0
-    print("[PASS] G_model^{non-sep} has IDENTICALLY ZERO gluing jump at BOTH handle exits p_a and p_b!")
+
+    # Also verify exact zero gluing jump between C_handle x Sigma_{h-1} and C_handle^2 (eliminating +O(1)!):
+    v = sp.Symbol("v", real=True)
+    G_hs_at_a = sp.expand(
+        2 * t_hat * (beta * u**2 - beta * u + C)
+        + (1 - beta / 2 - u) * (4 * t_hat * v + G_ab)
+        + (u - beta / 2) * G_ab
+        + (beta / (8 * t_hat)) * (4 * t_hat * v) ** 2
+    )
+    G_hs_at_b = sp.expand(
+        2 * t_hat * (beta * u**2 - beta * u + C)
+        + (1 - beta / 2 - u) * G_ab
+        + (u - beta / 2) * (4 * t_hat * (1 - v) + G_ab)
+        + (beta / (8 * t_hat)) * (-4 * t_hat * (1 - v)) ** 2
+    )
+    G_hh_u_gt_v = 2 * t_hat * (beta * (u**2 + v**2) - beta * (u + v) + 2 * v - 2 * u * v + C) + (1 - beta) * G_ab
+    G_hh_v_gt_u = 2 * t_hat * (beta * (u**2 + v**2) - beta * (u + v) + 2 * u - 2 * u * v + C) + (1 - beta) * G_ab
+    assert sp.simplify(G_hs_at_a - G_hh_u_gt_v) == 0 and sp.simplify(G_hs_at_b - G_hh_v_gt_u) == 0
+    print("[PASS] G_model^{non-sep} has IDENTICALLY ZERO gluing jump across ALL 3 domains (Sigma^2, C_handle x Sigma, C_handle^2)!")
 
 
 if __name__ == "__main__":
