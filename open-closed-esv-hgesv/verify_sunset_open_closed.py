@@ -95,6 +95,28 @@ def part2_symbolic_sunset_hg_esv():
     assert sp.simplify(apply_hgesv(B3_open_tube) - (B3_trop_c + B3_z3_c + B3_z5_c)) == 0
     print("[PASS] hg-esv(B_3^{open,tube}(iY)) == B_3^{closed,tube}(Omega) (T^3, z3, z4->0, 3/16*z5) IDENTICALLY!")
 
+    # 4. Exact Sp(4) Siegel-Laplace No-Go Check (Proposition 5.3) on H_2:
+    tau2, v2, sig2 = sp.symbols("tau2 v2 sig2", positive=True)
+    Y2 = sp.Matrix([[tau2, v2], [v2, sig2]])
+    Y2inv = Y2.inv()
+    vy = [tau2, v2, sig2]
+    dYs = [sp.diff(Y2, x) for x in vy]
+    g2 = sp.Matrix([[sp.simplify(sp.trace(Y2inv * dYs[a] * Y2inv * dYs[b])) for b in range(3)] for a in range(3)])
+    g2inv = sp.simplify(g2.inv())
+    vol2 = sp.simplify(sp.det(g2))
+
+    def lap_sp4(f):
+        return sp.simplify(sum(sp.diff(sum(vol2 * g2inv[a, b] * sp.diff(f, vy[b]) for b in range(3)), vy[a]) for a in range(3)) / vol2)
+
+    l1, l2, l3 = sig2 - v2, tau2 - v2, v2
+    psi2 = l1 * l2 + l2 * l3 + l3 * l1
+    phi_t = (l1 + l2 + l3) - 5 * l1 * l2 * l3 / psi2
+    assert sp.simplify(lap_sp4(phi_t) - 5 * phi_t) == 0
+    t_expr = sig2 - v2**2 / tau2
+    for k in (1, 2, 3, -1, -2):
+        assert sp.simplify(lap_sp4(t_expr**k) - k * (k - 2) * t_expr**k) == 0
+    print("[PASS] Prop. 5.3 Sp(4) No-Go: Delta_Sp4(phi_trop)=5*phi_trop, Delta_t(t^k)=k(k-2)t^k => nu=sqrt(6-lambda_tau) not in 1/2+Z!")
+
 
 if __name__ == "__main__":
     part1_exact_S3_junction_tensor()
