@@ -1,11 +1,15 @@
 /-
 PlethysmSNPDisproof.lean
-Zero-trust, zero-sorry Lean 4 proof disproving Monical–Tokcan–Yong's
-Schur Plethysm Saturated Newton Polytope (SNP) Conjecture (Selecta Math. 2019):
+Zero-trust, zero-sorry Lean 4.37.0 formalization of the finite combinatorial core
+of the disproof of the Schur Plethysm Saturated Newton Polytope (SNP) question
+(Panova–Zhao, Combinatorial Theory 5(3), 2025, arXiv:2311.10276; within the SNP
+program of Monical–Tokcan–Yong, Selecta Math. 2019):
   e_23[h_4](x_1, x_2, x_3, x_4, x_5) = s_{(1^23)}[s_{(4)}](x_1, ..., x_5)
-has an exposed 3D octahedron face with missing integral dominant center
+has an exposed 3D octahedron face {<c, α> = 87} with six dominant vertices
+  ν_1..ν_6 (each realized uniquely up to permutation, hence exact coefficient 1)
+and missing strictly dominant integral center
   ν_hole = (42, 23, 12, 9, 6).
-Author: Manish Kumbham (FOLD)
+Author: Manish Kumbham (New York University)
 -/
 
 namespace PlethysmSNPDisproof
@@ -141,35 +145,78 @@ theorem W_eq_explicit : W_eq = [w1, w2, w3, w4] := by decide
 
 def S1 : List Vec5 := w1 :: w2 :: W_above
 def S2 : List Vec5 := w3 :: w4 :: W_above
+def S3 : List Vec5 := w1 :: w3 :: W_above
+def S4 : List Vec5 := w2 :: w4 :: W_above
+def S5 : List Vec5 := w1 :: w4 :: W_above
+def S6 : List Vec5 := w2 :: w3 :: W_above
 
 def nu1    : Vec5 := ⟨41, 24, 14, 8, 5⟩
 def nu2    : Vec5 := ⟨43, 22, 10, 10, 7⟩
+def nu3    : Vec5 := ⟨41, 25, 11, 10, 5⟩
+def nu4    : Vec5 := ⟨43, 21, 13, 8, 7⟩
+def nu5    : Vec5 := ⟨42, 24, 11, 8, 7⟩
+def nu6    : Vec5 := ⟨42, 22, 13, 10, 5⟩
 def nuHole : Vec5 := ⟨42, 23, 12, 9, 6⟩
 
-theorem S1_valid : S1.length = 23 ∧ S1.Nodup ∧ (∀ v ∈ S1, v.deg = 4) := by
-  refine ⟨by decide, ?_, ?_⟩
-  · have hWa : W_above.Nodup := Delta4_nodup.filter _
-    rw [S1, List.nodup_cons, List.nodup_cons]
-    exact ⟨by decide, by decide, hWa⟩
-  · intro v hv
-    have hall : S1.all (fun u => u.deg == 4) = true := by decide
-    have := List.all_eq_true.mp hall v hv
-    simpa using this
+private theorem not_mem_W_above_of_score {w : Vec5} (h : score w = -2) : w ∉ W_above := by
+  intro hm
+  have := (List.mem_filter.mp hm).2
+  simp only [decide_eq_true_eq] at this
+  omega
 
-theorem S2_valid : S2.length = 23 ∧ S2.Nodup ∧ (∀ v ∈ S2, v.deg = 4) := by
-  refine ⟨by decide, ?_, ?_⟩
+private theorem mk_valid_subset (a b : Vec5) (hne : a ≠ b)
+    (haS : score a = -2) (hbS : score b = -2)
+    (ha4 : a.deg = 4) (hb4 : b.deg = 4) :
+    (a :: b :: W_above).length = 23 ∧ (a :: b :: W_above).Nodup ∧
+      (∀ v ∈ a :: b :: W_above, v.deg = 4) := by
+  have haW : a ∉ W_above := not_mem_W_above_of_score haS
+  have hbW : b ∉ W_above := not_mem_W_above_of_score hbS
+  refine ⟨by simp [W_above_len], ?_, ?_⟩
   · have hWa : W_above.Nodup := Delta4_nodup.filter _
-    rw [S2, List.nodup_cons, List.nodup_cons]
-    exact ⟨by decide, by decide, hWa⟩
+    rw [List.nodup_cons, List.nodup_cons]
+    refine ⟨?_, hbW, hWa⟩
+    simp only [List.mem_cons, not_or]
+    exact ⟨hne, haW⟩
   · intro v hv
-    have hall : S2.all (fun u => u.deg == 4) = true := by decide
-    have := List.all_eq_true.mp hall v hv
-    simpa using this
-theorem S1_sum   : sumVec S1 = nu1 := by decide
-theorem S2_sum   : sumVec S2 = nu2 := by decide
+    simp only [List.mem_cons] at hv
+    rcases hv with rfl | rfl | hvW
+    · exact ha4
+    · exact hb4
+    · have hvD : v ∈ Delta4 := (List.mem_filter.mp hvW).1
+      have := List.all_eq_true.mp Delta4_all_deg4 v hvD
+      simpa using this
+
+theorem S1_valid : S1.length = 23 ∧ S1.Nodup ∧ (∀ v ∈ S1, v.deg = 4) :=
+  mk_valid_subset w1 w2 (by decide) (by decide) (by decide) (by decide) (by decide)
+theorem S2_valid : S2.length = 23 ∧ S2.Nodup ∧ (∀ v ∈ S2, v.deg = 4) :=
+  mk_valid_subset w3 w4 (by decide) (by decide) (by decide) (by decide) (by decide)
+theorem S3_valid : S3.length = 23 ∧ S3.Nodup ∧ (∀ v ∈ S3, v.deg = 4) :=
+  mk_valid_subset w1 w3 (by decide) (by decide) (by decide) (by decide) (by decide)
+theorem S4_valid : S4.length = 23 ∧ S4.Nodup ∧ (∀ v ∈ S4, v.deg = 4) :=
+  mk_valid_subset w2 w4 (by decide) (by decide) (by decide) (by decide) (by decide)
+theorem S5_valid : S5.length = 23 ∧ S5.Nodup ∧ (∀ v ∈ S5, v.deg = 4) :=
+  mk_valid_subset w1 w4 (by decide) (by decide) (by decide) (by decide) (by decide)
+theorem S6_valid : S6.length = 23 ∧ S6.Nodup ∧ (∀ v ∈ S6, v.deg = 4) :=
+  mk_valid_subset w2 w3 (by decide) (by decide) (by decide) (by decide) (by decide)
+
+theorem all_six_sums :
+    sumVec S1 = nu1 ∧ sumVec S2 = nu2 ∧ sumVec S3 = nu3 ∧
+    sumVec S4 = nu4 ∧ sumVec S5 = nu5 ∧ sumVec S6 = nu6 := by
+  simp only [S1, S2, S3, S4, S5, S6, sumVec]
+  change w1.add (w2.add v0) = nu1 ∧ w3.add (w4.add v0) = nu2 ∧ w1.add (w3.add v0) = nu3 ∧
+         w2.add (w4.add v0) = nu4 ∧ w1.add (w4.add v0) = nu5 ∧ w2.add (w3.add v0) = nu6
+  rw [v0_val]
+  decide
 
 theorem all_dominant :
-    nu1.isDominant = true ∧ nu2.isDominant = true ∧ nuHole.isDominant = true := by decide
+    nu1.isDominant = true ∧ nu2.isDominant = true ∧ nu3.isDominant = true ∧
+    nu4.isDominant = true ∧ nu5.isDominant = true ∧ nu6.isDominant = true ∧
+    nuHole.isDominant = true := by decide
+
+theorem nuHole_all_three_midpoints :
+    nu1.add nu2 = nuHole.add nuHole ∧
+    nu3.add nu4 = nuHole.add nuHole ∧
+    nu5.add nu6 = nuHole.add nuHole := by decide
 
 theorem nuHole_is_exact_midpoint : nu1.add nu2 = nuHole.add nuHole := by decide
 theorem score_nuHole : score nuHole = 87 := by decide
@@ -312,15 +359,55 @@ private theorem score_sub_W_above {A : List Vec5}
 theorem no_pair_hits_nuHole :
     ∀ a ∈ W_eq, ∀ b ∈ W_eq, a ≠ b → (v0.add (a.add b)) ≠ nuHole := by decide
 
-/-- MAIN FORMAL THEOREM (Zero-Sorry, Zero-Extra-Axioms):
-    No 23-element subset S of degree-4 monomials in 5 variables has weight sum nuHole = (42,23,12,9,6),
-    even though nu1 = (41,24,14,8,5) and nu2 = (43,22,10,10,7) ARE realized by S1, S2 and
-    nu1 + nu2 = 2 * nuHole!
-    Disproves Monical–Tokcan–Yong's Schur Plethysm SNP Conjecture (Selecta Math. 2019). -/
-theorem main_no_23subset_hits_nuHole (S : List Vec5)
+/-- GLOBAL EXPOSED-FACE BOUND:
+    Every 23-element subset S of degree-4 monomials in 5 variables satisfies score(sumVec S) ≤ 87.
+    Combined with Lemma 3.1 of the paper, this bridges directly to Schur-support SNP failure. -/
+theorem score_le_87 (S : List Vec5)
     (hnd : S.Nodup) (hlen : S.length = 23) (hdeg : ∀ v ∈ S, v.deg = 4) :
-    sumVec S ≠ nuHole := by
-  intro hsum
+    score (sumVec S) ≤ 87 := by
+  have hS_in_D : ∀ v ∈ S, v ∈ Delta4 := fun v hv => mem_Delta4_of_deg4 v (hdeg v hv)
+  let p : Vec5 → Bool := fun v => decide (score v > -2)
+  let Sa := S.filter p
+  let Sr := S.filter (fun v => !p v)
+  have hSa_nd : Sa.Nodup := hnd.filter p
+  have hSa_sub : ∀ v ∈ Sa, v ∈ W_above := by
+    intro v hv
+    simp only [Sa, W_above, p, List.mem_filter] at hv ⊢
+    exact ⟨hS_in_D v hv.1, hv.2⟩
+  have hSr_le : ∀ v ∈ Sr, score v ≤ -2 := by
+    intro v hv
+    simp only [Sr, p, List.mem_filter, Bool.not_eq_true', decide_eq_false_iff_not] at hv
+    omega
+  have hSa_len_le : Sa.length ≤ 21 := by
+    have := nodup_subset_len_le hSa_nd hSa_sub
+    rw [W_above_len] at this; exact this
+  have hlen_split : 23 = Sa.length + Sr.length := by
+    rw [← hlen]; exact filter_split_len S p
+  rw [score_sumVec, filter_split_sum S p]
+  change (Sa.map score).foldr (· + ·) 0 + (Sr.map score).foldr (· + ·) 0 ≤ 87
+  have hSa_sc := score_sub_W_above hSa_nd hSa_sub
+  have hSr_sc := foldr_add_le_of_forall hSr_le
+  omega
+
+private theorem perm_filter_split (S : List Vec5) (p : Vec5 → Bool) :
+    S.Perm (S.filter (fun v => !p v) ++ S.filter p) := by
+  induction S with
+  | nil => exact List.Perm.nil
+  | cons x xs ih =>
+    cases hp : p x
+    · simp only [List.filter_cons, hp, Bool.not_false, Bool.false_eq_true, ↓reduceIte, List.cons_append]
+      exact List.Perm.cons x ih
+    · simp only [List.filter_cons, hp, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+      exact (List.Perm.cons x ih).trans List.perm_middle.symm
+
+/-- EXACT EXPOSED-FACE CHARACTERIZATION & COEFFICIENT-1 UNIQUENESS:
+    Every 23-element subset S of Delta4 attaining the global maximum score 87 is a permutation
+    of one of the six explicit sets S1, ..., S6 (whose weight sums nu1, ..., nu6 are pairwise
+    distinct, certifying exact monomial coefficient 1 for all six vertices!). -/
+theorem exposed_face_characterization (S : List Vec5)
+    (hnd : S.Nodup) (hlen : S.length = 23) (hdeg : ∀ v ∈ S, v.deg = 4)
+    (hscore : score (sumVec S) = 87) :
+    S.Perm S1 ∨ S.Perm S2 ∨ S.Perm S3 ∨ S.Perm S4 ∨ S.Perm S5 ∨ S.Perm S6 := by
   have hS_in_D : ∀ v ∈ S, v ∈ Delta4 := fun v hv => mem_Delta4_of_deg4 v (hdeg v hv)
   let p : Vec5 → Bool := fun v => decide (score v > -2)
   let Sa := S.filter p
@@ -340,9 +427,8 @@ theorem main_no_23subset_hits_nuHole (S : List Vec5)
     rw [W_above_len] at this; exact this
   have hlen_split : 23 = Sa.length + Sr.length := by
     rw [← hlen]; exact filter_split_len S p
-  have hsum_score : score (sumVec S) = 87 := by rw [hsum]; exact score_nuHole
-  rw [score_sumVec, filter_split_sum S p] at hsum_score
-  change (Sa.map score).foldr (· + ·) 0 + (Sr.map score).foldr (· + ·) 0 = 87 at hsum_score
+  rw [score_sumVec, filter_split_sum S p] at hscore
+  change (Sa.map score).foldr (· + ·) 0 + (Sr.map score).foldr (· + ·) 0 = 87 at hscore
   have hSa_sc := score_sub_W_above hSa_nd hSa_sub
   have hSr_sc := foldr_add_le_of_forall hSr_le
   have hSa_len : Sa.length = 21 := by omega
@@ -350,7 +436,8 @@ theorem main_no_23subset_hits_nuHole (S : List Vec5)
   have hSr_sum_eq : (Sr.map score).foldr (· + ·) 0 = -4 := by omega
   have hSa_perm : Sa.Perm W_above :=
     nodup_subset_perm_of_len_eq hSa_nd hSa_sub (by rw [hSa_len, W_above_len])
-  have hSa_vec : sumVec Sa = v0 := sumVec_perm hSa_perm
+  have hS_perm_split : S.Perm (Sr ++ W_above) :=
+    (perm_filter_split S p).trans (List.Perm.append_left Sr hSa_perm)
   cases hSr_eq : Sr with
   | nil => simp [hSr_eq] at hSr_len
   | cons a rest =>
@@ -360,7 +447,7 @@ theorem main_no_23subset_hits_nuHole (S : List Vec5)
       cases htail : tail with
       | cons _ _ => simp [hSr_eq, hrest, htail] at hSr_len
       | nil =>
-        rw [hSr_eq, hrest, htail] at hSr_nd hSr_le hSr_sum_eq
+        rw [hSr_eq, hrest, htail] at hSr_nd hSr_le hSr_sum_eq hS_perm_split
         have ha_le : score a ≤ -2 := hSr_le a (by simp)
         have hb_le : score b ≤ -2 := hSr_le b (by simp)
         simp only [List.map_cons, List.map_nil, List.foldr_cons, List.foldr_nil] at hSr_sum_eq
@@ -369,32 +456,58 @@ theorem main_no_23subset_hits_nuHole (S : List Vec5)
         have hab_ne : a ≠ b := by
           rw [List.nodup_cons] at hSr_nd
           intro heq; exact hSr_nd.1 (by simp [heq])
-        have ha_in_S : a ∈ S := by
-          have : a ∈ Sr := by rw [hSr_eq, hrest, htail]; simp
-          exact (List.mem_filter.mp this).1
-        have hb_in_S : b ∈ S := by
-          have : b ∈ Sr := by rw [hSr_eq, hrest, htail]; simp
-          exact (List.mem_filter.mp this).1
-        have ha_W : a ∈ W_eq := by
-          simp only [W_eq, List.mem_filter, decide_eq_true_eq]
-          exact ⟨hS_in_D a ha_in_S, ha_eq⟩
-        have hb_W : b ∈ W_eq := by
-          simp only [W_eq, List.mem_filter, decide_eq_true_eq]
-          exact ⟨hS_in_D b hb_in_S, hb_eq⟩
-        have hvec := filter_split_vec S p
-        rw [hsum, hSa_vec] at hvec
-        change nuHole = v0.add (sumVec Sr) at hvec
-        rw [hSr_eq, hrest, htail] at hvec
-        simp only [sumVec] at hvec
-        have hadd0 : v0.add (a.add (b.add Vec5.zero)) = v0.add (a.add b) := by
-          unfold Vec5.add Vec5.zero; congr 1 <;> omega
-        rw [hadd0] at hvec
-        exact no_pair_hits_nuHole a ha_W b hb_W hab_ne hvec.symm
+        have ha_in_S : a ∈ S := (List.mem_filter.mp (by rw [hSr_eq, hrest, htail]; simp : a ∈ Sr)).1
+        have hb_in_S : b ∈ S := (List.mem_filter.mp (by rw [hSr_eq, hrest, htail]; simp : b ∈ Sr)).1
+        have ha_W : a ∈ W_eq := List.mem_filter.mpr ⟨hS_in_D a ha_in_S, decide_eq_true ha_eq⟩
+        have hb_W : b ∈ W_eq := List.mem_filter.mpr ⟨hS_in_D b hb_in_S, decide_eq_true hb_eq⟩
+        rw [W_eq_explicit] at ha_W hb_W
+        simp only [List.mem_cons, List.not_mem_nil, or_false] at ha_W hb_W
+        simp only [List.cons_append, List.nil_append] at hS_perm_split
+        rcases ha_W with rfl | rfl | rfl | rfl <;> rcases hb_W with rfl | rfl | rfl | rfl
+        · exact absurd rfl hab_ne
+        · exact Or.inl hS_perm_split
+        · exact Or.inr (Or.inr (Or.inl hS_perm_split))
+        · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl hS_perm_split))))
+        · exact Or.inl (hS_perm_split.trans (List.Perm.swap _ _ _))
+        · exact absurd rfl hab_ne
+        · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr hS_perm_split))))
+        · exact Or.inr (Or.inr (Or.inr (Or.inl hS_perm_split)))
+        · exact Or.inr (Or.inr (Or.inl (hS_perm_split.trans (List.Perm.swap _ _ _))))
+        · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (hS_perm_split.trans (List.Perm.swap _ _ _))))))
+        · exact absurd rfl hab_ne
+        · exact Or.inr (Or.inl hS_perm_split)
+        · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (hS_perm_split.trans (List.Perm.swap _ _ _))))))
+        · exact Or.inr (Or.inr (Or.inr (Or.inl (hS_perm_split.trans (List.Perm.swap _ _ _)))))
+        · exact Or.inr (Or.inl (hS_perm_split.trans (List.Perm.swap _ _ _)))
+        · exact absurd rfl hab_ne
 
+theorem six_vertices_distinct : [nu1, nu2, nu3, nu4, nu5, nu6].Nodup := by decide
+
+/-- MAIN FORMAL COROLLARY (Zero-Sorry, Zero-Extra-Axioms):
+    No 23-element subset S of degree-4 monomials in 5 variables has weight sum nuHole = (42,23,12,9,6),
+    certifying the finite combinatorial core of Theorem 1.1 (refuting the Panova–Zhao Schur
+    plethysm SNP question for e_23[h_4](x_1, ..., x_5)). -/
+theorem main_no_23subset_hits_nuHole (S : List Vec5)
+    (hnd : S.Nodup) (hlen : S.length = 23) (hdeg : ∀ v ∈ S, v.deg = 4) :
+    sumVec S ≠ nuHole := by
+  intro hsum
+  have hsc : score (sumVec S) = 87 := by rw [hsum]; exact score_nuHole
+  have hchar := exposed_face_characterization S hnd hlen hdeg hsc
+  have hne : nu1 ≠ nuHole ∧ nu2 ≠ nuHole ∧ nu3 ≠ nuHole ∧
+             nu4 ≠ nuHole ∧ nu5 ≠ nuHole ∧ nu6 ≠ nuHole := by decide
+  have hsums := all_six_sums
+  rcases hchar with h | h | h | h | h | h
+  · exact hne.1 (by rw [← hsums.1, ← sumVec_perm h, hsum])
+  · exact hne.2.1 (by rw [← hsums.2.1, ← sumVec_perm h, hsum])
+  · exact hne.2.2.1 (by rw [← hsums.2.2.1, ← sumVec_perm h, hsum])
+  · exact hne.2.2.2.1 (by rw [← hsums.2.2.2.1, ← sumVec_perm h, hsum])
+  · exact hne.2.2.2.2.1 (by rw [← hsums.2.2.2.2.1, ← sumVec_perm h, hsum])
+  · exact hne.2.2.2.2.2 (by rw [← hsums.2.2.2.2.2, ← sumVec_perm h, hsum])
+
+#print axioms score_le_87
+#print axioms exposed_face_characterization
 #print axioms main_no_23subset_hits_nuHole
-#print axioms S1_valid
-#print axioms S2_valid
-#print axioms nuHole_is_exact_midpoint
+#print axioms nuHole_all_three_midpoints
 
 end PlethysmSNPDisproof
 
