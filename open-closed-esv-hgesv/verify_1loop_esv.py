@@ -140,6 +140,29 @@ def part3_theoremC_gaussian_wick_audit():
     print(f"       Chiral Wick (+s/(2*pi*tau2) d^2)  = {mp.nstr(mp.re(wick_sum), 26)} (err = {mp.nstr(err_w, 4)})")
     assert err_w < mp.mpf("1e-26")
 
+    # Genus-2 interior non-diagonal period matrix Omega in H_2:
+    Y2 = mp.matrix([[mp.mpf("1.3"), mp.mpf("0.3")], [mp.mpf("0.3"), mp.mpf("1.5")]])
+    Y2_inv = Y2 ** (-1)
+    u2 = mp.matrix([mp.mpc("0.21", "0.43"), mp.mpc("-0.17", "0.31")])
+    v2 = mp.matrix([mp.im(u2[0]), mp.im(u2[1])])
+    quad = (v2.T * Y2_inv * v2)[0]
+    target_g2 = mp.exp(2 * pi * s * quad)
+    # Apply exp(+(s/(2*pi)) * d_lam^T Y2_inv d_lam) to exp(+2*pi*(lam1*v1 + lam2*v2))|_{lam=0}
+    # using holomorphic * antiholomorphic split e^{-i*pi*lam^T u2} * e^{+i*pi*lam^T conj(u2)}:
+    # Note: d_{lam_a} [e^{-i*pi*lam^T u} e^{+i*pi*lam^T ubar}] = (-i*pi*u_a + i*pi*ubar_a) * (...) = (2*pi*v_a)*(...)
+    # Compute Taylor expansion up to order k=22 explicitly via multinomial powers of the quadratic form!
+    c11, c12, c22 = Y2_inv[0, 0], Y2_inv[0, 1], Y2_inv[1, 1]
+    a1 = -1j * pi * u2[0] + 1j * pi * mp.conj(u2[0])
+    a2 = -1j * pi * u2[1] + 1j * pi * mp.conj(u2[1])
+    wick_g2 = mp.mpf(0)
+    for k in range(25):
+        # (c11 d1^2 + 2 c12 d1 d2 + c22 d2^2)^k applied to e^{a1 lam1 + a2 lam2}|_0
+        op_k = (c11 * a1**2 + 2 * c12 * a1 * a2 + c22 * a2**2) ** k
+        wick_g2 += (s / (2 * pi)) ** k / mp.factorial(k) * op_k
+    err_g2 = abs(wick_g2 - target_g2)
+    print(f"[PASS] Genus-2 interior Wick (non-diag Y in Sym_2^+) = {mp.nstr(mp.re(wick_g2), 26)} (err = {mp.nstr(err_g2, 4)})")
+    assert err_g2 < mp.mpf("1e-26")
+
 
 if __name__ == "__main__":
     part1_1loop_cusp_esv()
