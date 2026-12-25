@@ -1,11 +1,11 @@
 /-!
-# Zero-Axiom Lean 4 Certificates for Open-to-Closed Single-Valued Projections (esv & hg-esv)
-Certifies:
-1. Betti-de Rham measure-matching identity (v_e^T Y_trop^{-1} v_e * L_e = rho_e) on Sunset Theta;
-2. Exact S_3-symmetric Kirchhoff 1-chain boundary conservation on {0, 1, inf};
-3. Exact 16-component collapse of J^{sym}_{IL;KJ} from the 9 S_3-covariant 3-arc matrices M(a,b)
-   and exact sv_BD(J^{sym}) = pi^{-2} J^{closed} matching (all 16 entries + S_berg, S_kz contractions);
-4. Quadratic-shift rescaling identity (Lemma 4.2A) and Theorem C Gaussian Wick identity.
+# Lean 4 Algebraic Certificates for Open-to-Closed Single-Valued Projections (esv & hg-esv)
+Machine-checked finite algebraic identities (zero `sorryAx`):
+1. Betti-de Rham measure-matching polynomial identity on Sunset Theta (standard 3 axioms);
+2. Exact S_3-symmetric Kirchhoff 1-chain boundary conservation on {0, 1, inf} (zero axioms);
+3. Exact 16-component collapse of J^{sym}_{IL;KJ} from the 9 integer 3-arc matrices M(a,b)
+   to pi^{-2} J^{closed}_{IL;KJ} under sv_BD(zeta(3))=2*zeta(3) (zero axioms);
+4. Rational hg-esv scaling laws for Sunset phi, 3-stratum B_2, and tube B_3 (standard 3 axioms).
 -/
 
 namespace OpenClosedESVCert

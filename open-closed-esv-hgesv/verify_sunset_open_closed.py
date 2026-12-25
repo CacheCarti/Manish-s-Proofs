@@ -95,27 +95,28 @@ def part2_symbolic_sunset_hg_esv():
     assert sp.simplify(apply_hgesv(B3_open_tube) - (B3_trop_c + B3_z3_c + B3_z5_c)) == 0
     print("[PASS] hg-esv(B_3^{open,tube}(iY)) == B_3^{closed,tube}(Omega) (T^3, z3, z4->0, 3/16*z5) IDENTICALLY!")
 
-    # 4. Exact Sp(4) Siegel-Laplace No-Go Check (Proposition 5.3) on H_2:
-    tau2, v2, sig2 = sp.symbols("tau2 v2 sig2", positive=True)
+    # 4. Exact 6D Sp(4) Siegel-Laplace Whittaker Check on H_2 (Proposition 5.2):
+    tau1, v1, sig1, tau2, v2, t_v, m_v = sp.symbols("tau1 v1 sig1 tau2 v2 t_v m_v", real=True, positive=True)
+    sig2 = t_v + v2**2 / tau2
     Y2 = sp.Matrix([[tau2, v2], [v2, sig2]])
-    Y2inv = Y2.inv()
-    vy = [tau2, v2, sig2]
-    dYs = [sp.diff(Y2, x) for x in vy]
-    g2 = sp.Matrix([[sp.simplify(sp.trace(Y2inv * dYs[a] * Y2inv * dYs[b])) for b in range(3)] for a in range(3)])
-    g2inv = sp.simplify(g2.inv())
-    vol2 = sp.simplify(sp.det(g2))
-
-    def lap_sp4(f):
-        return sp.simplify(sum(sp.diff(sum(vol2 * g2inv[a, b] * sp.diff(f, vy[b]) for b in range(3)), vy[a]) for a in range(3)) / vol2)
-
-    l1, l2, l3 = sig2 - v2, tau2 - v2, v2
-    psi2 = l1 * l2 + l2 * l3 + l3 * l1
-    phi_t = (l1 + l2 + l3) - 5 * l1 * l2 * l3 / psi2
-    assert sp.simplify(lap_sp4(phi_t) - 5 * phi_t) == 0
-    t_expr = sig2 - v2**2 / tau2
-    for k in (1, 2, 3, -1, -2):
-        assert sp.simplify(lap_sp4(t_expr**k) - k * (k - 2) * t_expr**k) == 0
-    print("[PASS] Prop. 5.3 Sp(4) No-Go: Delta_Sp4(phi_trop)=5*phi_trop, Delta_t(t^k)=k(k-2)t^k => nu=sqrt(6-lambda_tau) not in 1/2+Z!")
+    Y2inv = sp.simplify(Y2.inv())
+    X2 = sp.Matrix([[tau1, v1], [v1, sig1]])
+    vx, vy = [tau1, v1, sig1], [tau2, v2, t_v]
+    gX = sp.Matrix([[sp.simplify(sp.trace(Y2inv * sp.diff(X2, vx[a]) * Y2inv * sp.diff(X2, vx[b]))) for b in range(3)] for a in range(3)])
+    gY = sp.Matrix([[sp.simplify(sp.trace(Y2inv * sp.diff(Y2, vy[a]) * Y2inv * sp.diff(Y2, vy[b]))) for b in range(3)] for a in range(3)])
+    gXinv, gYinv = sp.simplify(gX.inv()), sp.simplify(gY.inv())
+    vol6 = sp.simplify(sp.sqrt(sp.det(gX) * sp.det(gY)))
+    P_fn = sp.Function("P")(t_v)
+    F_hol = sp.exp(2 * sp.pi * sp.I * m_v * (sig1 + sp.I * sig2)) * P_fn
+    lap6 = (
+        sum(gXinv[a, b] * sp.diff(F_hol, vx[a], vx[b]) for a in range(3) for b in range(3))
+        + sum(sp.diff(sum(vol6 * gYinv[a, b] * sp.diff(F_hol, vy[b]) for b in range(3)), vy[a]) for a in range(3)) / vol6
+    )
+    ode_red = sp.simplify(lap6 / sp.exp(2 * sp.pi * sp.I * m_v * (sig1 + sp.I * sig2)))
+    assert sp.simplify(ode_red - (t_v**2 * sp.diff(P_fn, t_v, 2) - (4 * sp.pi * m_v * t_v**2 + t_v) * sp.diff(P_fn, t_v))) == 0
+    P_ex = 1 + 3 / (4 * sp.pi * m_v * t_v)
+    assert sp.simplify(ode_red.subs(P_fn, P_ex).doit() - 3 * P_ex) == 0
+    print("[PASS] Prop. 5.2 Exact 6D Sp(4) Whittaker ODE verified: P(t) = 1 + 3/(4*pi*m*t) is an exact lambda_t=3 eigenfunction!")
 
 
 if __name__ == "__main__":
