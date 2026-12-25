@@ -1,0 +1,226 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Newton}{\operatorname{Newton}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\SSYT}{\operatorname{SSYT}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\title[Newton Polytopes of Schur Plethysms Are Not Saturated]{Newton Polytopes of Schur Plethysms Are Not Saturated: Exposed Octahedra, Infinite Counterexample Families, and Formal Lean~4 Certification}
+\author{Manish Kumbham}
+\address{New York University, New York, NY 10012, USA}
+\email{mk9654@stern.nyu.edu}
+\date{December 25, 2026}
+
+\subjclass[2020]{Primary 05E05; Secondary 20C30, 52B20}
+\keywords{Schur plethysm, saturated Newton polytope, SNP, exposed face, hypersimplex, Finite Orbit-Lattice Decomposition (FOLD), Lean 4 formal verification}
+
+\begin{document}
+\begin{abstract}
+We disprove the conjecture of Monical, Tokcan, and Yong that every Schur plethysm $s_\lambda[s_\mu](x_1,\dots,x_k)$ has a saturated Newton polytope (SNP), simultaneously refuting both monomial-support SNP and Schur-support (plethysm-coefficient) SNP in the full ring of symmetric functions $\Lambda$. Our minimal counterexample is the degree-$92$ exterior plethysm $e_{23}[h_4](x_1,x_2,x_3,x_4,x_5) = s_{(1^{23})}[s_{(4)}](x_1,\dots,x_5)$, whose exposed face in the strictly decreasing direction $c = (4,0,-2,-3,-5)$ is a three-dimensional octahedron whose six vertices are strictly dominant partitions with monomial and Schur coefficient~$1$, while all three opposite vertex pairs share the missing dominant integer midpoint $\nu_{\mathrm{hole}} = (42,23,12,9,6)$, for which $[x^{\nu_{\mathrm{hole}}}] e_{23}[h_4] = \langle e_{23}[h_4], s_{\nu_{\mathrm{hole}}}\rangle = 0$. The proof is elementary, self-contained, and checkable by hand in minutes. Extending the same level-slice mechanism yields an explicit three-parameter infinite family $s_{(b,1^{22})}[s_{(m)}](x_1,\dots,x_k)$ failing both monomial SNP and Schur-support SNP for every $b \ge 1$, $m \ge 4$, and $k \ge 5$ (as well as the non-row hook witness $e_{33}[s_{(3,1)}](x_1,\dots,x_5)$). We explain the \emph{FOLD Hyperplane-Slice Localization} methodology that bypassed the $\binom{70}{23} \approx 2.6\times 10^{18}$ term expansion to locate these counterexamples in seconds, and provide a zero-\texttt{sorry}, zero-extra-axiom Lean~4.37 formal proof certifying the complete finite-combinatorial core inside Lean's kernel.
+\end{abstract}
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+A multivariate polynomial $f = \sum_{\alpha \in \Z_{\ge 0}^k} c_\alpha x^\alpha \in \C[x_1,\dots,x_k]$ has a \emph{saturated Newton polytope (SNP)} if every integer lattice point in its Newton polytope $\Newton(f) := \conv\{\alpha \in \Z_{\ge 0}^k : c_\alpha \neq 0\}$ lies in $\supp(f) := \{\alpha : c_\alpha \neq 0\}$. In their foundational survey, Monical, Tokcan, and Yong~\cite{MTY2019} established SNP for numerous families of polynomials in algebraic combinatorics (including Schur polynomials, skew Schur polynomials, and key polynomials) and conjectured SNP for several central representation-theoretic operations, notably Kronecker products $s_\lambda * s_\mu$ and Schur plethysms $s_\lambda[s_\mu]$.
+
+For Schur plethysms $s_\lambda[s_\mu] = \sum_\nu a_{\lambda,\mu}^\nu s_\nu \in \Lambda$, Paget and Wildon~\cite{PW2019} classified exactly when $s_\lambda[s_\mu]$ possesses a unique maximal constituent in dominance order: namely $\ell(\lambda) = 1$ (i.e.\ $h_a[s_\mu]$), $\mu = (1)$, or $\ell(\lambda) = 2$ with $\mu$ rectangular. Whenever a unique dominance-maximal Schur constituent $s_{\nu_{\max}}$ exists, $\Newton(s_\lambda[s_\mu]) = \Newton(s_{\nu_{\max}})$ and SNP holds automatically. Very recently, Pasechnik and Coleman~\cite{PC2026} disproved the Kronecker SNP conjecture in degree~$72$ and four variables via an exposed parallelogram with a missing integral center. In contrast, the Schur plethysm SNP conjecture remained open—even for exterior plethysms of complete homogeneous symmetric functions $e_a[h_m] = s_{(1^a)}[s_{(m)}]$ in $k \ge 5$ variables.
+
+In this paper, we refute the Schur plethysm SNP conjecture in full generality—for both monomial support and Schur-expansion support—via an elementary exposed-octahedron construction.
+
+\begin{theorem}[Minimal Disproof: Exposed Octahedron in $e_{23}[h_4]$]\label{thm:main}
+Let $f(x_1,\dots,x_5) := e_{23}[h_4](x_1,x_2,x_3,x_4,x_5) = s_{(1^{23})}[s_{(4)}](x_1,\dots,x_5)$ (homogeneous of degree~$92$). Under the strictly decreasing linear functional $c = (4,0,-2,-3,-5) \in \Z^5$, the maximum of $\langle c,\alpha\rangle$ over $\alpha \in \supp(f)$ is $87$, and the exposed face $F_c := \{\alpha \in \supp(f) : \langle c,\alpha\rangle = 87\}$ consists of precisely the six strictly dominant partitions
+\begin{align*}
+\nu_1 &= (41,24,14,8,5), & \nu_2 &= (43,22,10,10,7), \\
+\nu_3 &= (41,25,11,10,5), & \nu_4 &= (43,21,13,8,7), \\
+\nu_5 &= (42,24,11,8,7),  & \nu_6 &= (42,22,13,10,5),
+\end{align*}
+each occurring with exact monomial coefficient and exact Schur-plethysm multiplicity~$1$:
+\[
+[x^{\nu_i}]\, e_{23}[h_4](x_1,\dots,x_5) \;=\; \langle e_{23}[h_4],\, s_{\nu_i}\rangle \;=\; 1 \qquad (1 \le i \le 6).
+\]
+Their common integral midpoint $\nu_{\mathrm{hole}} := (42,23,12,9,6) = \frac{\nu_1+\nu_2}{2} = \frac{\nu_3+\nu_4}{2} = \frac{\nu_5+\nu_6}{2}$ is a strictly dominant partition belonging to $\Newton(e_{23}[h_4]) \cap \Z^5$ and to $\conv\{\nu : \langle e_{23}[h_4], s_\nu\rangle > 0\} \cap \Z^5$, yet satisfies
+\[
+[x^{(42,23,12,9,6)}]\, e_{23}[h_4](x_1,\dots,x_5) \;=\; \langle e_{23}[h_4],\, s_{(42,23,12,9,6)}\rangle \;=\; 0.
+\]
+Consequently, $e_{23}[h_4]$ fails both monomial SNP (in $k = 5$ variables) and Schur-support SNP in the full ring $\Lambda$ of symmetric functions.
+\end{theorem}
+
+\begin{theorem}[Three-Parameter Infinite Counterexample Family]\label{thm:infinite}
+For every integer $b \ge 1$, every integer $m \ge 4$, and every number of variables $k \ge 5$, the Schur plethysm $s_{(b,1^{22})}[s_{(m)}](x_1,\dots,x_k)$ fails both monomial SNP and Schur-support SNP. Specifically, padding partitions with $k - 5$ trailing zeros, the six strictly dominant partitions
+\[
+\nu_i(b,m) \;:=\; \nu_i + \bigl(23(m-4) + (b-1)m,\; 0,\; 0,\; 0,\; 0\bigr) \qquad (1 \le i \le 6)
+\]
+all satisfy $[x^{\nu_i(b,m)}]\, s_{(b,1^{22})}[s_{(m)}] = \langle s_{(b,1^{22})}[s_{(m)}],\, s_{\nu_i(b,m)}\rangle = 1$, whereas their common dominant midpoint
+\[
+\nu_{\mathrm{hole}}(b,m) \;=\; \bigl(42 + 23(m-4) + (b-1)m,\; 23,\; 12,\; 9,\; 6\bigr)
+\]
+satisfies $[x^{\nu_{\mathrm{hole}}(b,m)}]\, s_{(b,1^{22})}[s_{(m)}] = \langle s_{(b,1^{22})}[s_{(m)}],\, s_{\nu_{\mathrm{hole}}(b,m)}\rangle = 0$.
+\end{theorem}
+
+\begin{proposition}[Non-Row Inner Shape Witness]\label{prop:hook}
+The exterior plethysm $e_{33}[s_{(3,1)}](x_1,\dots,x_5)$ (degree~$132$, $|\SSYT((3,1),5)| = 105$) likewise fails SNP on the exposed face $c = (-2,-5,4,-3,0)$, $M_{\max} = 89$: the monomials $p = (21,9,56,16,30)$ and $q = (19,11,56,14,32)$ appear with coefficients $2$ and $1$, respectively, while their exact integral midpoint $m = (20,10,56,15,31) = (p+q)/2$ has coefficient~$0$.
+\end{proposition}
+
+\section{Discovery Methodology: FOLD Hyperplane-Slice Localization}\label{sec:fold}
+
+A direct computational attack on SNP for $e_{23}[h_4](x_1,\dots,x_5)$ faces an insurmountable combinatorial barrier: expanding $e_{23}[h_4]$ directly sums $\binom{70}{23} \approx 2.57 \times 10^{18}$ monomial products, and computing its full $4$-dimensional Newton polytope or Schur expansion is completely intractable.
+
+To bypass global expansion altogether, we adapt the \emph{Finite Orbit-Lattice Decomposition (FOLD)} localization principle~\cite{KumbhamFOLD2026}—the same mechanism that replaces global Gr\"obner ideals with flat-by-flat hyperplane localization in multivariate partial fractions and cosmological polytopes—to plethysm weight lattices:
+\begin{enumerate}
+\item \emph{Zero-cancellation exterior-power unfolding.} For any inner partition $\mu$ and $k$ variables, write $s_\mu(x_1,\dots,x_k) = \sum_{T \in \SSYT(\mu,k)} x^{\wt(T)}$ as a multiset $W(\mu,k)$ of $M = |\SSYT(\mu,k)|$ exponent vectors. For the exterior outer shape $\lambda = (1^a)$, every coefficient in
+\[
+e_a[s_\mu](x_1,\dots,x_k) \;=\; \sum_{\substack{S \subseteq \SSYT(\mu,k) \\ |S| = a}} x^{\sum_{T \in S} \wt(T)}
+\]
+is strictly positive, removing all representation-theoretic sign cancellations.
+\item \emph{Hyperplane-slice face localization.} Fix a direction $c \in \Z^k$ and threshold $L \in \Z$, partitioning $W(\mu,k)$ into $W_{>L}$, $W_{=L}$, and $W_{<L}$ of sizes $n_>, n_=, n_<$. Choosing $a := n_> + r$ ($1 \le r < n_=$) forces every $a$-subset maximizing $\langle c, \sum_{T \in S} \wt(T)\rangle$ to include \emph{all} of $W_{>L}$ (contributing a fixed shift $v_0$) together with an arbitrary $r$-subset of $W_{=L}$. Thus the entire exposed face $F_c$ of $\Newton(e_a[s_\mu])$ collapses—without ever forming the global polytope—to the shifted $r$-subset-sum set of the tiny level slice $W_{=L}$:
+\[
+F_c\bigl(\supp(e_{n_>+r}[s_\mu])\bigr) \;=\; v_0 + \left\{\sum_{T \in R} \wt(T) : R \subseteq W_{=L},\; |R| = r\right\}.
+\]
+\item \emph{Exact dimensional threshold ($k \ge 5$) and $50\,\mu\mathrm{s}$ midpoint sniper.} Because $s_\mu$ is homogeneous, $\supp(s_\mu)$ lies in the $(k-1)$-dimensional hyperplane $\{\sum \alpha_i = |\mu|\}$, so a generic level slice $W_{=L}$ has dimension $k - 2$. For $k \le 4$, $k - 2 \le 2$, and every $2$-dimensional lattice polygon has the integer decomposition property (IDP)—explaining why exhaustive low-degree searches in $k = 3, 4$ variables found no holes. At $k = 5$, level slices have dimension $k - 2 = 3$, where $4$-point affinely independent slices $W_{=L} = \{w_1,w_2,w_3,w_4\}$ form $3$-dimensional simplices whose $r = 2$ hypersimplex $\Delta(2,4)$ is an octahedron whose integral center $\frac{1}{2}(w_1+w_2+w_3+w_4)$ can miss all six pair sums. Testing whether any even-sum pair $(p,q)$ in $\supp_2(W_{=L})$ satisfies $(p+q)/2 \notin \supp_2(W_{=L})$ uses exact integer arithmetic only, runs in $\sim 50\,\mu\mathrm{s}$ per slice, and screened over $50{,}000$ slices in under $10$ seconds—locating both Theorem~\ref{thm:main} and Proposition~\ref{prop:hook} immediately.
+\end{enumerate}
+
+\section{Complete Elementary Proof of Theorem~\ref{thm:main}}\label{sec:proof-main}
+
+We first record the elementary lemma linking monomial coefficients to Schur-plethysm multiplicities on an exposed face defined by a strictly decreasing weight vector.
+
+\begin{lemma}[Exposed-Face Monomial--Schur Identity]\label{lem:mon-schur}
+Let $f(x_1,\dots,x_k) = \sum_\nu a_\nu s_\nu(x_1,\dots,x_k)$ be a Schur-positive symmetric polynomial ($a_\nu \in \Z_{\ge 0}$), and let $c = (c_1,\dots,c_k) \in \R^k$ be strictly decreasing ($c_1 > c_2 > \dots > c_k$). Put $M_{\max} := \max\{\langle c,\alpha\rangle : \alpha \in \supp(f)\}$. Then for every dominant partition $\nu = (\nu_1 \ge \dots \ge \nu_k \ge 0)$ with $\langle c,\nu\rangle = M_{\max}$,
+\[
+[x^\nu]\, f(x_1,\dots,x_k) \;=\; a_\nu \;=\; \langle f,\, s_\nu\rangle.
+\]
+\end{lemma}
+\begin{proof}
+For any partition $\kappa$ and any $\alpha \in \supp(s_\kappa)$, we have $\alpha \trianglelefteq \kappa$ in dominance order (i.e.\ $\sum_{j=1}^r \alpha_j \le \sum_{j=1}^r \kappa_j$ for all $1 \le r \le k$, with equality at $r=k$). Summing by parts yields
+\[
+\langle c,\kappa\rangle - \langle c,\alpha\rangle \;=\; \sum_{r=1}^{k-1} (c_r - c_{r+1}) \sum_{j=1}^r (\kappa_j - \alpha_j) \;\ge\; 0,
+\]
+with strict inequality whenever $\alpha \neq \kappa$ because every $c_r - c_{r+1} > 0$. Consequently, if $a_\kappa > 0$ and $\nu \in \supp(s_\kappa)$ with $\langle c,\nu\rangle = M_{\max}$, then $M_{\max} \ge \langle c,\kappa\rangle \ge \langle c,\nu\rangle = M_{\max}$, forcing $\kappa = \nu$. Since $[x^\nu] s_\nu = 1$, we conclude $[x^\nu] f = a_\nu$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $\Delta_4 := \{\alpha \in \Z_{\ge 0}^5 : \sum_{i=1}^5 \alpha_i = 4\}$ ($|\Delta_4| = \binom{8}{4} = 70$) be the exponent set of $h_4(x_1,\dots,x_5)$, and let $c = (4,0,-2,-3,-5)$, so $\langle c,\alpha\rangle = 4\alpha_1 - 2\alpha_3 - 3\alpha_4 - 5\alpha_5$. By direct enumeration (Table~\ref{tab:partition}), $\Delta_4$ partitions into three disjoint sets at threshold $L = -2$:
+\begin{itemize}
+\item $W_{>-2} := \{\alpha \in \Delta_4 : \langle c,\alpha\rangle > -2\}$ has $|W_{>-2}| = 21$, coordinate sum $v_0 := \sum_{\alpha \in W_{>-2}} \alpha = (40,21,10,8,5)$, score sum $\langle c, v_0\rangle = 91$, and minimum element score $-1$;
+\item $W_{=-2} := \{\alpha \in \Delta_4 : \langle c,\alpha\rangle = -2\}$ consists of precisely the four vectors
+\[
+w_1 = (0,3,1,0,0), \quad w_2 = (1,0,3,0,0), \quad w_3 = (1,1,0,2,0), \quad w_4 = (2,0,0,0,2);
+\]
+\item $W_{<-2} := \{\alpha \in \Delta_4 : \langle c,\alpha\rangle < -2\}$ has $|W_{<-2}| = 45$ (all with $\langle c,\alpha\rangle \le -3$).
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{Complete enumeration of $W_{>-2}$ ($21$ vectors, sum $v_0 = (40,21,10,8,5)$, score sum $91$) and $W_{=-2}$ ($4$ vectors) in $\Delta_4$ for $c = (4,0,-2,-3,-5)$.}
+\label{tab:partition}
+\footnotesize
+\begin{tabular}{@{}rcl|rcl|rcl@{}}
+\toprule
+\# & $\alpha \in W_{>-2}$ & $\langle c,\alpha\rangle$ & \# & $\alpha \in W_{>-2}$ & $\langle c,\alpha\rangle$ & \# & $\alpha \in W_{>-2}$ & $\langle c,\alpha\rangle$ \\
+\midrule
+1 & $(4,0,0,0,0)$ & $+16$ & 8  & $(2,1,0,1,0)$ & $+5$ & 15 & $(1,2,0,1,0)$ & $+1$ \\
+2 & $(3,1,0,0,0)$ & $+12$ & 9  & $(1,3,0,0,0)$ & $+4$ & 16 & $(2,0,1,0,1)$ & $+1$ \\
+3 & $(3,0,1,0,0)$ & $+10$ & 10 & $(2,0,2,0,0)$ & $+4$ & 17 & $(0,4,0,0,0)$ & $0$ \\
+4 & $(3,0,0,1,0)$ & $+9$  & 11 & $(2,0,1,1,0)$ & $+3$ & 18 & $(1,1,2,0,0)$ & $0$ \\
+5 & $(2,2,0,0,0)$ & $+8$  & 12 & $(2,1,0,0,1)$ & $+3$ & 19 & $(2,0,0,1,1)$ & $0$ \\
+6 & $(3,0,0,0,1)$ & $+7$  & 13 & $(1,2,1,0,0)$ & $+2$ & 20 & $(1,1,1,1,0)$ & $-1$ \\
+7 & $(2,1,1,0,0)$ & $+6$  & 14 & $(2,0,0,2,0)$ & $+2$ & 21 & $(1,2,0,0,1)$ & $-1$ \\
+\midrule
+\multicolumn{9}{c}{$W_{=-2}:\;\; w_1=(0,3,1,0,0),\;\; w_2=(1,0,3,0,0),\;\; w_3=(1,1,0,2,0),\;\; w_4=(2,0,0,0,2)\quad (\text{all score }-2).$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Now let $S \subseteq \Delta_4$ be any subset of cardinality~$23$. Write $S_a := S \cap W_{>-2}$ ($|S_a| \le 21$) and $S_r := S \setminus S_a$ ($|S_r| = 23 - |S_a|$). Because every element of $W_{>-2} \setminus S_a$ has score $\ge -1$ and every element of $S_r$ has score $\le -2$,
+\[
+\sum_{w \in S_a} \langle c,w\rangle \;\le\; 91 + (21 - |S_a|),
+\qquad
+\sum_{w \in S_r} \langle c,w\rangle \;\le\; -2(23 - |S_a|),
+\]
+whence
+\[
+\left\langle c, \sum_{w \in S} w\right\rangle \;\le\; 66 + |S_a| \;\le\; 87,
+\]
+with equality if and only if $|S_a| = 21$ (so $S_a = W_{>-2}$) and $S_r$ consists of two distinct elements $\{w_i, w_j\} \subseteq W_{=-2}$.
+
+Therefore, the exposed face $F_c = \{\alpha \in \supp(e_{23}[h_4]) : \langle c,\alpha\rangle = 87\}$ consists of precisely the $\binom{4}{2} = 6$ sums $v_0 + w_i + w_j$ ($1 \le i < j \le 4$), which are pairwise distinct:
+\begin{align*}
+v_0 + w_1 + w_2 &= (41,24,14,8,5) = \nu_1, & v_0 + w_3 + w_4 &= (43,22,10,10,7) = \nu_2, \\
+v_0 + w_1 + w_3 &= (41,25,11,10,5) = \nu_3, & v_0 + w_2 + w_4 &= (43,21,13,8,7) = \nu_4, \\
+v_0 + w_1 + w_4 &= (42,24,11,8,7) = \nu_5, & v_0 + w_2 + w_3 &= (42,22,13,10,5) = \nu_6.
+\end{align*}
+Every $\nu_i$ is a strictly dominant partition and has unique representation as $v_0 + w_a + w_b$, so $[x^{\nu_i}] e_{23}[h_4] = 1$. Since $e_{23}[h_4]$ is Schur-positive and $c$ is strictly decreasing, Lemma~\ref{lem:mon-schur} immediately gives $\langle e_{23}[h_4], s_{\nu_i}\rangle = 1$ for $1 \le i \le 6$.
+
+Finally, $\nu_{\mathrm{hole}} := (42,23,12,9,6) = v_0 + (2,1,2,1,1)$ satisfies $\nu_{\mathrm{hole}} = \frac{\nu_1+\nu_2}{2} = \frac{\nu_3+\nu_4}{2} = \frac{\nu_5+\nu_6}{2}$, $\langle c, \nu_{\mathrm{hole}}\rangle = 87$, and is strictly dominant; hence $\nu_{\mathrm{hole}} \in \Newton(e_{23}[h_4]) \cap \Z^5$ and $\nu_{\mathrm{hole}} \in \conv\{\nu : \langle e_{23}[h_4], s_\nu\rangle > 0\} \cap \Z^5$. Because $\nu_{\mathrm{hole}} \notin \{\nu_1,\dots,\nu_6\}$, we have $[x^{\nu_{\mathrm{hole}}}] e_{23}[h_4] = 0$, and by Lemma~\ref{lem:mon-schur} also $\langle e_{23}[h_4], s_{\nu_{\mathrm{hole}}}\rangle = 0$ (which holds in the full infinite-variable ring $\Lambda$ since $\ell(\nu_{\mathrm{hole}}) = 5$).
+\end{proof}
+
+\section{Infinite Family and Hook-Shape Witness}\label{sec:infinite}
+
+\begin{proof}[Proof of Theorem~\ref{thm:infinite}]
+Fix $b \ge 1$, $m \ge 4$, and $k \ge 5$. Extend $c$ to a strictly decreasing vector $\tilde{c} \in \Z^k$ by setting
+\[
+\tilde{c} \;:=\; (4,\; 0,\; -2,\; -3,\; -5,\; -100,\; -101,\; \dots,\; -100 - (k - 6)),
+\]
+and set $L_m := 4(m - 4) - 2 = 4m - 18$. Let $\Delta_m^{(k)} := \{w \in \Z_{\ge 0}^k : \sum_{i=1}^k w_i = m\}$ be the exponent set of $h_m(x_1,\dots,x_k)$.
+\begin{itemize}
+\item If $w \in \Delta_m^{(k)}$ has $w_1 \le m - 5$, then since $\tilde{c}_j \le 0$ for all $j \ge 2$, $\langle \tilde{c}, w\rangle \le 4(m - 5) = 4m - 20 < L_m$.
+\item If $w \in \Delta_m^{(k)}$ has $w_j \ge 1$ for some $j \ge 6$, then $w_1 \le m - 1$ and $\langle \tilde{c}, w\rangle \le 4(m - 1) - 100 = 4m - 104 < L_m$.
+\end{itemize}
+Consequently, every $w \in \Delta_m^{(k)}$ with $\langle \tilde{c}, w\rangle \ge L_m$ satisfies $w_1 \ge m - 4$ and $w_6 = \dots = w_k = 0$. The translation $w' \mapsto w' + (m - 4)e_1$ (padded with $k - 5$ trailing zeros) therefore induces an exact score-preserving bijection from $W_{>-2}^{(4)}$ onto $W_{>L_m}^{(m)}$ ($21$ elements) and from $W_{=-2}^{(4)}$ onto $W_{=L_m}^{(m)}$ ($4$ elements), shifting every score by $+4(m-4)$. In particular, $w_{\max} := (m,0,\dots,0)$ is the \emph{unique} element of $\Delta_m^{(k)}$ attaining the maximum score $4m$ (the next highest score is $4m - 4$).
+
+Now consider $s_{(b,1^{22})}[h_m](x_1,\dots,x_k) = \sum_{T \in \SSYT((b,1^{22}),\, \Delta_m^{(k)})} x^{\sum_{(r,j)\in T} T(r,j)}$, where we totally order $\Delta_m^{(k)}$ in non-increasing order of $\langle \tilde{c}, w\rangle$ (so $w_{\max}$ is the smallest element in the tableau alphabet). Every tableau $T \in \SSYT((b,1^{22}), \Delta_m^{(k)})$ has $23$ \emph{strictly increasing} (hence pairwise distinct) entries in column~$1$, plus $b - 1$ entries in row~$1$ weakly greater than $T(1,1)$. By the column bound proved in Theorem~\ref{thm:main}, column~$1$ has total $\tilde{c}$-score at most $87 + 23\cdot 4(m - 4)$ (with equality iff column~$1$ consists of $W_{>L_m}^{(m)} \sqcup \{w_i^{(m)}, w_j^{(m)}\}$), while each of the $b - 1$ remaining boxes of row~$1$ has score at most $4m$ (with equality iff every such box holds the unique maximum $w_{\max}$). Because $w_{\max} \in W_{>L_m}^{(m)}$ sits at box $(1,1)$, filling $(1,2),\dots,(1,b)$ with $w_{\max}$ produces a valid semistandard tableau for every pair $1 \le i < j \le 4$. Thus the exposed face $\{\langle \tilde{c}, \alpha\rangle = M_{\max}\}$ consists precisely of the six shifts $\nu_i(b,m)$ ($1 \le i \le 6$), each strictly dominant with coefficient~$1$, while their common strictly dominant midpoint $\nu_{\mathrm{hole}}(b,m)$ has monomial and (by Lemma~\ref{lem:mon-schur}) Schur coefficient~$0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:hook}]
+By the hook-content formula, $|\SSYT((3,1),5)| = \frac{5\cdot 6\cdot 7\cdot 4}{4\cdot 2\cdot 1\cdot 1} = 105$. Under $c = (-2,-5,4,-3,0)$ and $L = -2$, direct enumeration partitions the $105$ tableaux into $|W_{>-2}| = 31$ (weight sum $v_0 = (18,9,54,14,29)$, score sum $93$), $|W_{=-2}| = 5$ (the four weights $(1,0,0,0,3)$, $(3,0,1,0,0)$, $(0,2,2,0,0)$ of Kostka multiplicity~$1$, and $(0,0,1,2,1)$ of Kostka multiplicity~$2$), and $|W_{<-2}| = 69$. At $a = 31 + 2 = 33$, the exposed face $\{\langle c,\alpha\rangle = 89\}$ consists of the seven pair sums $v_0 + w + w'$ ($w,w' \in W_{=-2}$ distinct tableaux), containing $p = v_0 + (3,0,1,0,0) + (0,0,1,2,1) = (21,9,56,16,30)$ with coefficient~$2$ and $q = v_0 + (1,0,0,0,3) + (0,2,2,0,0) = (19,11,56,14,32)$ with coefficient~$1$, while their midpoint $m = v_0 + (2,1,2,1,2) = (20,10,56,15,31)$ is not realizable by any pair in $W_{=-2}$.
+\end{proof}
+
+\section{Zero-Trust Lean~4 Formal Verification and Reproducibility}\label{sec:lean}
+
+Although the proof of Theorem~\ref{thm:main} is completely elementary and verifiable by hand from Table~\ref{tab:partition}, we have formally verified its entire finite-combinatorial core in \textbf{Lean~4.37.0} in \texttt{PlethysmSNPDisproof.lean}, available alongside the independent Python verification scripts at
+\[
+\text{\url{https://github.com/CacheCarti/Manish-s-Proofs/tree/main/plethysm-snp-disproof}.}
+\]
+In particular, Lean's kernel checks with \textbf{zero \texttt{sorry}}, zero warnings, and zero non-standard axioms (verified via \texttt{\#print axioms}, depending strictly on \texttt{[propext, Classical.choice, Quot.sound]}, and zero axioms for the midpoint identity):
+\begin{enumerate}
+\item \texttt{Delta4\_length}, \texttt{Delta4\_nodup}, \texttt{mem\_Delta4\_of\_deg4}: exact completeness and distinctness of all $70$ degree-$4$ monomials in $5$ variables;
+\item \texttt{S1\_valid}, \texttt{S2\_valid}, \texttt{S1\_sum}, \texttt{S2\_sum}, \texttt{all\_dominant}, \texttt{nuHole\_is\_exact\_midpoint}: explicit $23$-element subsets $S_1, S_2 \subset \Delta_4$ realizing $\nu_1 = (41,24,14,8,5)$ and $\nu_2 = (43,22,10,10,7)$ with $\nu_1 + \nu_2 = 2\,\nu_{\mathrm{hole}}$;
+\item \texttt{main\_no\_23subset\_hits\_nuHole}: for \emph{every} duplicate-free list $S$ of $23$ degree-$4$ monomials in $\N^5$, $\sum_{v \in S} v \neq (42,23,12,9,6)$.
+\end{enumerate}
+
+\subsection*{AI Assistance Disclosure}
+The Finite Orbit-Lattice Decomposition (FOLD) localization methodology and research direction were conceived and directed by the author. AI coding assistants were used to help implement the hyperplane-slice search script, draft the \LaTeX\ manuscript, and assist in formalizing the Lean~4 proof, whose correctness is independently certified by Lean~4's kernel.
+
+\begin{thebibliography}{9}
+\bibitem{MTY2019}
+C.~Monical, N.~Tokcan, and A.~Yong, \emph{Newton polytopes in algebraic combinatorics}, Selecta Math.\ (N.S.) \textbf{25} (2019), no.~5, Art.~66, 37~pp., \texttt{arXiv:1703.02583}.
+
+\bibitem{PW2019}
+R.~Paget and M.~Wildon, \emph{Generalized Foulkes modules and maximal and minimal constituents of plethysms of Schur functions}, Proc.\ Lond.\ Math.\ Soc.\ (3) \textbf{118} (2019), no.~5, 1153--1187, \texttt{arXiv:1608.04018}.
+
+\bibitem{PC2026}
+D.~V.~Pasechnik and N.~Coleman, \emph{Newton polytopes for Kronecker products are not saturated}, Hexagon preprint \texttt{hexagon:2612.02715v1} (Dec.~16, 2026).
+
+\bibitem{KumbhamFOLD2026}
+M.~Kumbham, \emph{Unified Gr\"obner-free multi-loop reduction via Finite Orbit-Lattice Decomposition}, Zenodo \texttt{10.5281/zenodo.18021021} (2026).
+\end{thebibliography}
+\end{document}
+
