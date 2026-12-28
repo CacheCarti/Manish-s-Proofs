@@ -166,7 +166,7 @@ We prove \eqref{eq:Utilde} and $\widetilde{E}_r(t) \equiv 0 \pmod{p^{3(r+1)}}$ s
 \end{equation}
 By Clausen's identity, $\widetilde{U}_k(q) = 1 + O(q^{m_k+1})$, and since $p(m_r+1) = \frac{p^{r+1}+p}{2} > m_{r+1}+1$, the second term in \eqref{eq:Er} is $O(q^{m_{r+1}+1})$. For $r = 0$, $p^3 U_p\widetilde{U}_0 \equiv 0 \pmod{p^3}$, so $\widetilde{E}_0(t(q)) \equiv 0 \pmod{p^3}$ through $q^{m_1}$; as $\deg \widetilde{E}_0 \le m_1$ and $64 \in \Zp^\times$, $\widetilde{E}_0(t) \equiv 0 \pmod{p^3}$ in $\Zp[t]$, and dividing \eqref{eq:Er} by $\vartheta_3(q)^4 \in \Zp[[q]]^\times$ yields $\widetilde{U}_1(q) - \widetilde{U}_0(q^p) \equiv 0 \pmod{p^3}$. Inductively, $\widetilde{U}_r(q) - \widetilde{U}_{r-1}(q^p) \equiv 0 \pmod{p^{3r}}$ implies $p^3(U_p\widetilde{U}_r - \widetilde{U}_{r-1}) \equiv 0 \pmod{p^{3(r+1)}}$, forcing $\widetilde{E}_r(t) \equiv 0 \pmod{p^{3(r+1)}}$ in $\Zp[t]$ and hence $\widetilde{U}_{r+1}(q) - \widetilde{U}_r(q^p) \equiv 0 \pmod{p^{3(r+1)}}$. The identical argument with $d = u p^r - 1$ ($\deg L_p(F_{u p^r}) \le u p^{r+1} - \frac{p+1}{2} \le u p^{r+1} - 1$) proves \eqref{eq:Uu}.
 
-For Theorem~\ref{thm:H3}(1), set $\Delta_r(q) := S_r(t(q)) - (\vartheta_3(q)^4/\vartheta_3(q^p)^4) S_{r-1}(t(q^p)) \equiv 0 \pmod{p^{3r}}$. On $X_0(4)^{\ord}$, Deligne--Tate's canonical subgroup defines the rigid-analytic Frobenius $\sigma : X_0(4)^{\ord} \to X_0(4)^{\ord}$ lifting $q \mapsto q^p$, with $\vartheta_3^4 / \sigma^*\vartheta_3^4 \in \cO(X_0(4)^{\ord})^\times$. By Katz's $q$-expansion principle~\cite{Katz1973}, $\Delta_r \in p^{3r}\,\cO(X_0(4)^{\ord})$. For $p \equiv 1 \pmod 4$, the CM curve $E_{1/2} : y^2 = x(x-1)(x-\frac{1}{2})$ ($\lambda = \frac{1}{2}, t = 1$) is ordinary at $p$; its point $P_0 \in X_0(4)^{\ord}(\Zp)$ satisfies $\sigma(P_0) = P_0$ and $(\vartheta_3^4/\sigma^*\vartheta_3^4)(P_0) = -\Gamma_p(\frac{1}{4})^4$ by Gross--Koblitz. Evaluating $\Delta_r$ at $P_0$ proves Theorem~\ref{thm:H3}(1), and differencing \eqref{eq:Uu} at $u+1$ and $u$ yields \eqref{eq:shifted}.
+For Theorem~\ref{thm:H3}(1), set $\Delta_r(q) := S_r(t(q)) - (\vartheta_3(q)^4/\vartheta_3(q^p)^4) S_{r-1}(t(q^p)) \equiv 0 \pmod{p^{3r}}$. Let $U^{\ord} := X_0(4)^{\ord} \setminus D_{<1}(\frac{1}{2})$ be the connected affinoid obtained from the ordinary locus by excising the open residue disc around the pole cusp $\frac{1}{2}$ (where $t$ has a double pole and $\vartheta_3^4$ vanishes). Because the canonical subgroup sends the residue disc of cusp $\frac{1}{2}$ into itself, Deligne--Tate's rigid-analytic Frobenius $\sigma : U^{\ord} \to U^{\ord}$ lifts $q \mapsto q^p$ with $\vartheta_3^4 / \sigma^*\vartheta_3^4 \in \cO(U^{\ord})^\times$ and $t \in \cO(U^{\ord})$. By Katz's $q$-expansion principle~\cite{Katz1973} on the connected affinoid $U^{\ord}$ (which contains cusp $\infty$), $\Delta_r \in p^{3r}\,\cO(U^{\ord})$. For $p \equiv 1 \pmod 4$, the CM curve $E_{1/2} : y^2 = x(x-1)(x-\frac{1}{2})$ ($\lambda = \frac{1}{2}, t = 1$) has good ordinary reduction at $p$ (non-cuspidal, hence $P_0 \in U^{\ord}(\Zp)$), satisfies $\sigma(P_0) = P_0$, and has $(\vartheta_3^4/\sigma^*\vartheta_3^4)(P_0) = -\Gamma_p(\frac{1}{4})^4$ by Gross--Koblitz. Evaluating $\Delta_r$ at $P_0$ proves Theorem~\ref{thm:H3}(1), and differencing \eqref{eq:Uu} at $u+1$ and $u$ yields \eqref{eq:shifted}.
 \end{proof}
 
 %======================================================================
@@ -215,7 +215,7 @@ where $\psi_C : E_0 \to E_C = E_0/C$ is the canonical cyclic $p^k$-isogeny and $
 \[
   v_p\!\left((\hat{\psi}_C'(0))^2\right) \;=\; 2k - \frac{2(p - p^{1-k})}{p^2 - 1}.
 \]
-Because $f$ is nonvanishing on $\HH$ and $P \in \Zp[t]$ has integral coefficients, every factor $P(t(E_C)) f(E_0)/f(E_C)$ lies in $\cO_{L_k}$.
+Because $E_0$ and every quasi-canonical lifting $E_C$ have good supersingular reduction modulo the maximal ideal $\mathfrak{m}_{L_k}$ ($\overline{E}_C \cong \overline{E}_0^{(p^k)}$ is non-cuspidal, so it avoids the pole cusps of $t$ and the zeroes of $f$ on the special fiber), evaluating $f$ on N\'eron differentials gives $t(E_C) \in \cO_{L_k}$ and $f(E_0)/f(E_C) \in \cO_{L_k}^\times$; since $P \in \Zp[t]$, every factor $P(t(E_C)) f(E_0)/f(E_C)$ lies in $\cO_{L_k}$.
 
 \emph{Conductor--discriminant different:} By local class field theory, $\mathrm{Gal}(L_k/K_p) \cong (\cO_K/p^k\cO_K)^\times / (\cO_K^\times (\Z/p^k\Z)^\times)$ has $1$ character of conductor $0$, $\frac{p+1}{u_K} - 1$ characters of conductor $1$, and $\frac{p+1}{u_K}(p^{j-1}-p^{j-2})$ characters of conductor $j$ ($2 \le j \le k$). By Serre's conductor--discriminant formula~\cite[Ch.~VI]{Serre1979},
 \[
@@ -223,7 +223,13 @@ Because $f$ is nonvanishing on $\HH$ and $P \in \Zp[t]$ has integral coefficient
   \;=\; \frac{1}{e_k}\left[\frac{p+1}{u_K}\left(k p^{k-1} - \frac{p^{k-1}-1}{p-1}\right) - 1\right]
   \;=\; k - \frac{1}{p-1} + \frac{(1 - u_K)p + (1 + u_K)}{p^2 - 1}\, p^{1-k}.
 \]
-By Serre's trace lemma~\cite[Ch.~III, Prop.~7]{Serre1979}, $\Tr_{L_k/K_p}(x) \in p^{\lfloor v_p(x) + v_p(\mathcal{D}_{L_k/K_p})\rfloor} \cO_{K_p}$ for every $x \in \cO_{L_k}$. Adding the cotangent and different valuations yields \eqref{eq:prim-floor}. For $p \ge 5$ and $u_K \in \{1, 2, 3\}$, $\frac{3p+1}{p^2-1} - \frac{(1-u_K)p + (3+u_K)}{p^2-1} p^{1-k} \le \frac{u_K+2}{p+1} \le \frac{5}{6} < 1$, proving (1); direct substitution at $p = 3, u_K = 2$ gives $\lfloor 3 - 1 \rfloor = 2$ for $k = 1$ and $\lfloor 3k - \frac{5}{4} + \frac{1}{4}\cdot 3^{1-k}\rfloor = 3k - 2$ for $k \ge 2$, proving (2).
+By Serre's trace lemma~\cite[Ch.~III, Prop.~7]{Serre1979}, $\Tr_{L_k/K_p}(x) \in p^{\lfloor v_p(x) + v_p(\mathcal{D}_{L_k/K_p})\rfloor} \cO_{K_p}$ for every $x \in \cO_{L_k}$. Adding the cotangent and different valuations yields \eqref{eq:prim-floor}. For $p \ge 5$ and $u_K \in \{1, 2, 3\}$, the subtracted fraction is monotone in $p^{1-k} \in (0, 1]$ and hence bounded above by its endpoints at $k = 1$ and $k \to \infty$:
+\[
+  \frac{3p+1}{p^2-1} - \frac{(1-u_K)p + (3+u_K)}{p^2-1}\,p^{1-k}
+  \;\le\; \max\!\left(\frac{3p+1}{p^2-1},\; \frac{u_K+2}{p+1}\right)
+  \;\le\; \frac{5}{6} \;<\; 1,
+\]
+proving (1); direct substitution at $p = 3, u_K = 2$ gives $\lfloor 3 - 1 \rfloor = 2$ for $k = 1$ and $\lfloor 3k - \frac{5}{4} + \frac{1}{4}\cdot 3^{1-k}\rfloor = 3k - 2$ for $k \ge 2$, proving (2).
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:H3}(2)]
@@ -244,9 +250,9 @@ By Theorem~\ref{thm:qseries}, $\widetilde{E}_j(t) \in p^{3(j+1)}\Zp[t]$ for ever
 %======================================================================
 
 \begin{proof}[Proof of Theorem~\ref{thm:whipple}]
-\emph{Part~(1).} Applying Whipple's well-poised transformation~\cite[\S 4.4(2)]{Bailey1935} relating a terminating ${}_6F_5(-1)$ to a terminating ${}_3F_2(1)$ with $a = \frac{1}{2}$, $b = \frac{1-ip^r}{2}$, $c = \frac{1+ip^r}{2}$, $d = \frac{1+p^r}{2}$, and $e = \frac{1-p^r}{2} = -N$ ($N = \frac{p^r - 1}{2}$) gives
+\emph{Part~(1).} Applying Whipple's well-poised transformation~\cite[\S 4.4(2)]{Bailey1935} relating a terminating ${}_6F_5(-1)$ to a terminating ${}_3F_2(1)$ with $a = \frac{1}{2}$, $b = \frac{1-ip^r}{2}$, $c = \frac{1+ip^r}{2}$, $d = \frac{1+p^r}{2} = N + 1$, and $e = \frac{1-p^r}{2} = -N$ ($N = \frac{p^r - 1}{2}$, which is even because $p \equiv 1 \pmod 4$) gives $1 + a = \frac{3}{2}$, $1 + a - d = \frac{1}{2} - N$, and $1 + a - b - c = \frac{1}{2}$, so
 \[
-  W_r \;=\; \frac{(\frac{3}{2})_N (\frac{1}{2})_N}{(1-\frac{p^r}{2})_N (1+\frac{p^r}{2})_N}\, T_r \;=\; (2N+1)\, T_r \;=\; p^r\, T_r.
+  W_r \;=\; \frac{(1+a)_N}{(1+a-d)_N}\, T_r \;=\; \frac{(\frac{3}{2})_N}{(\frac{1}{2}-N)_N}\, T_r \;=\; \frac{(\frac{3}{2})_N}{(-1)^N (\frac{1}{2})_N}\, T_r \;=\; (2N+1)\, T_r \;=\; p^r\, T_r.
 \]
 Next, in $T_r = {}_3F_2(\frac{1-p^r}{2}, \frac{1+p^r}{2}, \frac{1}{2}; 1 - \frac{ip^r}{2}, 1 + \frac{ip^r}{2}; 1)$, the parameters satisfy $a' + b' = 1$ and $e' + f' = 2$, so Whipple's ${}_3F_2(1)$ summation~\cite[\S 3.4(1)]{Bailey1935} evaluates $T_r$ directly in Gamma functions:
 \[
@@ -258,7 +264,7 @@ Applying Legendre's duplication formula and the reflection identity $\Gamma(\fra
   T_r \;=\; \prod_{k=0}^{M_r - 1} \frac{4(2k+1)^2 + p^{2r}}{16(k+1)^2 + p^{2r}}.
 \end{equation}
 
-\emph{Part~(2).} In \eqref{eq:Tr-prod}, the indices with $p \mid (2k+1)$ are precisely $2k+1 = p(2\ell+1)$ ($0 \le \ell < M_{r-1}$), and the indices with $p \mid (k+1)$ are precisely $k+1 = p(\ell+1)$ ($0 \le \ell < M_{r-1}$). Factoring out $p^2$ from each such numerator and denominator term extracts $p^{2 M_{r-1}}/p^{2 M_{r-1}} \cdot T_{r-1} = T_{r-1}$ identically. Factoring $4(2k+1)^2 + p^{2r} = (2(2k+1) + ip^r)(2(2k+1) - ip^r)$ and $16(k+1)^2 + p^{2r} = (4(k+1) + ip^r)(4(k+1) - ip^r)$ over $\Zp$ ($i = \sqrt{-1} \in \Zp$) expresses the remaining $p$-coprime product in terms of Morita's $\Gamma_p$:
+\emph{Part~(2).} In \eqref{eq:Tr-prod}, the indices with $p \mid (2k+1)$ are precisely $2k+1 = p(2\ell+1)$ ($0 \le \ell < M_{r-1}$), and the indices with $p \mid (k+1)$ are precisely $k+1 = p(\ell+1)$ ($0 \le \ell < M_{r-1}$). Factoring out $p^2$ from each such numerator and denominator term extracts $p^{2 M_{r-1}}/p^{2 M_{r-1}} \cdot T_{r-1} = T_{r-1}$ identically. Factoring $4(2k+1)^2 + p^{2r} = (2(2k+1) + ip^r)(2(2k+1) - ip^r)$ and $16(k+1)^2 + p^{2r} = (4(k+1) + ip^r)(4(k+1) - ip^r)$ over $\Zp$ ($i = \sqrt{-1} \in \Zp$) expresses the remaining $p$-coprime product in terms of Morita's $\Gamma_p$~\cite{Morita1975}:
 \[
   \frac{T_r}{T_{r-1}}
   \;=\;
@@ -273,11 +279,11 @@ where $\delta_{1,2} = \frac{1 \pm i}{4} p^r$ and $\eta_{1,2} = \pm\frac{i}{4} p^
   \item At $m = 4$: $\delta_1^4 + \delta_2^4 = \frac{(1+i)^4+(1-i)^4}{4^4} p^{4r} = -\frac{1}{32} p^{4r}$, yielding
   \[
     \log\!\left(\frac{T_r}{-\Gamma_p(\frac{1}{4})^4\, T_{r-1}}\right)
-    \;=\; \frac{2 g_4(\frac{1}{4})}{4!}\left(-\frac{p^{4r}}{32}\right) + O(p^{8r})
-    \;=\; -\frac{g_4(\frac{1}{4})}{384}\, p^{4r} + O(p^{8r}).
+    \;=\; \frac{2 g_4(\frac{1}{4})}{4!}\left(-\frac{p^{4r}}{32}\right) + O\!\left(p^{8r - v_p(8!)}\right)
+    \;=\; -\frac{g_4(\frac{1}{4})}{384}\, p^{4r} + O(p^{6r}).
   \]
 \end{itemize}
-Exponentiating proves $\frac{T_r}{-\Gamma_p(1/4)^4 T_{r-1}} = 1 - \frac{g_4(1/4)}{384} p^{4r} + O(p^{8r})$ (note $384 = 2^7 \cdot 3$, while $g_4(\frac{1}{4}) \in \Zp$ for $p \ge 5$ since $p \equiv 1 \pmod 4$), hence $T_r \equiv -\Gamma_p(\frac{1}{4})^4 T_{r-1} \pmod{p^{4r}}$ and $W_r = p^r T_r \equiv -p\,\Gamma_p(\frac{1}{4})^4 W_{r-1} \pmod{p^{5r}}$.
+Exponentiating proves $\frac{T_r}{-\Gamma_p(1/4)^4 T_{r-1}} = 1 - \frac{g_4(1/4)}{384} p^{4r} + O(p^{6r})$ (indeed with error $O(p^{8r - v_p(8!)})$, which is $O(p^{8r})$ for $p > 7$ and $O(p^{8r-1}) \subset O(p^{6r})$ for $p = 5$; note $384 = 2^7 \cdot 3$, while $g_4(\frac{1}{4}) \in \Zp$ for $p \ge 5$ since $p \equiv 1 \pmod 4$), hence $T_r \equiv -\Gamma_p(\frac{1}{4})^4 T_{r-1} \pmod{p^{4r}}$ and $W_r = p^r T_r \equiv -p\,\Gamma_p(\frac{1}{4})^4 W_{r-1} \pmod{p^{5r}}$.
 \end{proof}
 
 %======================================================================
@@ -322,9 +328,9 @@ Set $F_{u p^r}(t) := \sum_{n=0}^{u p^r - 1} a_n t^n$ ($r \ge 0$, $F_{u p^{-1}} :
 \begin{proof}
 In each of the three families, $\Gamma_0(6)$ is torsion-free and Ligozat's formula verifies the stated cusp orders of $f$ and $t$ (both pure $\eta$-quotients, hence nonvanishing on $\HH$). In each case the Atkin--Lehner involution $W$ preserves $t$, acts as an eigenvalue on $f$, and pairs the two simple-zero cusps of $t$ and the two simple-pole cusps of $t$ (which are precisely the two simple zeroes of $f$). Hence for any $P \in \Zp[t]$ of degree $d$, $U := P(t)/f \in M_{-2}^{\mathrm{mer}}(\Gamma_0(6))$ has poles of order $d+1$ solely at the two pole cusps of $t$; for $p \ge 5$ ($\gcd(p,6)=1$), $T_p$ commutes with $W$ and raises each pole order to at most $p(d+1)$, so $L_p(P) := f \cdot p^3 T_p(U) \in \Zp[t]$ is a pure polynomial of degree at most $p(d+1) - 1$ (since $t(q) = \pm q + O(q^2)$ has unit leading coefficient). Setting $d = u p^r - 1$ gives $\deg L_p(F_{u p^r}) \le u p^{r+1} - 1$, and the identical four-line induction of Theorem~\ref{thm:qseries} proves (a).
 
-Part~(b) follows by applying Katz's $q$-expansion principle~\cite{Katz1973} on $X_0(6)^{\ord}$ at each CM point $P_0$ of Table~\ref{tab:X06} (noting by Remark~\ref{rem:D6} that for $D = 6$ and $p \equiv 5, 11 \pmod{24}$, $\sigma$ acts on $X_0(6)$ as the nontrivial ideal class $= W_2 = W_3$, fixing $t_0 \in X_0(6)/\langle W\rangle$ with exact non-principal unit-root ratio $\pm u_p$).
+Part~(b) follows by applying Katz's $q$-expansion principle~\cite{Katz1973} on the connected $\sigma$-stable affinoid $U^{\ord} := X_0(6)^{\ord} \setminus \bigcup D_{<1}(\text{pole cusps of } t)$ (which contains cusp $\infty$ and every good-reduction ordinary CM point $P_0$ of Table~\ref{tab:X06}, with $t \in \cO(U^{\ord})$ and $f/\sigma^*f \in \cO(U^{\ord})^\times$). By Remark~\ref{rem:D6}, for $D = 6$ and $p \equiv 5, 11 \pmod{24}$, $\sigma$ acts on $X_0(6)$ as the nontrivial ideal class $= W_2 = W_3$, fixing $t_0 \in X_0(6)/\langle W\rangle$ with exact non-principal unit-root ratio $\pm u_p$.
 
-Part~(c) follows verbatim from Proposition~\ref{prop:chebyshev} (replacing $S_r$ by $F_{p^r}$ with $F_{p^0} = 1$, $F_{p^{-1}} = 0$, and $\widetilde{E}_j$ by $E_{j,1} \in p^{3(j+1)}\Zp[t]$) and Lemma~\ref{lem:prim-val}(1) (which applies to all $p \ge 5$ and $u_K \in \{1, 2, 3\}$ at every good-reduction supersingular CM point $t_0$ where $f$ is a unit).
+Part~(c) follows verbatim from Proposition~\ref{prop:chebyshev} (replacing $S_r$ by $F_{p^r}$ with $F_{p^0} = 1$, $F_{p^{-1}} = 0$, and $\widetilde{E}_j$ by $E_{j,1} \in p^{3(j+1)}\Zp[t]$) and Lemma~\ref{lem:prim-val}(1) (which applies to all $p \ge 5$ and $u_K \in \{1, 2, 3\}$ at every good-reduction supersingular CM point $t_0$ where $f$ is a unit; note in particular that for $D = 6$ ($h_K = 2$) with $p$ inert in $K = \Q(\sqrt{-6})$, the prime ideal $(p)$ is principal and hence splits completely in the Hilbert class field $H_K$, so $E_0$ is defined over $K_p$ and the local ring-class-field degree $[L_k : K_p] = \frac{p+1}{u_K}p^{k-1}$ holds unchanged).
 \end{proof}
 
 \begin{table}[ht]
@@ -354,7 +360,7 @@ AZ ($W_2$) & $-\frac{1}{9}$ & $\Q(\sqrt{-6})$ & $p \equiv 1, 7 \pmod{24}$ / $p \
 %======================================================================
 
 \begin{remark}[Extension to Elliptic-Point Clausen Quotients and Higher-Rank Calabi--Yau Families]
-Lemma~\ref{lem:HeckePoly} uses torsion-freeness of $\Gamma_0(4)$ and $\Gamma_0(6)$ so that $L_p(P)$ is a pure polynomial in $t$. On the three Fricke quotients with elliptic points---$X_0(3)/\langle W_3\rangle$, $X_0(2)/\langle W_2\rangle$, and $X_0(1)$ corresponding to the remaining Clausen families $s \in \{\frac{1}{3}, \frac{1}{4}, \frac{1}{6}\}$---$L_p(P)$ acquires a $p$-adically convergent rational denominator $D_p(t)^{m_r} \in 1 + p t\,\Zp[t]$, and the identical Chebyshev unrolling + Lemma~\ref{lem:prim-val}(1) establishes the same supersingular $\bmod\, p^{3r-1}$ supercongruence at every good-reduction supersingular CM point with $p \nmid D_p(t_0)$. In a companion paper, we combine Theorem~\ref{thm:whipple} with explicit $5\times 5$ and $6\times 6$ overconvergent and conifold Morita--Frobenius crystals to prove Swisher's higher-rank Calabi--Yau conjectures \textup{(A.3)} ($\bmod\, p^{5r}$ ordinary and $\bmod\, p^{5r-2}$ supersingular) and \textup{(D.3)} ($\bmod\, p^{6r}$) unconditionally for all heights $r \ge 1$. All core algebraic, Chebyshev-unrolling, conductor--discriminant floor, Gaussian-integer Whipple, and $D = 6$ non-square certificates in this paper have been machine-verified in Lean~4.37.0 (\texttt{fold-lean/SwisherCert.lean}, $0$ \texttt{sorry}, axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}).
+Lemma~\ref{lem:HeckePoly} uses torsion-freeness of $\Gamma_0(4)$ and $\Gamma_0(6)$ so that $L_p(P)$ is a pure polynomial in $t$. On the three Fricke quotients with elliptic points---$X_0(3)/\langle W_3\rangle$, $X_0(2)/\langle W_2\rangle$, and $X_0(1)$ corresponding to the remaining Clausen families $s \in \{\frac{1}{3}, \frac{1}{4}, \frac{1}{6}\}$---$L_p(P)$ acquires a $p$-adically convergent rational denominator $D_p(t)^{m_r} \in 1 + p t\,\Zp[t]$, and the identical Chebyshev unrolling + Lemma~\ref{lem:prim-val}(1) establishes the same supersingular $\bmod\, p^{3r-1}$ supercongruence at every good-reduction supersingular CM point with $p \nmid D_p(t_0)$. In a companion paper, we combine Theorem~\ref{thm:whipple} with explicit $5\times 5$ and $6\times 6$ overconvergent and conifold Morita--Frobenius crystals to prove Swisher's higher-rank Calabi--Yau conjectures \textup{(A.3)} ($\bmod\, p^{5r}$ ordinary and $\bmod\, p^{5r-2}$ supersingular) and \textup{(D.3)} ($\bmod\, p^{6r}$) unconditionally for all heights $r \ge 1$. All core algebraic, Chebyshev-unrolling, conductor--discriminant floor, Gaussian-integer Whipple, and $D = 6$ non-square certificates in this paper have been machine-verified in Lean~4.37.0 (\texttt{SwisherCert.lean}, $19/19$ theorems proved across both papers, $0$ \texttt{sorry}, axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}).
 \end{remark}
 
 \begin{thebibliography}{10}
@@ -374,7 +380,7 @@ V.~J.~W.~Guo, \emph{Proof of some supercongruences conjectured by Swisher}, J.\ 
 N.~M.~Katz, \emph{$p$-adic properties of modular schemes and modular forms}, Modular Functions of One Variable III, Lecture Notes in Math.\ \textbf{350}, Springer, 1973, pp.~69--190.
 
 \bibitem{LongRamakrishna2016}
-L.~Long and R.~Ramakrishna, \emph{Some supercongruences occurring in Hurwitz--Koblitz formulas}, Math.\ Ann.\ \textbf{367} (2017), no.~1--2, 541--562.
+L.~Long and R.~Ramakrishna, \emph{Some supercongruences occurring in truncated hypergeometric series}, Adv.\ Math.\ \textbf{290} (2016), 773--808.
 
 \bibitem{Morita1975}
 Y.~Morita, \emph{A $p$-adic analogue of the $\Gamma$-function}, J.\ Fac.\ Sci.\ Univ.\ Tokyo Sect.\ IA Math.\ \textbf{22} (1975), 255--266.

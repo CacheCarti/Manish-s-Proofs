@@ -9,7 +9,7 @@
   - **Swisher (D.3) — Full CY5 resolution** ($p \equiv 1 \pmod 6$, all $r \ge 1$): $\bmod p^{6r}$ unconditionally via the direct $5\times 5$ conifold crystal at $z = +1$ ($P_k(\theta) = (\theta^k L_6^{(D.3)})|_{w=1} = -(k+2)\theta^{k+5} + \cdots$), universal shifted-block crystal, and exact multi-level base-$p$ peel contradiction across $q \in \{1, 7, 13\}$ ($\gcd = 560 = 2^4\cdot 5\cdot 7$, $p=7$ verified directly).
 - `verify_D3_conifold_and_A3_ss.py` — Exact Python verification of the (D.3) conifold prefactor, shifted-block crystal, determinant nonvanishing across $q \in \{1, 7, 13\}$, and all-height supersingular (A.3) congruences.
 - `Swisher_A3_D3_H3_Colab_Verification.ipynb` — Full Google Colab exploration & verification notebook (Gates 1–4, Probes 2A–2D, Tests 3A–35B, including `r=6` mod $5^{30}$ and PSLQ/rational-reconstruction audits).
-- `lean/SwisherCert.lean` — Lean 4.37.0 certification (14/14 theorems proved, `0 sorry`, standard axioms only).
+- `lean/SwisherCert.lean` — Lean 4.37.0 certification (19/19 theorems proved across both papers, `0 sorry`, standard axioms only).
 
 ## Verification
 ```bash

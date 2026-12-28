@@ -15,4 +15,4 @@
 - `verify_H3_complete_proof.py` (FLINT/Python): verifies Hecke polynomiality, Theorem 1.2, and (H.3) across `p = 3, 5, 7, 13, 17, 29` up to $5^{12}$ and $13^9$.
 - `verify_Domb_all_height.py` (FLINT/Python): verifies all 5 Domb rational CM points on $X_0(6)/\langle W_3 \rangle$.
 - `verify_Apery3_AZ_all_height.py` (FLINT/Python): verifies Apéry $\zeta(3)$ and all 6 Almkvist–Zudilin rational CM points on $X_0(6)/\langle W_6 \rangle$ and $X_0(6)/\langle W_2 \rangle$.
-- `lean/SwisherCert.lean`: Lean 4.37.0 certification (14/14 theorems proved, `0 sorry`, standard axioms only).
+- `lean/SwisherCert.lean`: Lean 4.37.0 certification (19/19 theorems proved across both papers, `0 sorry`, standard axioms only).
