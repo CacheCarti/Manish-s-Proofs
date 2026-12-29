@@ -18,6 +18,6 @@ Settles the all-height **Roberts–Rodriguez Villegas supercongruence conjecture
 ## Files
 
 - `Paper3_14CY3_RobertsRV_Conifold_Crystals.tex` — Complete referee-hardened manuscript.
-- `lean/CY3ConifoldCert.lean` — Lean 4.37.0 certification (`11/11` theorems proved, `0 sorry`, strictly `[propext, Classical.choice, Quot.sound]`, including exact Pochhammer rational certification of all 6 families at $p = 3$, $r = 1, 2$).
+- `lean/CY3ConifoldCert.lean` — Lean 4.37.0 certification (`12/12` theorems proved, `0 sorry`, strictly `[propext, Classical.choice, Quot.sound]`, including full symbolic certification of the Lagrange differential identity $u L_4(v) - L_4(u)v = \theta(\mathbf{u}(z)^T J(z)\mathbf{v}(z))$ and exact Pochhammer rational certification of all 6 families at $p = 3$, $r = 1, 2$).
 - `verify_14_CY3_conifolds.py` — Exact $p$-adic verification suite (32/32 crystal & all-height audits passing across all 14 CY3s at $p \in \{3, 5, 7\}$, including 3 non-ordinary prime witnesses `#5, #6 (a_5 = 0), #8` at $p = 5$).
 - `fold-toolkit/` — Pure Python 3.11 stdlib FOLD Engines 12–15 (`fold_dual.py`, `fold_conifold.py`, `fold_peel.py`, `fold_cert.py`).

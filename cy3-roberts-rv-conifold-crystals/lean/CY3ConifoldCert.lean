@@ -48,6 +48,57 @@ theorem cy3_J1_exact_from_self_dual_Q (s3 s4 : Int) :
   simp [J1_entry]
   omega
 
+/-- Full symbolic certification of the Lagrange differential identity (eq. 3.5) and
+    skew-symmetry `J(z) + J(z)^T = 0` for arbitrary `(z, s3, s4)` and arbitrary
+    Euler jet variables `u_k = θ^k u`, `v_k = θ^k v` (`0 ≤ k ≤ 4`):
+    `u_0 * L_4(v) - L_4(u) * v_0 = θ(u^T J(z) v)` where `θ(z) = z`, `θ(u_k) = u_{k+1}`, `θ(v_k) = v_{k+1}`! -/
+def Jz_entry (z s3 s4 : Int) (a c : Nat) : Int :=
+  let s2 : Int := 1 + s3
+  let Q : Nat → Int
+    | 0 => s4 | 1 => s3 | 2 => s2 | 3 => 2 | 4 => 1 | _ => 0
+  let binom : Nat → Nat → Int
+    | 0, 0 => 1
+    | 1, 0 => 1 | 1, 1 => 1
+    | 2, 0 => 1 | 2, 1 => 2 | 2, 2 => 1
+    | 3, 0 => 1 | 3, 1 => 3 | 3, 2 => 3 | 3, 3 => 1
+    | _, _ => 0
+  let t4 : Int := if a + c == 3 then (if a % 2 == 0 then 1 else -1) else 0
+  let sub_k (k : Nat) : Int :=
+    if c < k then
+      let j := k - 1 - c
+      if a ≤ j then Q k * (if j % 2 == 0 then 1 else -1) * binom j a else 0
+    else 0
+  t4 - z * (sub_k 1 + sub_k 2 + sub_k 3 + sub_k 4)
+
+theorem cy3_lagrange_differential_identity
+    (z s3 s4 u0 u1 u2 u3 u4 v0 v1 v2 v3 v4 : Int) :
+    let s2 : Int := 1 + s3
+    let L4u := u4 - z * (u4 + 2 * u3 + s2 * u2 + s3 * u1 + s4 * u0)
+    let L4v := v4 - z * (v4 + 2 * v3 + s2 * v2 + s3 * v1 + s4 * v0)
+    let u : Nat → Int | 0 => u0 | 1 => u1 | 2 => u2 | 3 => u3 | _ => u4
+    let v : Nat → Int | 0 => v0 | 1 => v1 | 2 => v2 | 3 => v3 | _ => v4
+    -- θ(J(z)_{a,c}) = J(z)_{a,c} - J(0)_{a,c} (since θ(z) = z and θ(const) = 0)
+    let dJ (a c : Nat) : Int := Jz_entry z s3 s4 a c - Jz_entry 0 s3 s4 a c
+    let theta_term (a c : Nat) : Int :=
+      dJ a c * u a * v c + Jz_entry z s3 s4 a c * (u (a + 1) * v c + u a * v (c + 1))
+    let theta_B : Int :=
+      (theta_term 0 0 + theta_term 0 1 + theta_term 0 2 + theta_term 0 3) +
+      (theta_term 1 0 + theta_term 1 1 + theta_term 1 2 + theta_term 1 3) +
+      (theta_term 2 0 + theta_term 2 1 + theta_term 2 2 + theta_term 2 3) +
+      (theta_term 3 0 + theta_term 3 1 + theta_term 3 2 + theta_term 3 3)
+    (u0 * L4v - L4u * v0 = theta_B) ∧
+    (Jz_entry z s3 s4 0 1 + Jz_entry z s3 s4 1 0 = 0) ∧
+    (Jz_entry z s3 s4 0 2 + Jz_entry z s3 s4 2 0 = 0) ∧
+    (Jz_entry z s3 s4 0 3 + Jz_entry z s3 s4 3 0 = 0) ∧
+    (Jz_entry z s3 s4 1 2 + Jz_entry z s3 s4 2 1 = 0) ∧
+    (Jz_entry z s3 s4 1 3 + Jz_entry z s3 s4 3 1 = 0) ∧
+    (Jz_entry z s3 s4 2 3 + Jz_entry z s3 s4 3 2 = 0) ∧
+    (Jz_entry z s3 s4 0 0 = 0 ∧ Jz_entry z s3 s4 1 1 = 0 ∧
+     Jz_entry z s3 s4 2 2 = 0 ∧ Jz_entry z s3 s4 3 3 = 0) := by
+  simp only [Jz_entry]
+  refine ⟨by grind, by grind, by grind, by grind, by grind, by grind, by grind,
+          ⟨by grind, by grind, by grind, by grind⟩⟩
+
 /-- Theorem 3.2: Universal symplectic kernel & 2x2 quotient determinant identity.
     Over any commutative ring (stated over `Int` after clearing denominators by `D`):
     Let `J3 = [[0, -s3, -D], [s3, 0, 0], [D, 0, 0]]` and `v_van = (0, D, -s3)`.
@@ -284,6 +335,7 @@ theorem cy3_p3_six_families_r1_r2_exact :
 /-! ## Axiom Footprint Verification -/
 
 #print axioms cy3_J1_exact_from_self_dual_Q
+#print axioms cy3_lagrange_differential_identity
 #print axioms cy3_J1_universal_kernel_and_symplectic_det
 #print axioms cy3_row0_annihilation_exact
 #print axioms cy3_three_term_error_decomposition

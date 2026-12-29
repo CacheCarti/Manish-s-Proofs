@@ -42,7 +42,7 @@ F_r(\boldsymbol{\alpha}, 1^4 \mid 1) - a_p(f_N) F_{r-1}(\boldsymbol{\alpha}, 1^4
 \]
 with $\kappa_p(r) = 4r - 2$ for all $p \ge 5$ (upgraded to $4r - 1$ whenever $p \nmid (\theta^2 F_1(1) + s_3 \theta F_1(1))$), and $\kappa_3(2) = 6$, $\kappa_3(r) = 4r - 3$ for $r \ge 3$ at $p = 3$. Whenever $p \nmid m a_p$, this yields $F_r(\boldsymbol{\alpha}, 1^4 \mid 1) / F_{r-1}(\boldsymbol{\alpha}, 1^4 \mid 1) \equiv \gamma_p \pmod{p^{3r}}$ for all $r \ge 1$, where $\gamma_p \in \Zp^\times$ is the unit root of $T^2 - a_p(f_N) T + p^3 = 0$.
 
-Our proof introduces four self-contained $p$-adic mechanisms: (i) an elementary Morita quotient integrality lemma proving $f_\alpha(x) := \Gamma_p(\alpha+x)/(\Gamma_p(\alpha)\Gamma_p(1+x)) \in \Zp[[x]]$ with $f_\alpha(x) \equiv \prod_{k=1}^r (1 - x/k)^{-1} \pmod{(p, x^{p-1})}$; (ii) a universal $\PP^1$-residue block-difference theorem proving $v_p([m^{n-1}] S_i(m)) \ge n$ for every integer $n \ge 2$, every prime $p \ge n+1$, and arbitrary $(\alpha_1, \dots, \alpha_n) \in \Zp^n$; (iii) a pole-free $3 \times 3$ direct conifold Morita--Frobenius crystal $\cF_{\mathrm{con}}(1) \in M_3(\Zp)$ built via $P_k(\theta) := (\theta^k L_4)|_{w=1}$ without $(1-z)^{-1}$ poles; and (iv) an exact symplectic Lagrange bilinear concomitant $J(1)$ whose $1$-dimensional kernel $\QQ\cdot(0, 1, -s_3)^T$ forces $\det(\overline{\cF}) = p^3$ and Row-$0$ modular annihilation $e_0^T(\cF_{\mathrm{con}}(1)^2 - a_p \cF_{\mathrm{con}}(1) + p^3 I) = 0$ purely algebraically. All core algebraic, convergence, and exact $p = 3$ certificates are machine-verified in Lean~4.37.0 (\texttt{CY3ConifoldCert.lean}, $11/11$ theorems, $0$ \texttt{sorry}).
+Our proof introduces four self-contained $p$-adic mechanisms: (i) an elementary Morita quotient integrality lemma proving $f_\alpha(x) := -\Gamma_p(\alpha+x)/(\Gamma_p(\alpha)\Gamma_p(1+x)) \in \Zp[[x]]$ with $f_\alpha(x) \equiv \prod_{k=1}^r (1 - x/k)^{-1} \pmod{(p, x^{p-1})}$; (ii) a universal $\PP^1$-residue block-difference theorem proving $v_p([m^{n-1}] S_i(m)) \ge n$ for every integer $n \ge 2$, every prime $p \ge n+1$, and arbitrary $(\alpha_1, \dots, \alpha_n) \in \Zp^n$; (iii) a pole-free $3 \times 3$ direct conifold Morita--Frobenius crystal $\cF_{\mathrm{con}}(1) \in M_3(\Zp)$ built via $P_k(\theta) := (\theta^k L_4)|_{z=1}$ without $(1-z)^{-1}$ poles, linked directly to the overconvergent Frobenius $\cF(z) \in M_4(R^\dagger)$ via an $\varepsilon$-perturbation operator identity; and (iv) an exact symplectic Lagrange bilinear concomitant $J(1)$ whose $1$-dimensional kernel $\QQ\cdot(0, 1, -s_3)^T$ forces $\det(\overline{\cF}) = p^3$ and Row-$0$ modular annihilation $e_0^T(\cF_{\mathrm{con}}(1)^2 - a_p \cF_{\mathrm{con}}(1) + p^3 I) = 0$ purely algebraically. All core algebraic, Lagrange-identity, convergence, and exact $p = 3$ certificates are machine-verified in Lean~4.37.0 (\texttt{CY3ConifoldCert.lean}, $12/12$ theorems, $0$ \texttt{sorry}).
 \end{abstract}
 
 \maketitle
@@ -116,24 +116,28 @@ F_r(\boldsymbol{\alpha}, 1^4 \mid 1) \equiv \gamma_p\, F_{r-1}(\boldsymbol{\alph
 We begin with two completely elementary $p$-adic lemmas that hold for arbitrary parameter tuples $(\alpha_1, \dots, \alpha_n) \in \Zp^n$ and require no Calabi--Yau or modularity input. Recall Morita's $p$-adic Gamma function $\Gamma_p : \Zp \to \Zp^\times$~\cite{Morita1975}, defined on positive integers by $\Gamma_p(n) = (-1)^n \prod_{1 \le k < n,\, p \nmid k} k$ and satisfying $\Gamma_p(y + 1) = -y\,\Gamma_p(y)$ when $p \nmid y$ and $\Gamma_p(y + 1) = -\Gamma_p(y)$ when $p \mid y$.
 
 \begin{lemma}[Universal Morita Quotient Integrality]\label{lem:morita-quot}
-Let $p \ge 3$ be an odd prime and let $\alpha \in \Zp$, with unique digit decomposition $\alpha = -r + p\alpha'$ ($r \in \{0, 1, \dots, p - 1\}$, $\alpha' \in \Zp$). Then the $p$-adic Gamma quotient
+Let $p \ge 3$ be an odd prime and let $\alpha \in \Zp$, with unique digit decomposition $\alpha = -r + p\alpha'$ ($r \in \{0, 1, \dots, p - 1\}$, $\alpha' \in \Zp$). Then the normalized $p$-adic Gamma quotient
 \[
-f_\alpha(x) := \frac{\Gamma_p(\alpha + x)}{\Gamma_p(\alpha)\,\Gamma_p(1 + x)} \qquad (x \in p\Zp)
+f_\alpha(x) := -\frac{\Gamma_p(\alpha + x)}{\Gamma_p(\alpha)\,\Gamma_p(1 + x)} = \frac{\Gamma_p(\alpha + x)}{\Gamma_p(\alpha)\,\Gamma_p(x)} \qquad (x \in p\Zp)
 \]
-is given by a formal power series $f_\alpha(x) = \sum_{d=0}^\infty b_d x^d \in \Zp[[x]]$ with $p$-adic integer coefficients (in particular, $f_\alpha(p m) = \sum_{d=0}^\infty (b_d p^d) m^d$ has $v_p([m^d] f_\alpha(pm)) \ge d$ for all $d \ge 0$). Moreover,
+satisfies $f_\alpha(0) = 1$ and is given by a formal power series $f_\alpha(x) = \sum_{d=0}^\infty b_d x^d \in \Zp[[x]]$ with $p$-adic integer coefficients (in particular, $f_\alpha(p m) = \sum_{d=0}^\infty (b_d p^d) m^d$ has $v_p([m^d] f_\alpha(pm)) \ge d$ for all $d \ge 0$). Moreover,
 \begin{equation}\label{eq:f-mod-p}
 f_\alpha(x) \equiv f_{-r}(x) = \prod_{k=1}^r \left(1 - \frac{x}{k}\right)^{-1} \pmod{\bigl(p\,\Zp[[x]],\; x^{p-1}\Zp[[x]]\bigr)}.
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-For each integer $M \ge 0$ and every $x \in p\Zp$, we have $p \mid (k + x) \iff p \mid k$; iterating Morita's functional equation $M$ times yields the exact polynomial identity
+Since $\Gamma_p(1) = -1$ and $\Gamma_p(1 + x) = -\Gamma_p(x)$ for $x \in p\Zp$, the two expressions for $f_\alpha(x)$ agree and give $f_\alpha(0) = 1$. For each integer $M \ge 0$ and every $x \in p\Zp$, we have $p \mid (k + x) \iff p \mid k$; iterating Morita's functional equation $M$ times from $P_0(x) = -\Gamma_p(1 + x)/(\Gamma_p(1)\Gamma_p(1 + x)) = 1$ yields the exact polynomial identity
 \begin{equation}\label{eq:PN-poly}
-P_M(x) := \frac{\Gamma_p(1 + M + x)}{\Gamma_p(1 + M)\,\Gamma_p(1 + x)} = \prod_{\substack{1 \le k \le M \\ p \nmid k}} \left(1 + \frac{x}{k}\right) \in \Zp[x].
+P_M(x) := -\frac{\Gamma_p(1 + M + x)}{\Gamma_p(1 + M)\,\Gamma_p(1 + x)} = \prod_{\substack{1 \le k \le M \\ p \nmid k}} \left(1 + \frac{x}{k}\right) \in \Zp[x].
 \end{equation}
-Choose integers $M_N \in \{0, 1, \dots, p^N - 1\}$ such that $M_N \equiv \alpha - 1 \pmod{p^N}$ for all $N \ge 1$, so $M_{N+1} = M_N + c_N p^N$ with $0 \le c_N < p$. Then $Q_N(x) := P_{M_{N+1}}(x) / P_{M_N}(x) \in \Zp[x]$ is a product of $c_N$ complete $p^N$-blocks $B_a(x) := \prod_{1 \le u \le p^N,\, p \nmid (a + u)} (1 + x/(a + u))$. For every fixed integer $m \ge 1$, the power sum $S_m(a; N) := \sum_{1 \le u \le p^N,\, p \nmid (a + u)} (a + u)^{-m}$ satisfies $S_m(a; N) \equiv \sum_{v \in (\ZZ/p^N\ZZ)^\times} v^m \pmod{p^N}$. Since $p \ge 3$, $(\ZZ/p^N\ZZ)^\times$ is cyclic of order $p^{N-1}(p - 1)$: if $(p - 1) \nmid m$ then $S_m \equiv 0 \pmod{p^N}$, while if $(p - 1) \mid m$ then $v^m \equiv 1 \pmod p$ for all $v$ and $S_m \equiv p^{N-1}(p - 1) \equiv 0 \pmod{p^{N-1}}$. Writing $B_a(x) = \exp\bigl(\sum_{m \ge 1} \frac{(-1)^{m-1}}{m} S_m(a; N) x^m\bigr)$, every fixed degree $d \ge 1$ satisfies $v_p([x^d](Q_N(x) - 1)) \ge N - 1 - v_p(d!) \to \infty$ as $N \to \infty$. Hence $\{P_{M_N}(x)\}_{N \ge 1} \subset \Zp[x]$ converges coefficient-by-coefficient to a series $f_\alpha(x) \in \Zp[[x]]$; for every $x \in p\Zp$, continuity of $\Gamma_p$ gives $f_\alpha(x) = \lim_{N \to \infty} P_{M_N}(x) = \Gamma_p(\alpha + x)/(\Gamma_p(\alpha)\Gamma_p(1 + x))$.
+Choose integers $M_N \in \{0, 1, \dots, p^N - 1\}$ such that $M_N \equiv \alpha - 1 \pmod{p^N}$ for all $N \ge 1$, so $M_{N+1} = M_N + c_N p^N$ with $0 \le c_N < p$. Then $Q_N(x) := P_{M_{N+1}}(x) / P_{M_N}(x) \in \Zp[x]$ is a product of $c_N$ complete $p^N$-blocks $B_a(x) := \prod_{1 \le u \le p^N,\, p \nmid (a + u)} (1 + x/(a + u))$. For every fixed integer $m \ge 1$, the power sum $S_m(a; N) := \sum_{1 \le u \le p^N,\, p \nmid (a + u)} (a + u)^{-m}$ satisfies $S_m(a; N) \equiv \sum_{v \in (\ZZ/p^N\ZZ)^\times} v^m \pmod{p^N}$. Since $p \ge 3$, $(\ZZ/p^N\ZZ)^\times$ is cyclic of order $p^{N-1}(p - 1)$: if $(p - 1) \nmid m$ then $S_m \equiv 0 \pmod{p^N}$, while if $(p - 1) \mid m$ then $v^m \equiv 1 \pmod p$ for all $v$ and $S_m \equiv p^{N-1}(p - 1) \equiv 0 \pmod{p^{N-1}}$. Fix any degree $d \ge 1$ and set $L_d := \lfloor \log_p d \rfloor$, so $v_p(m_j) \le L_d$ for all $1 \le m_j \le d$. Expanding $B_a(x) = \exp\bigl(\sum_{m \ge 1} \frac{(-1)^{m-1}}{m} S_m(a; N) x^m\bigr)$, for every $N \ge 1 + L_d$ and every partition $m_1 + \dots + m_k = d$ ($k \ge 1$) we have
+\[
+v_p\!\left(\frac{1}{k!}\prod_{j=1}^k \frac{S_{m_j}(a; N)}{m_j}\right) \ge k(N - 1 - L_d) - v_p(k!) \ge (N - 1 - L_d) - v_p(d!) \longrightarrow +\infty \quad (N \to \infty).
+\]
+Hence $v_p([x^d](Q_N(x) - 1)) \to \infty$ as $N \to \infty$, so $\{P_{M_N}(x)\}_{N \ge 1} \subset \Zp[x]$ converges coefficient-by-coefficient to a series $f_\alpha(x) \in \Zp[[x]]$; for every $x \in p\Zp$, continuity of $\Gamma_p$ gives $f_\alpha(x) = \lim_{N \to \infty} P_{M_N}(x) = -\Gamma_p(\alpha + x)/(\Gamma_p(\alpha)\Gamma_p(1 + x))$.
 
-For~\eqref{eq:f-mod-p}, note that $M_1 = p - 1 - r$ if $r \le p - 1$ (with $M_1 = p - 1$ when $r = 0$). Modulo $p$, every complete $p$-block satisfies $\prod_{u=1}^{p-1}(1 + u x) \equiv 1 - x^{p-1} \pmod p$, so $Q_N(x) \equiv (1 - x^{p-1})^{c_N p^{N-1}} \equiv 1 \pmod{(p, x^{p-1})}$ for all $N \ge 1$. Thus $f_\alpha(x) \equiv P_{M_1}(x) \pmod{(p, x^{p-1})}$. Since $\prod_{k=1}^{p-1}(1 + x/k) \equiv 1 - x^{p-1} \equiv 1 \pmod{(p, x^{p-1})}$ and $\prod_{k=p-r}^{p-1}(1 + x/k) \equiv \prod_{u=1}^r (1 - x/u) \pmod p$, dividing gives $P_{M_1}(x) \equiv \prod_{u=1}^r (1 - x/u)^{-1} = f_{-r}(x) \pmod{(p, x^{p-1})}$, where the last equality follows from iterating $\Gamma_p(1 + x) = -\Gamma_p(x)$ and $\Gamma_p(x - u + 1) = -(x - u)\Gamma_p(x - u)$ for $1 \le u \le r$.
+For~\eqref{eq:f-mod-p}, note that $M_1 = p - 1 - r$ if $1 \le r \le p - 1$ (and $M_1 = p - 1$ when $r = 0$). Modulo $p$, every complete $p$-block satisfies $\prod_{u=1}^{p-1}(1 + u x) \equiv 1 - x^{p-1} \pmod p$, so $Q_N(x) \equiv (1 - x^{p-1})^{c_N p^{N-1}} \equiv 1 \pmod{(p, x^{p-1})}$ for all $N \ge 1$. Thus $f_\alpha(x) \equiv P_{M_1}(x) \pmod{(p, x^{p-1})}$. Since $\prod_{k=1}^{p-1}(1 + x/k) \equiv 1 - x^{p-1} \equiv 1 \pmod{(p, x^{p-1})}$ and $\prod_{k=p-r}^{p-1}(1 + x/k) \equiv \prod_{u=1}^r (1 - x/u) \pmod p$, dividing gives $P_{M_1}(x) \equiv \prod_{u=1}^r (1 - x/u)^{-1} = f_{-r}(x) \pmod{(p, x^{p-1})}$, where the last equality follows from iterating $\Gamma_p(1 + x) = -\Gamma_p(x)$ and $\Gamma_p(x - u + 1) = -(x - u)\Gamma_p(x - u)$ for $1 \le u \le r$ (with $\Gamma_p(0) = 1$).
 \end{proof}
 
 Now let $n \ge 2$ and let $\boldsymbol{\alpha} = (\alpha_1, \dots, \alpha_n) \in \Zp^n$ with digit decompositions $\alpha_s = -r_s + p\alpha'_s$ ($0 \le r_s \le p - 1$, $\alpha'_s \in \Zp$). For each integer $m \ge 0$ and $0 \le j \le p - 1$, define the $p$-block ratio
@@ -224,11 +228,48 @@ By the hypergeometric recurrence $(k + 1)^4 c_{k+1} = Q(k) c_k$, the truncated p
 \[
 L_4 F_{r-1}(z) = -p^{4(r-1)} c_{p^{r-1}}\, z^{p^{r-1}}, \qquad \text{so} \qquad (\theta^k L_4 F_{r-1})(1) = -p^{(4 + k)(r - 1)} c_{p^{r-1}}.
 \]
-Since $c_{p^{r-1}} \in \Zp^\times$ (each $(\alpha_s)_{p^{r-1}}$ and $(p^{r-1})!$ share the exact same $p$-valuation $\frac{p^{r-1} - 1}{p - 1}$, and $c_1 = s_4 \in \Zp^\times$), every $(d, k)$-term in $\mathbf{e}_r$ has valuation at least
+Since $c_0 = 1 \in \Zp$ and $c_{pm+j} = c_m \prod_{s=1}^4 g_s(m; j)$ with $g_s(m; j) \in \Zp$ by~\eqref{eq:gs-exact} and Lemma~\ref{lem:morita-quot}, induction on $k$ shows $c_k \in \Zp$ for all $k \ge 0$; in particular $c_{p^{r-1}} \in \Zp$ (so $v_p(c_{p^{r-1}}) \ge 0$). Hence every $(d, k)$-term in $\mathbf{e}_r$ has valuation at least
 \[
 v_p(c_{i, d}) - v_p((d - 1)!) + (4 + k)(r - 1) \ge \bigl(v_p(c_{i, d}) - v_p((d - 1)!)\bigr) + 4(r - 1).
 \]
 For $p \ge 5$, Theorem~\ref{thm:P1-res} gives $v_p(c_{i, 3}) \ge 4$ (with $v_p(2!) = 0$), while $d - v_p((d-1)!) \ge 4$ for all $d \ge 4$, so $v_p(\mathbf{e}_r) \ge 4 + 4(r - 1) = 4r$. For $p = 3$, $v_3(c_{i, 3}) - v_3(2!) \ge 3$ and $d - v_3((d-1)!) \ge 3$ for all $d \ge 4$, so $v_3(\mathbf{e}_r) \ge 3 + 4(r - 1) = 4r - 1$.
+\end{proof}
+
+\subsection{Overconvergent $\varepsilon$-Perturbation Identity and Conifold Limit}
+
+To link the elementary matrix $\cF_{\mathrm{con}}(1)$ rigorously to the overconvergent Frobenius structure of $L_4$, let $R^\dagger := \Zp\langle z, (1 - z)^{-1}\rangle^\dagger$ be the Monsky--Washnitzer dagger algebra, and set
+\[
+S_i(m; z) := \sum_{j=0}^{p-1} (pm + j)^i \left(\prod_{s=1}^4 g_s(m; j)\right) z^j = \sum_{d=0}^\infty c_{i, d}(z)\, m^d \qquad (0 \le i \le 3),
+\]
+where $c_{i, d}(z) \in p^d \Zp[z]$ has degree $\le p - 1$ in $z$ and satisfies $c_{i, d}(1) = c_{i, d}$ (by Lemma~\ref{lem:morita-quot} and~\eqref{eq:gs-exact}).
+
+\begin{proposition}[Overconvergent Operator Identity and Conifold Limit]\label{prop:eps-bridge}
+Let $p \ge 3$ be an odd prime with $p \nmid m$, let $U(z) = H(z)\exp(N\log z)$ ($N_{i, j} = \delta_{j, i+1}$) be the Frobenius fundamental solution matrix of $L_4$ at the MUM point $z = 0$, and set
+\[
+F_0 := D\,\Phi_p(p N) = \Phi_p(N)\, D, \qquad D := \mathrm{diag}(1, p, p^2, p^3), \qquad \Phi_p(u) := \prod_{s=1}^4 f_{\alpha_s}(u).
+\]
+Then:
+\begin{enumerate}
+\item Reducing $\theta_w^d \equiv \sum_{j=0}^3 \widetilde{C}_{d, j}(w)\,\theta_w^j \pmod{L_4(w)}$ yields $\widetilde{C}_{d, j}(w) \in (1 - w)^{-\max(0, d-3)}\Zp[w]$, and the matrix $\cF(z)_{i, j} := \sum_{d=0}^\infty c_{i, d}(z)\,\widetilde{C}_{d, j}(z^p)$ converges uniformly on $\{|z|_p \le 1,\, |1 - z|_p \ge r_0\}$ for every $r_0 > p^{-1/p}$, hence defines an overconvergent Frobenius matrix $\cF(z) \in M_4(R^\dagger)$ satisfying $\cF(z) U(z^p) = U(z) F_0$.
+\item For every local solution $u \in \cH_1(L_4) = \ker(N_{\mathrm{con}})$ holomorphic at $z = 1$, the $3$-jet vector $\cF(z)\mathbf{u}(z^p)$ extends holomorphically across $z = 1$ with limit $2$-jet
+\begin{equation}\label{eq:conifold-limit}
+\lim_{z \to 1} \bigl(\cF(z)\mathbf{u}(z^p)\bigr)_i = \sum_{j=0}^2 \cF_{\mathrm{con}}(1)_{i, j}\, (\theta^j u)(1) \qquad (0 \le i \le 2).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Consider the deformed Frobenius series $y(z; \varepsilon) := \sum_{m=0}^\infty c_m(\varepsilon)\, z^{m + \varepsilon}$ in $\Qp[\varepsilon]/(\varepsilon^4)$ with $c_m(\varepsilon) := \prod_{s=1}^4 (\alpha_s + \varepsilon)_m / (1 + \varepsilon)_m$, so that $(\theta_z^i y(z; \varepsilon))_{0 \le i \le 3} = U(z)(1, \varepsilon, \varepsilon^2, \varepsilon^3)^T \pmod{\varepsilon^4}$. Extracting the $p$-divisible indices $k = r_s + pv$ in $(\alpha_s + p\varepsilon)_{pm+j}$ and $t = pv$ ($1 \le v \le m$) in $(1 + p\varepsilon)_{pm+j}$ cancels $(\alpha'_s + \varepsilon)_m$ and $(1 + \varepsilon)_m$ identically, while the remaining $p$-coprime Morita $\Gamma_p$-quotient yields
+\[
+\frac{(\alpha_s + p\varepsilon)_{pm+j} / (1 + p\varepsilon)_{pm+j}}{(\alpha'_s + \varepsilon)_m / (1 + \varepsilon)_m} = \frac{g_s(m + \varepsilon; j)}{f_{\alpha_s}(p\varepsilon)}.
+\]
+Multiplying over $s = 1, \dots, 4$ (using $\{\alpha'_s\} = \{\alpha_s\}$), multiplying by $(p(m+\varepsilon) + j)^i z^{p(m+\varepsilon) + j}$, and summing over $m \ge 0$ and $0 \le j < p$ gives the exact identity
+\[
+\Phi_p(p\varepsilon)\,\theta_z^i y(z; p\varepsilon) = \sum_{m=0}^\infty c_m(\varepsilon)\, S_i(m + \varepsilon; z)\, (z^p)^{m + \varepsilon} = \sum_{d=0}^\infty c_{i, d}(z)\, \bigl(\theta_w^d y(w; \varepsilon)\bigr)\Big|_{w = z^p} \pmod{\varepsilon^4}.
+\]
+Because $[\varepsilon^m](\Phi_p(p\varepsilon)\theta_z^i y(z; p\varepsilon)) = p^m \sum_{k=0}^m \phi_k \theta^i u_{m-k}(z) = (U(z) D\Phi_p(pN))_{i, m}$ (with $D\Phi_p(pN) = \Phi_p(N)D$ since $D^{-1} N D = pN$), reducing $\theta_w^d \bmod L_4(w)$ gives $\widetilde{\cF}(z) U(z^p) = U(z) F_0$ on $|z|_p < 1$, where $\widetilde{\cF}(z)_{i, j} := \sum_{d=0}^\infty c_{i, d}(z)\widetilde{C}_{d, j}(z^p)$. Since $L_4(w) = (1 - w)\theta_w^4 - w(2\theta_w^3 + \dots)$ and $\theta_w((1-w)^{-k}\Zp[w]) \subset (1-w)^{-(k+1)}\Zp[w]$, induction on $d \ge 4$ gives $\widetilde{C}_{d, j}(w) \in (1 - w)^{-(d-3)}\Zp[w]$. For any $z$ with $|z|_p \le 1$ and $|1 - z|_p \ge r_0 > p^{-1/p}$, writing $z = 1 - s$ gives $|s^p|_p \ge r_0^p > p^{-1}$ while $|\binom{p}{k} s^k|_p \le p^{-1}$ ($1 \le k < p$), so $|1 - z^p|_p = |s|_p^p \ge r_0^p > p^{-1}$. Hence $|c_{i, d}(z)\widetilde{C}_{d, j}(z^p)|_p \le r_0^{3p}(p r_0^p)^{-d} \to 0$ uniformly, proving $\cF(z) = \widetilde{\cF}(z) \in M_4(R^\dagger)$.
+
+(2) Since $L_4$ carries the overconvergent Frobenius structure $\cF(z) \in M_4(R^\dagger)$ and its local exponents $\{0, 1, 1, 2\}$ at $z = 1$ are rational integers, Christol's transfer theorem~\cite[Thm.~17.2.1]{Kedlaya2010} implies that every $u \in \cH_1(L_4)$ converges on the full open disc $|1 - w|_p < 1$. Fix $\rho := p^{-1/(2p)} \in (p^{-1/p}, 1)$ and $r_1 := p^{-1/4} \in (p^{-1/2}, 1)$. For $|1 - z|_p \le \rho$, we have $|1 - z^p|_p \le p^{-1/2} < r_1$, so Cauchy's bound on $|1 - w|_p \le r_1$ (where $\theta_w = -(1-s)\frac{d}{ds}$ satisfies $\|\theta_w f\|_{r_1} \le r_1^{-1}\|f\|_{r_1}$) gives $|(\theta_w^d u)(z^p)|_p \le r_1^{-d}\|u\|_{r_1}$. Multiplying by $|c_{i, d}(z)|_p \le p^{-d}$ yields $|c_{i, d}(z)(\theta_w^d u)(z^p)|_p \le (p^{-3/4})^d \|u\|_{r_1} \to 0$, so $T_i(z) u(z^p) := \sum_{d=0}^\infty c_{i, d}(z)(\theta_w^d u)(z^p)$ converges uniformly on the entire closed disc $|1 - z|_p \le \rho$. On the overlap annulus $p^{-1/p} < |1 - z|_p \le \rho$, $L_4(w) u(w) = 0$ implies $(\cF(z)\mathbf{u}(z^p))_i = T_i(z) u(z^p)$. Letting $z \to 1$ along this uniformly convergent series gives $\lim_{z \to 1} (\cF(z)\mathbf{u}(z^p))_i = \sum_{d=0}^\infty c_{i, d} (\theta^d u)(1)$; since $P_k(\theta) u(1) = (\theta^k L_4 u)(1) = 0$ for all $k \ge 0$, substituting~\eqref{eq:Cd-red} and using Theorem~\ref{thm:conifold-crystal} yields~\eqref{eq:conifold-limit}.
 \end{proof}
 
 \subsection{Symplectic Lagrange Bilinear Concomitant}
@@ -245,7 +286,7 @@ Explicitly, expanding $u\theta^4 v - (\theta^4 u)v$ and $(zu)Q(\theta)v - (Q(-\t
 \begin{equation}\label{eq:Jz-formula}
 J(z)_{a, c} = (-1)^a \delta_{a + c,\, 3} - z \sum_{k=c+1}^4 Q_k\, (-1)^{k - 1 - c} \binom{k - 1 - c}{a} \qquad (0 \le a, c \le 3),
 \end{equation}
-where $Q(\theta) = \sum_{k=0}^4 Q_k \theta^k$ ($Q_4 = 1, Q_3 = 2, Q_2 = 1 + s_3, Q_1 = s_3, Q_0 = s_4$). At $z = 0$, $J(0) = J_{\mathrm{MUM}}$ has entries $(-1)^a \delta_{a+c, 3}$. At the conifold $z = 1$, direct evaluation of~\eqref{eq:Jz-formula} (certified universally for all $s_3, s_4$ in \texttt{CY3ConifoldCert.lean}, \texttt{cy3\_J1\_exact\_from\_self\_dual\_Q}) yields the exact rank-$2$ matrix
+where $Q(\theta) = \sum_{k=0}^4 Q_k \theta^k$ ($Q_4 = 1, Q_3 = 2, Q_2 = 1 + s_3, Q_1 = s_3, Q_0 = s_4$); both skew-symmetry and the full differential identity~\eqref{eq:lagrange} are machine-certified for generic $(z, s_3, s_4)$ in \texttt{CY3ConifoldCert.lean} (\texttt{cy3\_lagrange\_differential\_identity}). At $z = 0$, $J(0) = J_{\mathrm{MUM}}$ has entries $(-1)^a \delta_{a+c, 3}$. At the conifold $z = 1$, direct evaluation of~\eqref{eq:Jz-formula} (certified in \texttt{cy3\_J1\_exact\_from\_self\_dual\_Q}) yields the exact rank-$2$ matrix
 \begin{equation}\label{eq:J1}
 J(1) = \begin{pmatrix} 0 & -s_3 & -1 & 0 \\ s_3 & 0 & 0 & 0 \\ 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}, \qquad J_3 := \begin{pmatrix} 0 & -s_3 & -1 \\ s_3 & 0 & 0 \\ 1 & 0 & 0 \end{pmatrix}.
 \end{equation}
@@ -267,18 +308,18 @@ satisfies $\det(\overline{\cF}) = a d - b c = p^3$.
 \end{theorem}
 
 \begin{proof}
-At the MUM point $z = 0$, the Frobenius fundamental matrix $U(z) = H(z)\exp(N \log z)$ ($N_{i, j} = \delta_{j, i+1}$) satisfies $U(z)^T J(z) U(z) = J_{\mathrm{MUM}}$: by~\eqref{eq:lagrange}, its $\theta$-derivative vanishes on $L_4$-solutions, and its value at $z = 0$ is $H(0)^T J(0) H(0) = J_{\mathrm{MUM}}$. On the overconvergent algebra $R = \Zp\langle z, (1 - z)^{-1}\rangle$, the $4 \times 4$ Frobenius matrix $\cF(z) \in M_4(R)$ satisfies $\cF(z) U(z^p) = U(z) F_0$, where $F_0 = D\,\Phi_p(N)$ with $D = \mathrm{diag}(1, p, p^2, p^3)$ and $\Phi_p(u) = \prod_{s=1}^4 f_{\alpha_s}(u)$~\cite{Dwork1969,BV2021,BV2025}. Because $\{\alpha_s\} = \{1 - \alpha_s\}$, Morita's reflection formula $\Gamma_p(y)\Gamma_p(1 - y) = \pm 1$ (locally constant on residue discs) together with $\Gamma_p(1 + u)\Gamma_p(1 - u) = -\Gamma_p(1 + u)\Gamma_p(-u) = 1$ for $u \in p\Zp$ yields $\Phi_p(u)\Phi_p(-u) = 1$. Since $N^T J_{\mathrm{MUM}} = -J_{\mathrm{MUM}} N$ and $D^T J_{\mathrm{MUM}} D = p^3 J_{\mathrm{MUM}}$, we obtain
+At the MUM point $z = 0$, the Frobenius fundamental matrix $U(z) = H(z)\exp(N \log z)$ satisfies $U(z)^T J(z) U(z) = J_{\mathrm{MUM}}$: by~\eqref{eq:lagrange}, its $\theta$-derivative vanishes on $L_4$-solutions, and its value at $z = 0$ is $H(0)^T J(0) H(0) = J_{\mathrm{MUM}}$. By Proposition~\ref{prop:eps-bridge}(1), the overconvergent Frobenius matrix $\cF(z) \in M_4(R^\dagger)$ satisfies $\cF(z) U(z^p) = U(z) F_0$ with $F_0 = D\,\Phi_p(p N) = \Phi_p(N)\, D$. Because $\{\alpha_s\} = \{1 - \alpha_s\}$, Morita's reflection formula $\Gamma_p(y)\Gamma_p(1 - y) = \pm 1$ (locally constant on residue discs) together with $\Gamma_p(1 + u)\Gamma_p(1 - u) = -\Gamma_p(1 + u)\Gamma_p(-u) = 1$ for $u \in p\Zp$ yields $f_{\alpha}(u) f_{1-\alpha}(-u) = 1$ and hence $\Phi_p(u)\Phi_p(-u) = 1$. Since $N^T J_{\mathrm{MUM}} = -J_{\mathrm{MUM}} N$ (so $(pN)^T J_{\mathrm{MUM}} = -J_{\mathrm{MUM}}(pN)$) and $D^T J_{\mathrm{MUM}} D = p^3 J_{\mathrm{MUM}}$, we obtain
 \[
-F_0^T J_{\mathrm{MUM}} F_0 = \Phi_p(N)^T D^T J_{\mathrm{MUM}} D\, \Phi_p(N) = p^3 J_{\mathrm{MUM}}\, \Phi_p(-N)\Phi_p(N) = p^3 J_{\mathrm{MUM}}.
+F_0^T J_{\mathrm{MUM}} F_0 = \Phi_p(p N)^T D^T J_{\mathrm{MUM}} D\, \Phi_p(p N) = p^3 J_{\mathrm{MUM}}\, \Phi_p(-p N)\Phi_p(p N) = p^3 J_{\mathrm{MUM}}.
 \]
-Substituting $U(z) = \cF(z) U(z^p) F_0^{-1}$ into $U(z)^T J(z) U(z) = J_{\mathrm{MUM}}$ gives $\cF(z)^T J(z)\cF(z) = p^3 J(z^p)$ identically on $R$.
+Substituting $U(z) = \cF(z) U(z^p) F_0^{-1}$ into $U(z)^T J(z) U(z) = J_{\mathrm{MUM}}$ gives $\cF(z)^T J(z)\cF(z) = p^3 J(z^p)$ on $|z|_p < 1$, hence identically in $M_4(R^\dagger)$.
 
-Now let $u, v \in \cH_1(L_4) = \ker(N_{\mathrm{con}})$ be any two local solutions holomorphic on a $p$-adic disc around $z = 1$. Since the logarithmic monodromy $N_{\mathrm{con}}$ satisfies $N_{\mathrm{con}}\Phi_p = p\,\Phi_p N_{\mathrm{con}}$, the Frobenius image $\Phi_p(u)$ (whose $3$-jet on the punctured disc is $\cF(z)\mathbf{u}(z^p)$) again lies in $\cH_1(L_4)$ and is holomorphic at $z = 1$. Moreover, because every $u \in \cH_1(L_4)$ satisfies $P_k(\theta) u(1) = (\theta^k L_4 u)(1) = 0$ for all $k \ge 0$, the differential-operator identity~\eqref{eq:Cd-red}--\eqref{eq:Fcon-def} implies that the $2$-jet of $\Phi_p(u)$ at $z = 1$ equals $\cF_{\mathrm{con}}(1)(u(1), \theta u(1), \theta^2 u(1))^T$. Evaluating $(\cF(z)\mathbf{u}(z^p))^T J(z) (\cF(z)\mathbf{v}(z^p)) = p^3 \mathbf{u}(z^p)^T J(z^p)\mathbf{v}(z^p)$ and letting $z \to 1$ --- where all factors are holomorphic and Row~$3$ and Column~$3$ of $J(1)$ vanish --- yields~\eqref{eq:Fcon-symp}.
+Now let $u, v \in \cH_1(L_4) = \ker(N_{\mathrm{con}})$ be any two local holomorphic solutions at $z = 1$. On the overconvergent annulus $p^{-1/p} < |1 - z|_p \le p^{-1/(2p)}$, evaluating $(\cF(z)\mathbf{u}(z^p))^T J(z) (\cF(z)\mathbf{v}(z^p)) = p^3 \mathbf{u}(z^p)^T J(z^p)\mathbf{v}(z^p)$ and letting $z \to 1$ --- using Proposition~\ref{prop:eps-bridge}(2) together with the vanishing of Row~$3$ and Column~$3$ of $J(1)$ --- yields~\eqref{eq:Fcon-symp}.
 
-Because $\Phi_p$ is an isomorphism on $\cH_1(L_4)$ (so $\det \cF_{\mathrm{con}}(1) \ne 0$), applying~\eqref{eq:Fcon-symp} to $v_{\mathrm{van}} \in \ker(J_3)$ gives $J_3(\cF_{\mathrm{con}}(1) v_{\mathrm{van}}) = 0$. Since $\mathrm{rank}(J_3) = 2$, $\ker(J_3) = \QQ v_{\mathrm{van}}$ is $1$-dimensional, forcing $\cF_{\mathrm{con}}(1) v_{\mathrm{van}} = \lambda_3 v_{\mathrm{van}}$; reading the $0$-th coordinate yields $\cF_{\mathrm{con}}(1)_{0, 1} = s_3 \cF_{\mathrm{con}}(1)_{0, 2}$. Finally, the $(0, 2)$ entry of~\eqref{eq:Fcon-symp} expands directly to $a d - b c = p^3$ (certified in \texttt{CY3ConifoldCert.lean}, \texttt{cy3\_J1\_universal\_kernel\_and\_symplectic\_det}).
+Because $\Phi_p^{\mathrm{con}}$ is an isomorphism on $\cH_1(L_4)$ (Proposition~\ref{prop:trace} below, or directly because $\cF(z)$ is invertible in $M_4(R^\dagger[1/p])$ and preserves $\ker(N_{\mathrm{con}})$), we have $\det \cF_{\mathrm{con}}(1) \ne 0$. Applying~\eqref{eq:Fcon-symp} to $v_{\mathrm{van}} \in \ker(J_3)$ gives $J_3(\cF_{\mathrm{con}}(1) v_{\mathrm{van}}) = 0$. Since $\mathrm{rank}(J_3) = 2$, $\ker(J_3) = \QQ v_{\mathrm{van}}$ is $1$-dimensional, forcing $\cF_{\mathrm{con}}(1) v_{\mathrm{van}} = \lambda_3 v_{\mathrm{van}}$; reading the $0$-th coordinate yields $\cF_{\mathrm{con}}(1)_{0, 1} = s_3 \cF_{\mathrm{con}}(1)_{0, 2}$. Finally, the $(0, 2)$ entry of~\eqref{eq:Fcon-symp} expands directly to $a d - b c = p^3$ (certified in \texttt{CY3ConifoldCert.lean}, \texttt{cy3\_J1\_universal\_kernel\_and\_symplectic\_det}).
 \end{proof}
 
-\subsection{Crystalline Comparison and Row-$0$ Modular Annihilation}
+\subsection{Rigid-to-\'Etale Comparison and Row-$0$ Modular Annihilation}
 
 \begin{proposition}[Row-$0$ Modular Annihilation]\label{prop:trace}
 For every family in Table~\ref{tab:14cy3} and every odd prime $p \ge 3$ with $p \nmid m$, the matrix $\overline{\cF}$ of Theorem~\ref{thm:symp-split} satisfies $\tr(\overline{\cF}) = a_p(f_N)$ and $\det(\overline{\cF}) = p^3$. Consequently,
@@ -288,11 +329,11 @@ e_0^T\Bigl(\cF_{\mathrm{con}}(1)^2 - a_p(f_N)\,\cF_{\mathrm{con}}(1) + p^3 I_3\B
 \end{proposition}
 
 \begin{proof}
-By Katz's hypergeometric sheaf comparison~\cite{Katz1990}, the Beukers--Cohen--Mellit finite-field hypergeometric trace formula~\cite{BCM2015}, and the modularity of all fourteen rigid conifold Calabi--Yau threefolds~\cite{Schoen1986,Meyer2005,LTYZ2021}, the $3$-dimensional rigid/logarithmic crystalline cohomology $H^3_{\mathrm{rig}}(V_1) \cong \cH_1(L_4) = \ker(N_{\mathrm{con}})$ at $z = 1$ carries Frobenius characteristic polynomial
+The overconvergent $F$-isocrystal $\mathcal{M} = (R^\dagger[\theta]/(L_4), \cF)$ on $\PP^1_{\Fp} \setminus \{0, 1, \infty\}$ is the $p$-adic rigid realization of the hypergeometric motive $H(\boldsymbol{\alpha}, 1^4 \mid z)$~\cite{BV2021,BV2025}. By the $p$-adic/$\ell$-adic companion and Frobenius-trace comparison for overconvergent $F$-isocrystals on curves~\cite{Abe2018,Kedlaya2022} together with Katz's hypergeometric sheaf~\cite{Katz1990} and the Beukers--Cohen--Mellit trace formula~\cite{BCM2015}, the Frobenius characteristic polynomials of $\mathcal{M}$ and of the $\ell$-adic sheaf $\mathcal{H}$ agree at every smooth point of $\PP^1_{\Fp} \setminus \{0, 1, \infty\}$. At the unipotent singular point $z = 1$ (indicial exponents $\{0, 1, 1, 2\} \subset \ZZ$, $N_{\mathrm{con}}^2 = 0$), the canonical logarithmic extension of $\mathcal{M}$~\cite[\S17.5]{Kedlaya2010} equips $\cH_1(L_4) = \ker(N_{\mathrm{con}})$ with the residual logarithmic Frobenius $\Phi_p^{\mathrm{con}}$ (represented in the $2$-jet basis $\{1, \theta, \theta^2\}$ by $\cF_{\mathrm{con}}(1)$ by Proposition~\ref{prop:eps-bridge}(2)), whose characteristic polynomial agrees with the $\ell$-adic inertia-invariant local Euler factor $\det(T - \mathrm{Frob}_p \mid \mathcal{H}^{I_1})$~\cite{Kedlaya2010,Abe2018}. By the modularity of all fourteen rigid conifold Calabi--Yau threefolds~\cite{Schoen1986,Meyer2005,RV2003,LTYZ2021}, this inertia-invariant factor is
 \[
-\det\bigl(T I_3 - \Phi_p^{\mathrm{con}}\bigr) = \bigl(T^2 - a_p(f_N) T + p^3\bigr)\bigl(T - \chi(p)\, p\bigr),
+\det\bigl(T I_3 - \cF_{\mathrm{con}}(1)\bigr) = \bigl(T^2 - a_p(f_N) T + p^3\bigr)\bigl(T - \chi(p)\, p\bigr),
 \]
-where $\chi(p) \in \{\pm 1\}$ is the quadratic character on the $1$-dimensional Tate vanishing-cycle subspace $\QQ(-1)$. As shown in Theorem~\ref{thm:symp-split}, $\cF_{\mathrm{con}}(1)$ represents $\Phi_p^{\mathrm{con}}$ on $\cH_1(L_4)$ in the jet basis $\{1, \theta, \theta^2\}$, so $\det(T I_3 - \cF_{\mathrm{con}}(1)) = (T^2 - a_p(f_N) T + p^3)(T - \chi(p)p) = (T - \lambda_3)\det(T I_2 - \overline{\cF})$. By Deligne's Weil~II purity~\cite{Deligne1980}, both roots of $T^2 - a_p(f_N)T + p^3$ have complex absolute value $p^{3/2} \ne p = |\chi(p)p|$ (since $p \ge 3$). Hence necessarily $\lambda_3 = \chi(p)p$ and $\det(T I_2 - \overline{\cF}) = T^2 - a_p(f_N)T + p^3$, giving $\tr(\overline{\cF}) = a_p(f_N)$ with zero branch ambiguity. Since $e_0^T v_{\mathrm{van}} = 0$, the functional $e_0^T$ descends to $V_2$; Cayley--Hamilton on $\overline{\cF}$ yields~\eqref{eq:row0-ann} (certified directly in \texttt{CY3ConifoldCert.lean}, \texttt{cy3\_row0\_annihilation\_exact}).
+where $\chi(p) \in \{\pm 1\}$ is the quadratic character on the $1$-dimensional Tate vanishing-cycle summand $\QQ(-1)$. On the other hand, Theorem~\ref{thm:symp-split} gives $\det(T I_3 - \cF_{\mathrm{con}}(1)) = (T - \lambda_3)\det(T I_2 - \overline{\cF})$. By Deligne's Weil~II purity~\cite{Deligne1980}, both roots of $T^2 - a_p(f_N)T + p^3$ have complex absolute value $p^{3/2} \ne p = |\chi(p)p|$ (since $p \ge 3$). Hence necessarily $\lambda_3 = \chi(p)p$ and $\det(T I_2 - \overline{\cF}) = T^2 - a_p(f_N)T + p^3$, giving $\tr(\overline{\cF}) = a_p(f_N)$ with zero branch ambiguity. Since $e_0^T v_{\mathrm{van}} = 0$, the functional $e_0^T$ descends to $V_2$; Cayley--Hamilton on $\overline{\cF}$ yields~\eqref{eq:row0-ann} (certified directly in \texttt{CY3ConifoldCert.lean}, \texttt{cy3\_row0\_annihilation\_exact}).
 \end{proof}
 
 \section{Proofs of Theorems~\ref{thm:3term} and~\ref{thm:RRV}}
@@ -306,7 +347,7 @@ Applying $e_0^T$ on the left annihilates the first term by Proposition~\ref{prop
 \begin{equation}\label{eq:3term-err}
 F_r(1) - a_p F_{r-1}(1) + p^3 F_{r-2}(1) = e_{r, 0} + (a - a_p)\, e_{r-1, 0} + b\,\bigl(s_3 e_{r-1, 1} + e_{r-1, 2}\bigr).
 \end{equation}
-By the height-$1$ theorem of Long, Tu, Yui, and Zudilin~\cite{LTYZ2021}, $F_1(1) \equiv a_p \pmod{p^3}$; by Theorem~\ref{thm:conifold-crystal} at $r = 1$, $a = M_{0, 0} = F_1(1) - e_{1, 0} \equiv F_1(1) \pmod{p^3}$ (indeed $\pmod{p^4}$ for $p \ge 5$). Thus $v_p(a - a_p) \ge 3$ for every odd prime $p \ge 3$ with $p \nmid m$. Moreover, Theorem~\ref{thm:conifold-crystal} gives $v_p(b) \ge 2$.
+By the height-$1$ theorem of Long, Tu, Yui, and Zudilin~\cite{LTYZ2021} (for $p \ge 5$, and directly verified in \texttt{CY3ConifoldCert.lean}, \texttt{cy3\_p3\_six\_families\_r1\_r2\_exact}, for all six families with $3 \nmid m$ at $p = 3$), we have $F_1(1) \equiv a_p \pmod{p^3}$; by Theorem~\ref{thm:conifold-crystal} at $r = 1$, $a = M_{0, 0} = F_1(1) - e_{1, 0} \equiv F_1(1) \pmod{p^3}$ (indeed $\pmod{p^4}$ for $p \ge 5$). Thus $v_p(a - a_p) \ge 3$ for every odd prime $p \ge 3$ with $p \nmid m$. Moreover, Theorem~\ref{thm:conifold-crystal} gives $v_p(b) \ge 2$.
 
 \emph{Case~1 ($p \ge 5$).} By Theorem~\ref{thm:conifold-crystal}(1), $v_p(\mathbf{e}_r) \ge 4r$ and $v_p(\mathbf{e}_{r-1}) \ge 4(r - 1)$. Hence in~\eqref{eq:3term-err}:
 \[
@@ -318,7 +359,7 @@ Taking the minimum yields~\eqref{eq:3term} with $\kappa_p(r) = 4r - 2$. Moreover
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:RRV}]
-Assume $p \ge 3$ and $p \nmid m a_p$. Let $\gamma_p \in \Zp^\times$ and $\delta_p := p^3 / \gamma_p \in p^3\Zp$ be the roots of $T^2 - a_p T + p^3 = 0$, so $\gamma_p + \delta_p = a_p$ and $\gamma_p \delta_p = p^3$. Set $u_r := F_r(1) - \gamma_p F_{r-1}(1)$ for $r \ge 1$. At $r = 1$,~\cite{LTYZ2021} gives $u_1 = (F_1(1) - a_p) + \delta_p \equiv 0 \pmod{p^3}$. For every $r \ge 2$, Theorem~\ref{thm:3term} gives $\kappa_p(r) \ge 3r$ (specifically $4r - 2 \ge 3r$ for $p \ge 5, r \ge 2$; $\kappa_3(2) = 6 = 3 \cdot 2$; and $4r - 3 \ge 3r$ for $p = 3, r \ge 3$, certified in \texttt{cy3\_all\_height\_exponent\_inequalities}). Writing
+Assume $p \ge 3$ and $p \nmid m a_p$. Let $\gamma_p \in \Zp^\times$ and $\delta_p := p^3 / \gamma_p \in p^3\Zp$ be the roots of $T^2 - a_p T + p^3 = 0$, so $\gamma_p + \delta_p = a_p$ and $\gamma_p \delta_p = p^3$. Set $u_r := F_r(1) - \gamma_p F_{r-1}(1)$ for $r \ge 1$. At $r = 1$,~\cite{LTYZ2021} (for $p \ge 5$, and \texttt{CY3ConifoldCert.lean} for $p = 3$) gives $u_1 = (F_1(1) - a_p) + \delta_p \equiv 0 \pmod{p^3}$. For every $r \ge 2$, Theorem~\ref{thm:3term} gives $\kappa_p(r) \ge 3r$ (specifically $4r - 2 \ge 3r$ for $p \ge 5, r \ge 2$; $\kappa_3(2) = 6 = 3 \cdot 2$; and $4r - 3 \ge 3r$ for $p = 3, r \ge 3$, certified in \texttt{cy3\_all\_height\_exponent\_inequalities}). Writing
 \[
 u_r = \bigl(F_r(1) - a_p F_{r-1}(1) + p^3 F_{r-2}(1)\bigr) + \delta_p\, u_{r-1},
 \]
@@ -328,14 +369,17 @@ induction on $r$ gives $v_p(u_r) \ge \min(\kappa_p(r),\, 3 + 3(r - 1)) = 3r$ for
 \section{Computational Audits, Lean~4 Certification, and Remarks}
 
 \begin{remark}[Computational and Formal Verification]
-The companion script \texttt{verify\_14\_CY3\_conifolds.py} (built on the pure-Python \texttt{fold-toolkit} library) executes $32/32$ passing $p$-adic crystal audits across all fourteen families in Table~\ref{tab:14cy3} at $p \in \{3, 5, 7\}$ ($p \nmid m$), verifying $\cF_{\mathrm{con}}(1)^T J_3 \cF_{\mathrm{con}}(1) = p^3 J_3$, $\cF_{\mathrm{con}}(1) v_{\mathrm{van}} = \pm p\, v_{\mathrm{van}}$, $e_0^T(\cF_{\mathrm{con}}(1)^2 - a_p \cF_{\mathrm{con}}(1) + p^3 I_3) = 0$, $v_p(\mathbf{e}_r) \ge 4r$ ($p \ge 5$), and~\eqref{eq:3term} through $r = 3$, including three non-ordinary prime witnesses: family $\#5$ ($p = 5, a_5 = -15$), family $\#6$ ($p = 5, a_5 = 0$), and family $\#8$ ($p = 5, a_5 = -10$), all achieving $v_5(F_r - a_5 F_{r-1} + 125 F_{r-2}) \in \{3, 7, 11\}$ for $r = 1, 2, 3$. All core algebraic, symplectic-determinant, Row-$0$-annihilation, error-decomposition, Mahler-convergence, $\PP^1$-degree, $14$-family self-duality, and exact $p = 3$ ($r = 1, 2$) theorems are machine-verified in Lean~4.37.0 (\texttt{CY3ConifoldCert.lean}, $11/11$ theorems, $0$ \texttt{sorry}, axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}).
+The companion script \texttt{verify\_14\_CY3\_conifolds.py} (built on the pure-Python \texttt{fold-toolkit} library) executes $32/32$ passing $p$-adic crystal audits across all fourteen families in Table~\ref{tab:14cy3} at $p \in \{3, 5, 7\}$ ($p \nmid m$), verifying $\cF_{\mathrm{con}}(1)^T J_3 \cF_{\mathrm{con}}(1) = p^3 J_3$, $\cF_{\mathrm{con}}(1) v_{\mathrm{van}} = \pm p\, v_{\mathrm{van}}$, $e_0^T(\cF_{\mathrm{con}}(1)^2 - a_p \cF_{\mathrm{con}}(1) + p^3 I_3) = 0$, $v_p(\mathbf{e}_r) \ge 4r$ ($p \ge 5$), and~\eqref{eq:3term} through $r = 3$, including three non-ordinary prime witnesses: family $\#5$ ($p = 5, a_5 = -15$), family $\#6$ ($p = 5, a_5 = 0$), and family $\#8$ ($p = 5, a_5 = -10$), all achieving $v_5(F_r - a_5 F_{r-1} + 125 F_{r-2}) \in \{3, 7, 11\}$ for $r = 1, 2, 3$. All core algebraic, Lagrange-identity, symplectic-determinant, Row-$0$-annihilation, error-decomposition, Mahler-convergence, $\PP^1$-degree, $14$-family self-duality, and exact $p = 3$ ($r = 1, 2$) theorems are machine-verified in Lean~4.37.0 (\texttt{CY3ConifoldCert.lean}, $12/12$ theorems, $0$ \texttt{sorry}, axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}).
 \end{remark}
 
 \begin{remark}[Even Prime $p = 2$ and Higher-Rank Conifolds]
 For the two odd-denominator families ($\#5$ and $\#11$, the quintic), direct rational evaluation at $p = 2$ gives $v_2(F_r(1) - a_2 F_{r-1}(1) + 8 F_{r-2}(1)) = (3, 9, 15, 18)$ ($a_2 = -3$, $\#5$) and $(3, 10, 15, 20)$ ($a_2 = 1$, $\#11$) for $r = 1, 2, 3, 4$; proving the $p = 2$ crystal requires adapting Lemma~\ref{lem:morita-quot} to non-cyclic $(\ZZ/2^N\ZZ)^\times$. Similarly, for the rank-$6$ depth-$5$ conifold $\boldsymbol{\alpha} = (\tfrac{1}{2})^6$ in~\cite[\S3]{RobertsRV2018}, the same $P_k(\theta)$ reduction produces a $5 \times 5$ crystal $\cF_{\mathrm{con}}(1)$ satisfying $\mathbf{v}_r(1) \equiv \cF_{\mathrm{con}}(1)\mathbf{v}_{r-1}(1) \pmod{p^{6r}}$ for $p \ge 7$ (with $J(1)$ isolating a $4$-dimensional symplectic quotient $M(f_6) \oplus M(f_4)(-1)$), which we leave for future work.
 \end{remark}
 
-\begin{thebibliography}{14}
+\begin{thebibliography}{17}
+\bibitem{Abe2018}
+T.~Abe, \emph{Langlands correspondence for isocrystals and the existence of crystalline companions for curves}, J.\ Amer.\ Math.\ Soc.\ \textbf{31} (2018), no.~4, 921--1057.
+
 \bibitem{BCM2015}
 F.~Beukers, H.~Cohen, and A.~Mellit, \emph{Finite hypergeometric functions}, Pure Appl.\ Math.\ Q.\ \textbf{11} (2015), no.~4, 559--589.
 
@@ -356,6 +400,12 @@ B.~Dwork, \emph{$p$-adic cycles}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \te
 
 \bibitem{Katz1990}
 N.~M.~Katz, \emph{Exponential Sums and Differential Equations}, Annals of Math.\ Studies \textbf{124}, Princeton Univ.\ Press, 1990.
+
+\bibitem{Kedlaya2010}
+K.~S.~Kedlaya, \emph{$p$-adic Differential Equations}, Cambridge Studies in Adv.\ Math.\ \textbf{125}, Cambridge Univ.\ Press, 2010.
+
+\bibitem{Kedlaya2022}
+K.~S.~Kedlaya, \emph{\'Etale and crystalline companions,~I}, \'Epijournal G\'eom.\ Alg\'ebrique \textbf{6} (2022), Art.~20.
 
 \bibitem{LTYZ2021}
 L.~Long, F.-T.~Tu, N.~Yui, and W.~Zudilin, \emph{Supercongruences for rigid hypergeometric Calabi--Yau threefolds}, Adv.\ Math.\ \textbf{393} (2021), 108058.
