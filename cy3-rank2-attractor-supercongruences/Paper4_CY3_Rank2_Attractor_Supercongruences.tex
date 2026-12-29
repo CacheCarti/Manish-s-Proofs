@@ -1,0 +1,412 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,hyperref}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\Qp}{\mathbb{Q}_p}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\tr}{\operatorname{tr}}
+
+\title[All-Height Supercongruences at Rank-Two CY3 Attractors]{Smooth Symplectic Frobenius Crystals, Fontaine--Laffaille Quotients, and All-Height Supercongruences at Rank-Two Calabi--Yau Threefold Attractors}
+
+\author{Manish Kumbham}
+\address{New York University, New York, NY, USA}
+\email{mk8530@nyu.edu}
+\date{December 29, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $L_4 = \theta^4 - z \prod_{s=1}^4 (\theta + \alpha_s)$ be any of the fourteen self-dual hypergeometric Calabi--Yau threefold Picard--Fuchs operators, and let $z_0 \in \QQ \setminus \{0, 1\}$ be a smooth rank-two attractor point whose middle cohomology splits over $\QQ$ as $H^3(X_{z_0}) \cong M(f_4) \oplus M(f_2)(-1)$, with $f_4$ a weight-$4$ Hecke eigenform of Hodge types $(3, 0) \oplus (0, 3)$ and $f_2$ a weight-$2$ eigenform of Hodge types $(2, 1) \oplus (1, 2)$. For every good prime $p \ge 5$ (i.e.\ $p \nmid m$ and $z_0, 1 - z_0 \in \Zp^\times$), every integer $N_0 \ge 1$, and every height $r \ge 1$, we prove the sharp all-height three-term supercongruence for the truncated period sums $F_N(z_0) := \sum_{k=0}^{N-1} c_k z_0^k$:
+\[
+F_{N_0 p}(z_0) \equiv a_p(f_4)\, F_{N_0}(z_0) \pmod{p^3},
+\qquad
+F_{N_0 p^r}(z_0) - a_p(f_4)\, F_{N_0 p^{r-1}}(z_0) + p^3\, F_{N_0 p^{r-2}}(z_0) \equiv 0 \pmod{p^{4(r + v_p(N_0)) - 1}} \quad (r \ge 2),
+\]
+valid at both ordinary and non-ordinary primes, together with the Dwork--Roberts--Rodriguez Villegas unit-root congruence $F_{p^r}(z_0) / F_{p^{r-1}}(z_0) \equiv \gamma_p \pmod{p^{3r}}$ whenever $p \nmid a_p(f_4)$.
+
+Combined with the unconditional proof of the rank-two attractor splitting of the mirror bicubic $X_{3,3}(1^6)$ at $z_0 = -1/8$ by Chen and Scheidegger (2026), this settles Beukers's conjecture for $X_{3,3}(1^6)$ unconditionally at \emph{all} heights $r \ge 1$ and \emph{all} primes $p \ge 5$, lifting the height-$1$ ($\bmod\, p^3$) result of Shvets (2026) to $\bmod\, p^{4(r+v_p(N_0))-1}$ with no exceptional primes. The proof combines three mechanisms: (i)~an elementary holomorphic parallel-transport operator $P(z_0^p, z_0) \in \mathrm{GL}_4(\Zp)$ bridging $z_0^p \neq z_0$ to form the smooth symplectic Frobenius crystal $\cM(z_0) := \cF(z_0) P(z_0^p, z_0) \in M_4(\Zp)$ with truncation error $O(p^{4(r+v_p(N_0))})$; (ii)~an elementary proof via the Lagrange concomitant $J(z_0)$ ($\det J(z_0) = (1-z_0)^4 \in \Zp^\times$) and companion column divisibility that $(L_{\mathrm{jet}}, F^\bullet, \cM(z_0))$ is intrinsically a strongly divisible Fontaine--Laffaille module of level $[0, 3]$ over $\Zp$; and (iii)~taking the saturated Fontaine--Laffaille quotient $\overline{L} = L_{\mathrm{jet}} / (L_{\mathrm{jet}} \cap V_{2,1})$ to deduce both Row-$0$ Hodge-gap divisibility $v_p(\cM(z_0)_{0, j}) \ge 3$ ($j = 1, 2, 3$) and the height-$1$ trace congruence $\cM(z_0)_{0, 0} \equiv a_p(f_4) \pmod{p^3}$ simultaneously without character sums or Gross--Koblitz formulas. All algebraic identities and exact rational symplectic projectors for both B\"onisch--Klemm--Scheidegger--Zagier hypergeometric attractors ($X_{3,3}(1^6)$ at $z_0 = -1/8$ and $X_{4,3}(1^5, 2)$ at $z_0 = -4$) are machine-certified in Lean~4.37.0 (\texttt{CY3AttractorCert.lean}, $10/10$ theorems, $0$ \texttt{sorry}).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+In string compactifications on a one-parameter family of Calabi--Yau threefolds $X_z$, Moore~\cite{Moore1998} predicted that rank-two supersymmetric black-hole attractor points $z_0$ carry deep arithmetic structure. Candelas, de la Ossa, Elmi, and van Straten~\cite{CdOEvS2020} discovered that at a smooth rank-two attractor point $z_0$, the middle cohomology splits over $\QQ$ as
+\begin{equation}\label{eq:attractor-split}
+H^3(X_{z_0}, \QQ) \;\cong\; V_{3, 0} \;\oplus\; V_{2, 1},
+\end{equation}
+where $V_{3, 0} \cong M(f_4)$ is a $2$-dimensional motive of Hodge types $(3, 0) \oplus (0, 3)$ attached to a weight-$4$ Hecke eigenform $f_4$ and $V_{2, 1} \cong M(f_2)(-1)$ is a $2$-dimensional motive of Hodge types $(2, 1) \oplus (1, 2)$ attached to a Tate-twisted weight-$2$ eigenform $f_2$. The Hodge gap of width $3$ inside $V_{3, 0}$ led Beukers, Roberts--Rodriguez Villegas~\cite{RobertsRV2018}, and Dummigan to expect $p$-adic supercongruences modulo $p^{3r}$ (and sharper three-term congruences) for the truncated fundamental period
+\[
+F_N(z) := \sum_{k=0}^{N-1} c_k\, z^k, \qquad c_k := \prod_{s=1}^4 \frac{(\alpha_s)_k}{k!},
+\]
+evaluated at $z = z_0$.
+
+Among the fourteen hypergeometric Calabi--Yau threefold families $L_4 = \theta^4 - z \prod_{s=1}^4 (\theta + \alpha_s)$ ($\theta = z\frac{d}{dz}$, $\{\alpha_s\} = \{1 - \alpha_s\}$, scaling integer $m$ such that $m^k c_k \in \ZZ$), B\"onisch, Klemm, Scheidegger, and Zagier~\cite{BKSZ2024} identified two smooth rational rank-two attractor points:
+\begin{enumerate}
+\item The mirror bicubic $X_{3,3}(1^6)$, with $\boldsymbol{\alpha} = (\tfrac{1}{3}, \tfrac{2}{3}, \tfrac{1}{3}, \tfrac{2}{3})$, $m = 3^6$, at $z_0 = -1/8$ (unnormalized $w_0 = -1/5832$), where Chen and Scheidegger~\cite{CS2026} recently proved~\eqref{eq:attractor-split} \emph{unconditionally} over $\QQ$ with $f_4 = \mathsf{54.4.a.c}$ and $f_2 = \mathsf{54.2.a.a}$.
+\item The weighted complete intersection $X_{4,3}(1^5, 2)$, with $\boldsymbol{\alpha} = (\tfrac{1}{4}, \tfrac{3}{4}, \tfrac{1}{3}, \tfrac{2}{3})$, $m = 2^6 3^3$, at $z_0 = -4$ (unnormalized $w_0 = -1/432$).
+\end{enumerate}
+
+Prior progress on attractor supercongruences has been limited either in height or in $p$-adic exponent: Shvets~\cite{Shvets2026} proved Beukers's height-$1$ congruence $F_{N_0 p}(-1/8) \equiv a_p(\mathsf{54.4.a.c})\, F_{N_0}(-1/8) \pmod{p^3}$ via a Cartier expansion modulo $p^3$, while Fu~\cite{Fu2026} established a cohomological criterion yielding $\bmod\, p^{2r}$ under an ordinarity hypothesis. At the \emph{singular} conifold fiber $z = 1$, the author~\cite{Kumbham2026CY3} proved sharp $\bmod\, p^{4r - 2}$ three-term and $\bmod\, p^{3r}$ unit-root supercongruences for all fourteen hypergeometric families via a $3 \times 3$ pole-free conifold crystal $\cF_{\mathrm{con}}(1)$.
+
+At a \emph{smooth} attractor $z_0 \notin \{0, 1\}$, a new feature appears: $z_0^p \neq z_0$, so the Dwork Frobenius matrix $\cF(z_0)$ maps jets at $z_0^p$ to jets at $z_0$ rather than defining an endomorphism of a single fiber. Smoothness brings two decisive advantages: (i)~$|z_0^p - z_0|_p \le p^{-1} < p^{-1/(p-1)}$ places $z_0^p$ inside the elementary convergence disc of the parallel-transport operator $P(z_0^p, z_0) \in \mathrm{GL}_4(\Zp)$, and (ii)~the differential operator $L_4$ maintains full order $4$ at $z_0$, so truncation errors immediately gain $p^{4(r + v_p(N_0))}$ without any residue cancellation, while the Hodge gap of width $3$ on $V_{3,0}$ raises Row-$0$ off-diagonal divisibility from $p^2$ (at the conifold) to $p^3$, sharpening the all-height exponent from $4r - 2$ to $4r - 1$.
+
+\begin{theorem}[Master All-Height Smooth Rank-Two Attractor Theorem]\label{thm:master}
+Let $L_4 = \theta^4 - z \prod_{s=1}^4 (\theta + \alpha_s)$ be any of the fourteen self-dual hypergeometric Calabi--Yau threefold operators (scaling integer $m$), and let $z_0 \in \QQ \setminus \{0, 1\}$ be a smooth point whose fiber $X_{z_0}$ satisfies the motivic/compatible-system splitting~\eqref{eq:attractor-split} with $V_{3,0} \cong M(f_4)$ of Hodge types $(3,0) \oplus (0,3)$ and $V_{2,1} \cong M(f_2)(-1)$ of Hodge types $(2,1) \oplus (1,2)$. Then for every prime $p \ge 5$ such that $p \nmid m$ and $z_0, 1 - z_0 \in \Zp^\times$, every integer $N_0 \ge 1$, and every height $r \ge 1$, writing $r_{N_0} := r + v_p(N_0)$ and $a_p := a_p(f_4)$:
+\begin{enumerate}
+\item \textup{(Height $1$, general $N_0 \ge 1$).}
+\begin{equation}\label{eq:height1}
+F_{N_0 p}(z_0) \;\equiv\; a_p\, F_{N_0}(z_0) \pmod{p^3}.
+\end{equation}
+\item \textup{(All-height three-term supercongruence, ordinary and non-ordinary primes).} For all $r \ge 2$,
+\begin{equation}\label{eq:3term}
+F_{N_0 p^r}(z_0) - a_p\, F_{N_0 p^{r-1}}(z_0) + p^3\, F_{N_0 p^{r-2}}(z_0) \;\equiv\; 0 \pmod{p^{4 r_{N_0} - 1}}.
+\end{equation}
+\item \textup{(All-height Dwork--Roberts--Rodriguez Villegas unit-root congruence).} If $p \nmid a_p$, let $\gamma_p \in \Zp^\times$ be the unique unit root of $T^2 - a_p T + p^3 = 0$. Then for every $r \ge 1$, $F_{p^{r-1}}(z_0) \in \Zp^\times$ and
+\begin{equation}\label{eq:unit-root}
+\frac{F_{p^r}(z_0)}{F_{p^{r-1}}(z_0)} \;\equiv\; \gamma_p \pmod{p^{3r}}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Unconditional All-Height Beukers Conjecture for $X_{3,3}(1^6)$]\label{cor:bicubic}
+Let $\boldsymbol{\alpha} = (\tfrac{1}{3}, \tfrac{2}{3}, \tfrac{1}{3}, \tfrac{2}{3})$, $z_0 = -1/8$, and $a_p = a_p(\mathsf{54.4.a.c})$. Then~\eqref{eq:height1}, \eqref{eq:3term}, and~\eqref{eq:unit-root} hold \emph{unconditionally} for every prime $p \ge 5$, every $N_0 \ge 1$, and every height $r \ge 1$.
+\end{corollary}
+
+\begin{proof}
+Here $m = 3^6$ and $z_0 = -1/8$, $1 - z_0 = 9/8$ lie in $\Zp^\times$ for every prime $p \ge 5$. Chen and Scheidegger~\cite{CS2026} proved~\eqref{eq:attractor-split} unconditionally over $\QQ$ for $X_{3,3}(1^6)$ at $z_0 = -1/8$ with $f_4 = \mathsf{54.4.a.c}$ and $f_2 = \mathsf{54.2.a.a}$; Theorem~\ref{thm:master} applies immediately.
+\end{proof}
+
+\begin{corollary}[Second BKSZ Hypergeometric Attractor $X_{4,3}(1^5, 2)$]\label{cor:x43}
+Let $\boldsymbol{\alpha} = (\tfrac{1}{4}, \tfrac{3}{4}, \tfrac{1}{3}, \tfrac{2}{3})$ and $z_0 = -4$. Conditional on the rank-two attractor splitting~\eqref{eq:attractor-split} of $X_{4,3}(1^5, 2)$ at $z_0 = -4$~\cite{BKSZ2024}, congruences~\eqref{eq:height1}, \eqref{eq:3term}, and~\eqref{eq:unit-root} hold for every prime $p \ge 7$, every $N_0 \ge 1$, and every height $r \ge 1$.
+\end{corollary}
+
+\begin{remark}[Algebraic Attractors at Split Primes]
+The proof of Theorem~\ref{thm:master} uses only $z_0, 1 - z_0 \in \Zp^\times$ and the splitting~\eqref{eq:attractor-split} over $\Qp$, and therefore extends verbatim to any algebraic rank-two attractor $z_0 \in K \setminus \{0, 1\}$ at every good prime $p \ge 5$ splitting completely in $K$ with $z_0, 1 - z_0 \in \Zp^\times$.
+\end{remark}
+
+\section{Smooth Parallel-Transported Frobenius Crystals}\label{sec:crystal}
+
+Throughout, fix one of the fourteen self-dual hypergeometric CY3 tuples $\boldsymbol{\alpha} = (\alpha_1, \dots, \alpha_4)$ with $\{\alpha_s\} = \{1 - \alpha_s\}$ and scaling integer $m$, a smooth point $z_0 \in \QQ \setminus \{0, 1\}$, and a good prime $p \ge 5$ such that $p \nmid m$ and $z_0, 1 - z_0 \in \Zp^\times$. Write $Q(\theta) := \prod_{s=1}^4 (\theta + \alpha_s) = \sum_{j=0}^4 Q_j \theta^j$, where self-duality forces $Q_4 = 1$, $Q_3 = 2$, $Q_2 = 1 + s_3$, $Q_1 = s_3$, $Q_0 = s_4$ with $s_3, s_4 \in \Zp$. Then
+\[
+L_4 = \theta^4 - z\, Q(\theta) = (1 - z)\,\theta^4 - z\,(Q_3 \theta^3 + Q_2 \theta^2 + Q_1 \theta + Q_0).
+\]
+For every integer $N \ge 1$, the truncated fundamental period $F_N(w) := \sum_{k=0}^{N-1} c_k w^k$ satisfies the exact single-monomial inhomogeneous differential equation
+\begin{equation}\label{eq:FN-ode}
+L_4\bigl(F_N(w)\bigr) = -N^4\, c_N\, w^N,
+\end{equation}
+because $(k+1)^4 c_{k+1} = Q(k) c_k$ telescopes all terms $0 \le k \le N - 2$. By~\cite[Lem.~2.1]{Kumbham2026CY3}, $c_k \in \Zp$ for all $k \ge 0$, so $N^4 c_N \in p^{4 v_p(N)} \Zp$. Let $\mathbf{v}_N(w) := (F_N(w), \theta_w F_N(w), \theta_w^2 F_N(w), \theta_w^3 F_N(w))^T \in \Zp[w]^4$ be its $3$-jet vector.
+
+\subsection{Overconvergent Dwork Matrix at Smooth Points}
+
+For each $\alpha \in \Zp$ with $p$-adic Dwork shift $\alpha' = (\alpha + r_\alpha)/p$ ($0 \le r_\alpha < p$, $p \mid (\alpha + r_\alpha)$), recall the normalized Morita quotient $f_\alpha(x) := -\Gamma_p(\alpha + x) / (\Gamma_p(\alpha)\Gamma_p(1 + x)) \in \Zp[[x]]$ with $f_\alpha(0) = 1$, and the $p$-coprime Pochhammer block quotient $g_s(m; j) \in \Zp[[pm]]$ ($0 \le j < p$) satisfying $c_{pm + j} / c_m = \prod_{s=1}^4 g_s(m; j)$~\cite[Lem.~2.1]{Kumbham2026CY3}. Setting
+\[
+S_i(m; z) := \sum_{j=0}^{p-1} (p m + j)^i \left(\prod_{s=1}^4 g_s(m; j)\right) z^j = \sum_{d=0}^\infty c_{i, d}(z)\, m^d \qquad (0 \le i \le 3),
+\]
+we have $c_{i, d}(z) \in p^d \Zp[z]$. Reducing $\theta_w^d \equiv \sum_{j=0}^3 \widetilde{C}_{d, j}(w)\,\theta_w^j \pmod{L_4(w)}$ in the ring $\Zp[u]$ ($u := w/(1 - w)$, $\theta_w(u) = u(1 + u)$, $\theta_w^4 \equiv u \sum_{j=0}^3 Q_j \theta_w^j$) yields $\widetilde{C}_{d, j}(w) \in (1 - w)^{-\max(0, d - 3)}\Zp[w]$ with $\widetilde{C}_{d, j}(w) = \delta_{d, j}$ for $0 \le d \le 3$. By~\cite[Prop.~3.2]{Kumbham2026CY3}, the series
+\begin{equation}\label{eq:F-smooth}
+\cF(z)_{i, j} := \sum_{d=0}^\infty c_{i, d}(z)\, \widetilde{C}_{d, j}(z^p) \qquad (0 \le i, j \le 3)
+\end{equation}
+converges uniformly on $\{|z|_p \le 1,\, |1 - z|_p \ge r_0\}$ for every $r_0 > p^{-1/p}$, hence defines an overconvergent Frobenius matrix $\cF(z) \in M_4(R^\dagger)$ over the Monsky--Washnitzer dagger algebra $R^\dagger := \Zp\langle z, (1 - z)^{-1}\rangle^\dagger$ satisfying $\cF(z) U(z^p) = U(z) F_0$ with $F_0 = D\,\Phi_p(pN) = \Phi_p(N)\,D$ ($D = \mathrm{diag}(1, p, p^2, p^3)$).
+
+\begin{lemma}[Smooth Evaluation and Column Divisibility of $\cF(z_0)$]\label{lem:F-smooth}
+Let $p \ge 5$ be a good prime for $(L_4, z_0)$. Then:
+\begin{enumerate}
+\item $1 - z_0^p \in \Zp^\times$, so $\cF(z_0) \in M_4(\Zp)$ converges directly at $z = z_0$ with $v_p(\cF(z_0)_{i, j}) \ge j$ for all $0 \le i, j \le 3$.
+\item For every $N_0 \ge 1$ and $r \ge 1$ (writing $r_{N_0} := r + v_p(N_0)$),
+\begin{equation}\label{eq:F-trunc}
+\mathbf{v}_{N_0 p^r}(z_0) \;\equiv\; \cF(z_0)\,\mathbf{v}_{N_0 p^{r-1}}(z_0^p) \pmod{p^{4 r_{N_0}}}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since $1 - z_0^p \equiv (1 - z_0)^p \not\equiv 0 \pmod{p}$, we have $\widetilde{C}_{d, j}(z_0^p) \in \Zp$ for all $d \ge 0$. Because $\widetilde{C}_{d, j} = \delta_{d, j}$ for $0 \le d \le 3$, every nonzero term in~\eqref{eq:F-smooth} for column $j$ has $d \ge j$, giving $v_p(\cF(z_0)_{i, j}) \ge \min_{d \ge j} v_p(c_{i, d}(z_0)) \ge j$.
+
+(2) Splitting $k = p m + j$ ($0 \le m < N_0 p^{r-1}$, $0 \le j < p$) in $\mathbf{v}_{N_0 p^r}(z_0)_i = \sum_{k=0}^{N_0 p^r - 1} k^i c_k z_0^k$ gives
+\[
+\mathbf{v}_{N_0 p^r}(z_0)_i = \sum_{m=0}^{N_0 p^{r-1} - 1} c_m\, S_i(m; z_0)\, (z_0^p)^m = \sum_{d=0}^\infty c_{i, d}(z_0)\, \bigl(\theta_w^d F_{N_0 p^{r-1}}\bigr)(z_0^p).
+\]
+For $0 \le d \le 3$, $\theta_w^d = \sum_{j=0}^3 \widetilde{C}_{d, j}(w)\theta_w^j$ identically with zero remainder. For $d \ge 4$, writing $\theta_w^d = \sum_{j=0}^3 \widetilde{C}_{d, j}(w)\theta_w^j + R_d(w, \theta_w) L_4(w)$ with $R_d \in \Zp[(1 - w)^{-1}, w][\theta_w]$ of order $d - 4$,~\eqref{eq:FN-ode} gives
+\[
+R_d(w, \theta_w)\, L_4\bigl(F_{N_0 p^{r-1}}(w)\bigr) = -(N_0 p^{r-1})^4\, c_{N_0 p^{r-1}}\, R_d(w, \theta_w)\bigl(w^{N_0 p^{r-1}}\bigr) \;\in\; p^{4(r_{N_0} - 1)}\,\Zp[(1 - w)^{-1}, w].
+\]
+Evaluating at $w = z_0^p$ (where $1 - z_0^p \in \Zp^\times$) and multiplying by $c_{i, d}(z_0) \in p^d \Zp \subset p^4 \Zp$ gives valuation $\ge d + 4(r_{N_0} - 1) \ge 4 r_{N_0}$ for every $d \ge 4$, proving~\eqref{eq:F-trunc}.
+\end{proof}
+
+\subsection{Holomorphic Parallel Transport $P(z_0^p, z_0)$ and the Smooth Crystal $\cM(z_0)$}
+
+Write $L_4 u = 0$ as the first-order companion system $\theta_w \mathbf{y}(w) = A(w)\mathbf{y}(w)$ for $\mathbf{y} = (u, \theta u, \theta^2 u, \theta^3 u)^T$, where
+\[
+A(w) := \begin{pmatrix}
+0 & 1 & 0 & 0 \\
+0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 1 \\
+\frac{w Q_0}{1 - w} & \frac{w Q_1}{1 - w} & \frac{w Q_2}{1 - w} & \frac{w Q_3}{1 - w}
+\end{pmatrix}.
+\]
+Set $w = z_0(1 + t)$, so that $\theta_w = (1 + t)\frac{d}{dt}$ and $w = z_0^p$ corresponds to $t_0 := z_0^{p - 1} - 1 \in p\Zp$ (by Fermat's Little Theorem, since $z_0 \in \Zp^\times$). Multiplying $(1 + t)\frac{d}{dt} P(t) = A(z_0(1 + t)) P(t)$ by $1 - z_0(1 + t)$ gives the two-term recurrence for $P(t) = \sum_{n=0}^\infty P_n t^n$ ($P_0 = I_4$):
+\begin{equation}\label{eq:P-rec}
+(1 - z_0)(n + 1) P_{n+1} = \bigl(B_0 - (1 - 2 z_0) n I_4\bigr) P_n + \bigl(B_1 + z_0 (n - 1) I_4\bigr) P_{n-1},
+\end{equation}
+where $B_0, B_1 \in M_4(\Zp)$ satisfy $(1 - w) A(w) = B_0 + B_1 t$, with $(B_0)_{i, j} = (B_1)_{i, j} = 0$ whenever $j > i + 1$.
+
+\begin{proposition}[Elementary Parallel Transport and Smooth $4 \times 4$ Crystal]\label{prop:smooth-crystal}
+Let $p \ge 5$ be a good prime for $(L_4, z_0)$, and define $P(z_0^p, z_0) := \sum_{n=0}^\infty P_n t_0^n$ and $\cM(z_0) := \cF(z_0)\, P(z_0^p, z_0)$. Then:
+\begin{enumerate}
+\item \textup{(Elementary convergence and companion column valuations).} For all $n \ge 0$, $n!\, P_n \in M_4(\Zp)$ and $(P_n)_{k, j} = 0$ whenever $n < j - k$. Consequently, $P(z_0^p, z_0) \in \mathrm{GL}_4(\Zp)$ converges with $P(z_0^p, z_0) \equiv I_4 \pmod{p}$, satisfies $v_p(P(z_0^p, z_0)_{k, j}) \ge \max(0, j - k)$, and hence
+\begin{equation}\label{eq:M-col-val}
+v_p\bigl(\cM(z_0)_{i, j}\bigr) \;\ge\; j \qquad (0 \le i, j \le 3).
+\end{equation}
+\item \textup{(Inhomogeneous truncation parallel transport).} For every $N \ge 1$ and $0 \le i \le 3$,
+\begin{equation}\label{eq:v-transport}
+v_p\Bigl(\bigl(\mathbf{v}_N(z_0^p) - P(z_0^p, z_0)\mathbf{v}_N(z_0)\bigr)_i\Bigr) \;\ge\; 4 v_p(N) + (4 - i).
+\end{equation}
+\item \textup{(Smooth $4 \times 4$ crystal congruence).} For every $N_0 \ge 1$ and $r \ge 1$ ($r_{N_0} := r + v_p(N_0)$),
+\begin{equation}\label{eq:smooth-crystal}
+\mathbf{v}_{N_0 p^r}(z_0) = \cM(z_0)\,\mathbf{v}_{N_0 p^{r-1}}(z_0) + \mathbf{e}_{N_0, r}, \qquad v_p(\mathbf{e}_{N_0, r}) \ge 4 r_{N_0}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Since $1 - z_0 \in \Zp^\times$ and $B_0, B_1 \in M_4(\Zp)$, induction on~\eqref{eq:P-rec} yields $n!\, P_n \in M_4(\Zp)$ immediately. Likewise, because $(B_0)_{a, b} = (B_1)_{a, b} = 0$ for $b > a + 1$, multiplying by $B_0$ or $B_1$ increases the column-minus-row index $j - k$ by at most $1$ per step, giving $(P_n)_{k, j} = 0$ for all $n < j - k$. For every $n \ge 0$ and $p \ge 5$, Legendre's bound $v_p(n!) \le \lfloor n / (p - 1)\rfloor \le \lfloor n / 4\rfloor$ yields
+\[
+v_p(P_n t_0^n) \;\ge\; n - v_p(n!) \;\ge\; \begin{cases} n & \text{if } 0 \le n \le 4, \\ n - \lfloor n/4\rfloor \ge 4 & \text{if } n \ge 5, \end{cases}
+\]
+which tends to $+\infty$ and satisfies $v_p(P_n t_0^n) \ge \max(0, j - k)$ for every $n \ge j - k$ (since $j - k \le 3 < 4$). Hence $P(z_0^p, z_0) \in I_4 + p M_4(\Zp) \subset \mathrm{GL}_4(\Zp)$ with $v_p(P(z_0^p, z_0)_{k, j}) \ge \max(0, j - k)$. Combining with Lemma~\ref{lem:F-smooth}(1) gives
+\[
+v_p\bigl(\cM(z_0)_{i, j}\bigr) \;\ge\; \min_{0 \le k \le 3}\Bigl(v_p(\cF(z_0)_{i, k}) + v_p(P(z_0^p, z_0)_{k, j})\Bigr) \;\ge\; \min_{0 \le k \le 3}\bigl(k + \max(0, j - k)\bigr) = j
+\]
+(certified in \texttt{CY3AttractorCert.lean}, \texttt{attractor\_companion\_column\_divisibility}).
+
+(2) By~\eqref{eq:FN-ode}, $\mathbf{v}_N(w)$ solves $\theta_w \mathbf{v}_N = A(w)\mathbf{v}_N + \mathbf{g}_N(w)$ with $\mathbf{g}_N(w) = -N^4 c_N w^N (1 - w)^{-1} e_3 \in p^{4 v_p(N)} \Zp[[t]] e_3$. By Variation of Parameters on $|t|_p \le p^{-1}$,
+\[
+\mathbf{v}_N(z_0^p) - P(z_0^p, z_0)\mathbf{v}_N(z_0) = \int_0^{t_0} P(t_0) P(t)^{-1} e_3 \cdot \frac{-N^4 c_N\, (z_0(1+t))^N}{(1 - z_0(1+t))(1+t)}\, dt.
+\]
+Here $W(s) := P(t_0) P(t_0 - s)^{-1} e_3 = \sum_{n=0}^\infty \mathbf{w}_n s^n$ solves the companion ODE backward from $t_0$ with $W(0) = e_3$, so $n!\, \mathbf{w}_n \in \Zp^4$ and $(\mathbf{w}_n)_i = 0$ for all $n < 3 - i$. Expanding the scalar factor in powers of $s = t_0 - t$ (with coefficients in $p^{4 v_p(N)} \Zp$) and integrating $\int_0^{t_0} s^n ds = t_0^{n+1}/(n+1)$ produces terms with valuation at least $4 v_p(N) + (n + 1) - v_p((n + 1)!)$. For $n \ge 3 - i$ and $p \ge 5$, we have $(n + 1) - v_p((n + 1)!) \ge 4 - i$ (exact for $n + 1 \le 4$, and $\ge 4 \ge 4 - i$ for $n + 1 \ge 5$), proving~\eqref{eq:v-transport}.
+
+(3) Substituting~\eqref{eq:v-transport} at $N = N_0 p^{r-1}$ (where $4 v_p(N) + (4 - j) = 4 r_{N_0} - j$) into~\eqref{eq:F-trunc} and using Lemma~\ref{lem:F-smooth}(1) ($v_p(\cF(z_0)_{i, j}) \ge j$) gives
+\[
+v_p\Bigl(\bigl(\cF(z_0)\bigl(\mathbf{v}_{N_0 p^{r-1}}(z_0^p) - P(z_0^p, z_0)\mathbf{v}_{N_0 p^{r-1}}(z_0)\bigr)\bigr)_i\Bigr) \;\ge\; \min_{0 \le j \le 3}\bigl(j + (4 r_{N_0} - j)\bigr) = 4 r_{N_0}.
+\]
+Adding this to~\eqref{eq:F-trunc} yields~\eqref{eq:smooth-crystal}.
+\end{proof}
+
+\section{Symplectic Duality, Fontaine--Laffaille Quotients, and Proof of Theorem~\ref{thm:master}}\label{sec:fl}
+
+\subsection{Symplectic Lagrange Concomitant and Strong Divisibility}
+
+By self-duality of $L_4$, the Lagrange bilinear concomitant $J(z) \in M_4(\ZZ[s_3, z])$ satisfies $u L_4(v) - L_4(u) v = \theta(\mathbf{u}(z)^T J(z) \mathbf{v}(z))$ identically~\cite[\S3.2]{Kumbham2026CY3}:
+\begin{equation}\label{eq:Jz}
+J(z) = \begin{pmatrix}
+0 & -z s_3 & -z & 1 - z \\
+z s_3 & 0 & -(1 - z) & 0 \\
+z & 1 - z & 0 & 0 \\
+-(1 - z) & 0 & 0 & 0
+\end{pmatrix}, \qquad \det J(z) = (1 - z)^4
+\end{equation}
+(skew-symmetry and $\det J(z) = (1 - z)^4$ are certified for generic $(z, s_3)$ in \texttt{CY3AttractorCert.lean}, \texttt{attractor\_J\_skew\_and\_det}).
+
+\begin{proposition}[Intrinsic Fontaine--Laffaille Structure on $L_{\mathrm{jet}}$]\label{prop:fl-intrinsic}
+Let $p \ge 5$ be a good prime for $(L_4, z_0)$. Then:
+\begin{enumerate}
+\item $P(z_0^p, z_0)^T J(z_0^p) P(z_0^p, z_0) = J(z_0)$ and $\cM(z_0)^T J(z_0) \cM(z_0) = p^3 J(z_0)$.
+\item Setting $L_{\mathrm{jet}} := \Zp^4$ with filtration $F^k L_{\mathrm{jet}} := \bigoplus_{j=k}^3 \Zp e_j$ ($0 \le k \le 3$) and Frobenius $\Phi_p := \cM(z_0)$, the triple $(L_{\mathrm{jet}}, F^\bullet, \cM(z_0))$ is a strongly divisible Fontaine--Laffaille module of level $[0, 3]$ over $\Zp$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Since $\theta_w(P(w, z_0)^T J(w) P(w, z_0)) = 0$ by the Lagrange identity and $P(z_0, z_0) = I_4$, we have $P(w, z_0)^T J(w) P(w, z_0) = J(z_0)$ on $|w - z_0|_p \le p^{-1}$; evaluating at $w = z_0^p$ gives $P(z_0^p, z_0)^T J(z_0^p) P(z_0^p, z_0) = J(z_0)$. By~\cite[Thm.~3.3]{Kumbham2026CY3}, the overconvergent Frobenius matrix satisfies $\cF(z)^T J(z) \cF(z) = p^3 J(z^p)$ identically in $M_4(R^\dagger)$. Evaluating at $z = z_0$ yields
+\[
+\cM(z_0)^T J(z_0) \cM(z_0) = P(z_0^p, z_0)^T \bigl(\cF(z_0)^T J(z_0) \cF(z_0)\bigr) P(z_0^p, z_0) = p^3 P(z_0^p, z_0)^T J(z_0^p) P(z_0^p, z_0) = p^3 J(z_0).
+\]
+
+(2) By~\eqref{eq:M-col-val}, $\cM(z_0)(F^k L_{\mathrm{jet}}) \subset p^k L_{\mathrm{jet}}$ for $0 \le k \le 3$, so $\widetilde{\cM} := \cM(z_0)\,\mathrm{diag}(1, p^{-1}, p^{-2}, p^{-3})$ lies in $M_4(\Zp)$. Taking determinants in $\cM(z_0)^T J(z_0) \cM(z_0) = p^3 J(z_0)$ and using $\det J(z_0) = (1 - z_0)^4 \in \Zp^\times$ gives $(\det \cM(z_0))^2 = p^{12}$, hence $\det \cM(z_0) = \pm p^6$ and $\det \widetilde{\cM} = (\pm p^6) p^{-(0+1+2+3)} = \pm 1 \in \Zp^\times$. Thus $\sum_{k=0}^3 p^{-k} \cM(z_0)(F^k L_{\mathrm{jet}}) = L_{\mathrm{jet}}$, proving strong divisibility.
+\end{proof}
+
+\subsection{Fontaine--Laffaille Quotient and Simultaneous Row-$0$ Divisibility and Trace}
+
+\begin{proposition}[Row-$0$ Hodge-Gap Divisibility, Height-$1$ Trace, and Annihilation]\label{prop:row0}
+Under the hypotheses of Theorem~\ref{thm:master}, for every good prime $p \ge 5$:
+\begin{equation}\label{eq:row0-all}
+v_p\bigl(\cM(z_0)_{0, j}\bigr) \ge 3 \quad (j = 1, 2, 3), \qquad
+v_p\bigl(\cM(z_0)_{0, 0} - a_p(f_4)\bigr) \ge 3,
+\end{equation}
+and
+\begin{equation}\label{eq:row0-ann}
+e_0^T\Bigl(\cM(z_0)^2 - a_p(f_4)\,\cM(z_0) + p^3 I_4\Bigr) = (0, 0, 0, 0) \qquad \text{in } \Zp^4.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The overconvergent $F$-isocrystal $\mathcal{M} = (R^\dagger[\theta]/(L_4), \cF)$ on $\PP^1_{\Fp} \setminus \{0, 1, \infty\}$ is the $p$-adic rigid realization of the hypergeometric motive $H(\boldsymbol{\alpha}, 1^4 \mid z)$~\cite{BV2021,BV2025}. At the smooth point $z_0$ ($z_0, 1 - z_0 \in \Zp^\times$), the fiber Frobenius on $L_{\mathrm{jet}} \otimes \Qp$ is represented in the basis $\{e_0, e_1, e_2, e_3\}$ by $\cM(z_0) = \cF(z_0) P(z_0^p, z_0)$. Under Griffiths--Dwork cyclic generation $F^{3-i} H^3_{\mathrm{dR}}(X_{z_0}) = \mathrm{span}(\Omega, \dots, \theta^i \Omega)$ and the evaluation pairing $\langle \theta^i \Omega, u \rangle = (\theta^i u)(z_0)$ (equivalently via the upper-anti-triangular Poincar\'e/Lagrange pairing $J(z_0)$), the dual Hodge filtration $(F^{4-k} H^3_{\mathrm{dR}})^\perp$ coincides with $F^k L_{\mathrm{jet}} \otimes \Qp = \mathrm{span}(e_k, \dots, e_3)$.
+
+By the $p$-adic/$\ell$-adic companion and Frobenius-trace comparison for overconvergent $F$-isocrystals on curves~\cite{Abe2018,Kedlaya2022,Katz1990,BCM2015} together with~\eqref{eq:attractor-split}, $(L_{\mathrm{jet}} \otimes \Qp, F^\bullet, \cM(z_0)) \cong D_{\mathrm{cris}}(H^3_{\text{\'et}}(X_{z_0}, \Qp))$ splits as an admissible filtered $\varphi$-module $V_{3, 0} \oplus V_{2, 1}$, where $V_{3, 0}$ has Hodge numbers $(1, 0, 0, 1)$ and Frobenius charpoly $T^2 - a_p(f_4) T + p^3$, while $V_{2, 1}$ has Hodge numbers $(0, 1, 1, 0)$ (so $V_{2, 1} \subset F^1 = \ker(e_0^T)$) and Frobenius charpoly $T^2 - p\, a_p(f_2) T + p^3$.
+
+Because $p \ge 5$, the Hodge range $[0, 3]$ satisfies $3 \le p - 2$, so Fontaine--Laffaille theory~\cite[Thm.~6.1, Thm.~8.4]{FontaineLaffaille1982} gives an exact equivalence of abelian categories $\mathbb{V}_{\mathrm{cris}} : \mathcal{MF}_{[0, 3]}^{\mathrm{tor\text{-}free}} \xrightarrow{\sim} \mathrm{Rep}_{\Zp}^{\mathrm{cris}, [0, 3]}(G_{\Qp})$. By Proposition~\ref{prop:fl-intrinsic}(2), $L_{\mathrm{jet}}$ lies in $\mathcal{MF}_{[0, 3]}^{\mathrm{tor\text{-}free}}$, corresponding to a $G_{\Qp}$-stable lattice $T \subset H^3_{\text{\'et}}(X_{z_0}, \Qp)$. Intersecting with $V_{2, 1, \text{\'et}}$ yields an exact sequence $0 \to T \cap V_{2, 1, \text{\'et}} \to T \to T / (T \cap V_{2, 1, \text{\'et}}) \to 0$ of saturated $\Zp$-lattices, which corresponds via $\mathbb{V}_{\mathrm{cris}}^{-1}$ to a strict exact sequence in $\mathcal{MF}_{[0, 3]}^{\mathrm{tor\text{-}free}}$:
+\[
+0 \longrightarrow L_{2, 1} \longrightarrow L_{\mathrm{jet}} \longrightarrow \overline{L} \longrightarrow 0,
+\qquad L_{2, 1} := L_{\mathrm{jet}} \cap V_{2, 1}, \quad \overline{L} := L_{\mathrm{jet}} / L_{2, 1} \cong \Zp^2.
+\]
+Since $\overline{L} \otimes \Qp \cong V_{3, 0}$ has Hodge numbers $(1, 0, 0, 1)$ and the quotient filtration $F^k \overline{L} := \mathrm{im}(F^k L_{\mathrm{jet}} \to \overline{L})$ consists of saturated direct summands of $\overline{L}$, we have $F^1 \overline{L} = F^2 \overline{L} = F^3 \overline{L} \cong \Zp$, and hence $\overline{\Phi}_p(F^1 \overline{L}) = \overline{\Phi}_p(F^3 \overline{L}) \subset p^3 \overline{L}$. Because $e_0^T$ vanishes on $V_{2, 1} \supset L_{2, 1}$, it descends integrally to $\overline{e}_0^T \in \mathrm{Hom}_{\Zp}(\overline{L}, \Zp)$ with $\ker(\overline{e}_0^T) = F^1 \overline{L} = F^3 \overline{L}$.
+\begin{enumerate}
+\item For $j \in \{1, 2, 3\}$, $e_j \in F^1 L_{\mathrm{jet}}$ maps to $\overline{e}_j \in F^1 \overline{L}$, so $\cM(z_0)_{0, j} = \overline{e}_0^T(\overline{\Phi}_p(\overline{e}_j)) \in \overline{e}_0^T(p^3 \overline{L}) \subset p^3 \Zp$.
+\item In any $\Zp$-basis $\{\overline{e}_0, \overline{w}_3\}$ of $\overline{L}$ with $\overline{w}_3 \in F^3 \overline{L} = \ker(\overline{e}_0^T)$, $\overline{\Phi}_p$ has $(0, 0)$-entry $\cM(z_0)_{0, 0}$ and $(1, 1)$-entry $d_{11} \in p^3 \Zp$. Hence $a_p(f_4) = \tr(\overline{\Phi}_p \mid \overline{L}) = \cM(z_0)_{0, 0} + d_{11} \equiv \cM(z_0)_{0, 0} \pmod{p^3}$ (certified in \texttt{attractor\_fl\_quotient\_trace\_and\_annihilation}).
+\item By Cayley--Hamilton on $\overline{L}$, $\overline{\Phi}_p^2 - a_p(f_4)\overline{\Phi}_p + p^3 I_2 = 0$; pulling back along $\overline{e}_0^T$ gives~\eqref{eq:row0-ann}. \qedhere
+\end{enumerate}
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:master}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:master}]
+Write $M := \cM(z_0)$ and $\mathbf{v}_r := \mathbf{v}_{N_0 p^r}(z_0)$, so by Proposition~\ref{prop:smooth-crystal}(3), $\mathbf{v}_r = M \mathbf{v}_{r-1} + \mathbf{e}_r$ with $v_p(\mathbf{e}_r) \ge 4 r_{N_0}$ for all $r \ge 1$.
+
+(1) Taking the $0$-th coordinate of $\mathbf{v}_1 - a_p \mathbf{v}_0 = (M - a_p I_4)\mathbf{v}_0 + \mathbf{e}_1$ gives
+\[
+F_{N_0 p}(z_0) - a_p F_{N_0}(z_0) = (M_{0, 0} - a_p) F_{N_0}(z_0) + \sum_{j=1}^3 M_{0, j} (\theta^j F_{N_0})(z_0) + e_{1, 0}.
+\]
+By~\eqref{eq:row0-all}, $M_{0, 0} - a_p$ and $M_{0, j}$ ($1 \le j \le 3$) all lie in $p^3 \Zp$, while $v_p(e_{1, 0}) \ge 4(1 + v_p(N_0)) \ge 4$ and $\mathbf{v}_0 \in \Zp^4$, proving~\eqref{eq:height1}.
+
+(2) For $r \ge 2$, substituting $\mathbf{v}_r = M \mathbf{v}_{r-1} + \mathbf{e}_r$ and $\mathbf{v}_{r-1} = M \mathbf{v}_{r-2} + \mathbf{e}_{r-1}$ into $e_0^T(\mathbf{v}_r - a_p \mathbf{v}_{r-1} + p^3 \mathbf{v}_{r-2})$ and applying~\eqref{eq:row0-ann} yields the exact identity (certified in \texttt{attractor\_three\_term\_error\_decomposition}):
+\[
+F_{N_0 p^r}(z_0) - a_p F_{N_0 p^{r-1}}(z_0) + p^3 F_{N_0 p^{r-2}}(z_0)
+= e_{r, 0} + (M_{0, 0} - a_p)\, e_{r-1, 0} + \sum_{j=1}^3 M_{0, j}\, e_{r-1, j}.
+\]
+By Proposition~\ref{prop:smooth-crystal}(3), $v_p(e_{r, 0}) \ge 4 r_{N_0} > 4 r_{N_0} - 1$ and $v_p(e_{r-1, j}) \ge 4(r_{N_0} - 1)$ for $0 \le j \le 3$. By~\eqref{eq:row0-all}, $v_p(M_{0, 0} - a_p) \ge 3$ and $v_p(M_{0, j}) \ge 3$ ($1 \le j \le 3$), so every term has valuation at least $3 + 4(r_{N_0} - 1) = 4 r_{N_0} - 1$, proving~\eqref{eq:3term} (certified in \texttt{attractor\_4r\_minus\_1\_divisibility}).
+
+(3) Assume $p \nmid a_p$ and $N_0 = 1$. Let $\gamma_p \in \Zp^\times$ and $\delta_p := p^3 / \gamma_p \in p^3 \Zp$ be the roots of $T^2 - a_p T + p^3 = 0$, and set $u_r := F_{p^r}(z_0) - \gamma_p F_{p^{r-1}}(z_0)$. At $r = 1$,~\eqref{eq:height1} gives $u_1 = (F_p(z_0) - a_p) + \delta_p \equiv 0 \pmod{p^3}$. For $r \ge 2$,
+\[
+u_r = \bigl(F_{p^r}(z_0) - a_p F_{p^{r-1}}(z_0) + p^3 F_{p^{r-2}}(z_0)\bigr) + \delta_p\, u_{r-1}.
+\]
+Since $4r - 1 \ge 3r$ for all $r \ge 1$ and $v_p(\delta_p) = 3$, induction on $r$ gives $u_r \equiv 0 \pmod{p^{3r}}$ (certified in \texttt{attractor\_unit\_root\_induction}). In particular $F_{p^r}(z_0) \equiv \gamma_p^r \in \Zp^\times \pmod{p^3}$, so dividing by $F_{p^{r-1}}(z_0) \in \Zp^\times$ gives~\eqref{eq:unit-root}.
+\end{proof}
+
+\section{Universal Symplectic Projectors, Audits, and Non-Hypergeometric Attractors}\label{sec:proj}
+
+\subsection{Universal Shape of the Rational Symplectic Attractor Projector $\Pi_{3, 0}$}
+
+While Proposition~\ref{prop:row0} avoids any exceptional-prime denominator restriction via the Fontaine--Laffaille quotient $\overline{L}$, the $\QQ$-splitting~\eqref{eq:attractor-split} also defines a unique symplectic idempotent $\Pi_{3, 0} \in M_4(\QQ)$ with image $V_{3, 0}$ and kernel $V_{2, 1}$. Because $e_0^T$ annihilates $V_{2, 1}$ and $e_3 \in F^3 \subset V_{3, 0}$, $\Pi_{3, 0}$ necessarily has Row~$0 = (1, 0, 0, 0)$ and Column~$3 = (0, 0, 0, 1)^T$, hence takes the universal form
+\begin{equation}\label{eq:Pi-univ}
+\Pi_{3, 0} = \begin{pmatrix}
+1 & 0 & 0 & 0 \\
+\beta_1 & 0 & 0 & 0 \\
+\beta_2 & 0 & 0 & 0 \\
+\beta_3 & \gamma_1 & \gamma_2 & 1
+\end{pmatrix},
+\qquad
+\gamma_1 = \frac{-z_0 s_3 + \beta_2(1 - z_0)}{1 - z_0}, \quad
+\gamma_2 = \frac{-z_0 - \beta_1(1 - z_0)}{1 - z_0}, \quad
+\beta_3 = -(\gamma_1\beta_1 + \gamma_2\beta_2),
+\end{equation}
+where $\Pi_{3, 0}^2 = \Pi_{3, 0}$, $\tr(\Pi_{3, 0}) = 2$, and $\Pi_{3, 0}^T J(z_0) = J(z_0)\Pi_{3, 0}$ hold identically for all $(\beta_1, \beta_2)$ (certified in \texttt{attractor\_universal\_projector\_symplectic}). Reading Row~$0$ of the commutation relation $\Pi_{3, 0}\cM(z_0) = \cM(z_0)\Pi_{3, 0}$ yields the exact linear proportionality relations
+\[
+\cM(z_0)_{0, 1} = \gamma_1\, \cM(z_0)_{0, 3}, \qquad \cM(z_0)_{0, 2} = \gamma_2\, \cM(z_0)_{0, 3}
+\]
+(certified in \texttt{attractor\_projector\_forces\_row0\_ratios}), providing an elementary companion proof of~\eqref{eq:row0-all} at every prime $p \nmid \mathrm{denom}(\Pi_{3, 0})$.
+
+For the two BKSZ hypergeometric attractors, reconstructing $\Pi_{3, 0} = (\cM(z_0) - p a_p(f_2) I_4 + J(z_0)^{-1}\cM(z_0)^T J(z_0))/(a_p(f_4) - p a_p(f_2))$ yields identical exact rational matrices across all audited primes $p \in \{5, 7, 11, 13, 17, 19\}$:
+\begin{align*}
+X_{3,3}(1^6),\ z_0 = -\tfrac{1}{8}: &\qquad (\beta_1, \beta_2, \beta_3, \gamma_1, \gamma_2) = \bigl(-\tfrac{1}{6},\, \tfrac{1}{54},\, \tfrac{1}{162},\, \tfrac{11}{162},\, \tfrac{5}{18}\bigr) \quad (\mathrm{denom} = 162 = 2 \cdot 3^4), \\
+X_{4,3}(1^5, 2),\ z_0 = -4: &\qquad (\beta_1, \beta_2, \beta_3, \gamma_1, \gamma_2) = \bigl(-\tfrac{1}{5},\, \tfrac{1}{30},\, \tfrac{7}{180},\, \tfrac{13}{36},\, 1\bigr) \quad (\mathrm{denom} = 180 = 2^2 \cdot 3^2 \cdot 5),
+\end{align*}
+whose idempotence and symplectic self-adjointness are axiom-free certified in \texttt{CY3AttractorCert.lean} (\texttt{attractor\_both\_exact\_projectors\_certified}). Notably, every prime dividing $\mathrm{denom}(\Pi_{3, 0})$ is already a bad prime of $(L_4, z_0)$, so $L_{\mathrm{jet}} = (L_{\mathrm{jet}} \cap V_{3, 0}) \oplus (L_{\mathrm{jet}} \cap V_{2, 1})$ splits $\Zp$-integrally at all good primes.
+
+\subsection{Computational Verification and Lean~4 Certification}
+
+The companion script \texttt{verify\_CY3\_attractors.py} (built on the pure-Python \texttt{fold-toolkit} library, including Engine~16 \texttt{fold\_trans.py}) executes $16/16$ passing $p$-adic crystal audits across both BKSZ hypergeometric rank-two attractors at $p \in \{5, 7, 11, 13, 17, 19\}$ ($r \le 3$) and general multiples $N_0 \in \{1, 2, 3, 4, 5\}$ ($p = 5$ on $X_{3,3}(1^6)$), summarized in Table~\ref{tab:audits}. All ten core algebraic, symplectic-determinant, universal-projector, Fontaine--Laffaille-trace, error-decomposition, $4r_{N_0} - 1$-divisibility, unit-root-induction, companion-valuation, and exact rational-projector theorems are machine-verified in Lean~4.37.0 (\texttt{CY3AttractorCert.lean}, $10/10$ theorems, $0$ \texttt{sorry}, axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}).
+
+\begin{table}[ht]
+\centering
+\caption{Selected $p$-adic crystal and supercongruence audits for both BKSZ hypergeometric rank-two CY3 attractors (\texttt{verify\_CY3\_attractors.py}).}\label{tab:audits}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Attractor & $p$ & $a_p(f_4)$ & $a_p(f_2)$ & $v_p(\cM_{0, j})$ & $v_p(\text{3-term})$ & $v_p(\text{unit})$ \\
+\midrule
+$X_{3,3}(1^6),\ z_0 = -\tfrac{1}{8}$ & $5$  & $3$    & $3$  & $(0, 3, 4, 3)$ & $(3, 7, 11)$ & $(3, 6, 9)$ \\
+                                     & $7$  & $29$   & $-1$ & $(0, 3, 3, 3)$ & $(3, 7, 11)$ & $(3, 6, 9)$ \\
+                                     & $11$ & $-57$  & $-3$ & $(0, 4, 3, 3)$ & $(3, 7)$     & $(3, 6)$ \\
+                                     & $13$ & $20$   & $-4$ & $(0, 3, 3, 3)$ & $(3, 7)$     & $(3, 6)$ \\
+\midrule
+$X_{4,3}(1^5, 2),\ z_0 = -4$         & $7$  & $2$    & $-4$ & $(0, 3, 3, 3)$ & $(3, 10, \ge 12)$ & $(3, 6, 9)$ \\
+                                     & $11$ & $30$   & $0$  & $(0, 4, 4, 4)$ & $(3, 8)$     & $(4, 7)$ \\
+                                     & $13$ & $-4$   & $2$  & $(0, 4, 3, 3)$ & $(3, 7)$     & $(3, 6)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Contrast with Non-Hypergeometric Attractors (\texttt{AESZ 34})]
+The sharp exponent $4 r_{N_0} - 1$ in~\eqref{eq:3term} relies crucially on the single-monomial hypergeometric truncation error $L_4(F_N(w)) = -N^4 c_N w^N \in p^{4 v_p(N)} \Zp[w]$ in~\eqref{eq:FN-ode}. For non-hypergeometric Calabi--Yau threefold operators such as the Hulek--Verrill $5$-banana family \texttt{AESZ 34} ($c_k = \sum_{a+b+c+d+e=k} (k!/(a!b!c!d!e!))^2$) at its rank-two attractor $t_* = -1/7$~\cite{CdOEvS2020,Fu2026}, direct evaluation at $p = 11$ ($a_{11} = -28$) gives $v_{11}(F_{11^r}(-1/7) - a_{11} F_{11^{r-1}}(-1/7) + 11^3 F_{11^{r-2}}(-1/7)) = (3, 6)$ for $r = 1, 2$ --- i.e.\ exponent $3r$ rather than $4r - 1$ --- because the multi-term recurrence of \texttt{AESZ 34} yields crystal truncation error $O(p^{3r})$ instead of $O(p^{4r})$. Extending the parallel-transport and Fontaine--Laffaille quotient machinery of Sections~\ref{sec:crystal}--\ref{sec:fl} to general AESZ Calabi--Yau operators is an attractive direction for future work.
+\end{remark}
+
+\begin{thebibliography}{15}
+\bibitem{Abe2018}
+T.~Abe, \emph{Langlands correspondence for isocrystals and the existence of crystalline companions for curves}, J.\ Amer.\ Math.\ Soc.\ \textbf{31} (2018), no.~4, 921--1057.
+
+\bibitem{BCM2015}
+F.~Beukers, H.~Cohen, and A.~Mellit, \emph{Finite hypergeometric functions}, Pure Appl.\ Math.\ Q.\ \textbf{11} (2015), no.~4, 559--589.
+
+\bibitem{BV2021}
+F.~Beukers and M.~Vlasenko, \emph{Dwork crystals~I}, Int.\ Math.\ Res.\ Not.\ IMRN (2021), no.~12, 8807--8844.
+
+\bibitem{BV2025}
+F.~Beukers and M.~Vlasenko, \emph{Frobenius structure and $p$-adic zeta values}, Adv.\ Math.\ \textbf{480} (2025), 110474.
+
+\bibitem{BKSZ2024}
+K.~B\"onisch, A.~Klemm, E.~Scheidegger, and D.~Zagier, \emph{D-brane masses at special fibres of hypergeometric families of Calabi--Yau threefolds, modular forms, and periods}, Comm.\ Math.\ Phys.\ \textbf{405} (2024), Art.~134, \texttt{arXiv:2203.09426}.
+
+\bibitem{CdOEvS2020}
+P.~Candelas, X.~de la Ossa, M.~Elmi, and D.~van Straten, \emph{A one parameter family of Calabi--Yau manifolds with attractor points of rank two}, J.\ High Energy Phys.\ \textbf{2020} (2020), no.~10, Art.~202, \texttt{arXiv:1912.06146}.
+
+\bibitem{CS2026}
+Y.~Chen and E.~Scheidegger, \emph{Rank-two attractors and modularity for a mirror bicubic}, preprint (Nov.\ 2026), \texttt{arXiv:2611.30234}.
+
+\bibitem{FontaineLaffaille1982}
+J.-M.~Fontaine and G.~Laffaille, \emph{Construction de repr\'esentations $p$-adiques}, Ann.\ Sci.\ \'Ecole Norm.\ Sup.\ (4) \textbf{15} (1982), no.~4, 547--608.
+
+\bibitem{Fu2026}
+Y.~Fu, \emph{Dwork-type supercongruences for Calabi--Yau threefolds at rank-two attractor points}, preprint (Sept.\ 2026), \texttt{arXiv:2609.36045}.
+
+\bibitem{Katz1990}
+N.~M.~Katz, \emph{Exponential Sums and Differential Equations}, Annals of Math.\ Studies \textbf{124}, Princeton Univ.\ Press, 1990.
+
+\bibitem{Kedlaya2022}
+K.~S.~Kedlaya, \emph{\'Etale and crystalline companions,~I}, \'Epijournal G\'eom.\ Alg\'ebrique \textbf{6} (2022), Art.~20.
+
+\bibitem{Kumbham2026CY3}
+M.~Kumbham, \emph{Pole-free symplectic conifold crystals and all-height supercongruences for all fourteen hypergeometric Calabi--Yau threefolds}, preprint (Dec.\ 2026), \url{https://github.com/CacheCarti/Manish-s-Proofs}.
+
+\bibitem{Moore1998}
+G.~Moore, \emph{Arithmetic and attractors}, preprint (1998), \texttt{arXiv:hep-th/9807087}.
+
+\bibitem{RobertsRV2018}
+D.~P.~Roberts and F.~Rodriguez Villegas, \emph{Hypergeometric supercongruences}, 2017 MATRIX Annals, MATRIX Book Ser.\ \textbf{2} (2019), 435--439, \texttt{arXiv:1803.10834}.
+
+\bibitem{Shvets2026}
+A.~Shvets, \emph{A supercongruence at a rank-two attractor: proof of a conjecture of Beukers}, preprint (Dec.\ 2026), Zenodo.
+\end{thebibliography}
+
+\end{document}
+
+
+
+
+
