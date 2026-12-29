@@ -217,10 +217,56 @@ def verify_A3_supersingular(p: int, max_r: int, prec: int):
         print(f"  r={r}: v_p(S_r - p^4 S_{{r-2}}) = {v1} [== {5*r-2} PASS], v_p((S3+S1)_r - p^4 (S3+S1)_{{r-2}}) = {v3} [== {5*r-4} PASS]")
 
 
+def verify_D3_finite_exceptions():
+    """Verify the finite rational evaluations cited in Theorems 1.3(2) & 1.4(3):
+    (a) v_p(B_1^half(u) - S_1 d_3(u)) >= 6 at p in {7, 13, 19, 31} (u=1,3 for p=7; u=1,2 for p=13,19,31);
+    (b) v_p(S_1^(3) - S_1^(1)) == 1 at all six bad primes p in {7, 13, 19, 31, 61, 631}."""
+    print("[Theorems 1.3(2) & 1.4(3) Finite Exception Audits]")
+    for p, u_list in [(7, [1, 3]), (13, [1, 2]), (19, [1, 2]), (31, [1, 2])]:
+        mod = p ** 8
+        m1 = (p - 1) // 3
+        max_k = p * max(u_list) + m1
+        vals, units = [0] * (max_k + 1), [1] * (max_k + 1)
+        for k in range(1, max_k + 1):
+            num, den = 3 * k - 2, 3 * k
+            vn, vd = vp(num, p), vp(den, p)
+            vals[k] = vals[k - 1] + vn - vd
+            units[k] = (units[k - 1] * (num // (p ** vn)) * inv_mod((den // (p ** vd)) % mod, mod)) % mod
+        def d3_m(k):
+            if 6 * vals[k] >= 8:
+                return 0
+            return ((6 * k + 1) * pow(p, 6 * vals[k], mod) * pow(units[k], 6, mod)) % mod
+        S1 = sum(d3_m(j) for j in range(m1 + 1)) % mod
+        vs = []
+        for u in u_list:
+            Bh = sum(d3_m(p * u + j) for j in range(m1 + 1)) % mod
+            v_err = vp((Bh - S1 * d3_m(u)) % mod, p)
+            assert v_err >= 6, f"Failed at p={p}, u={u}: v={v_err}"
+            vs.append(v_err)
+        print(f"  p={p:2d}, u={u_list}: v_p(B_1^half(u) - S_1 d_3(u)) = {vs}  [ALL >= 6 PASS]")
+
+    for p in [7, 13, 19, 31, 61, 631]:
+        m1 = (p - 1) // 3
+        m2 = p * p
+        cur = 1
+        s1, s3 = 0, 0
+        for k in range(m1 + 1):
+            ak = pow(cur, 6, m2)
+            t = (6 * k + 1) % m2
+            s1 = (s1 + t * ak) % m2
+            s3 = (s3 + pow(t, 3, m2) * ak) % m2
+            if k < m1:
+                cur = (cur * (3 * k + 1) * inv_mod(3 * (k + 1), m2)) % m2
+        diff = (s3 - s1) % m2
+        assert diff % p == 0 and diff != 0, f"v_p(S1^3 - S1^1) != 1 at p={p}"
+    print("  All six primes {7, 13, 19, 31, 61, 631}: v_p(S_1^(3) - S_1^(1)) == 1  [PASS]")
+
+
 if __name__ == "__main__":
     verify_D3_conifold(7, max_r=4, prec=25, D_max=32)
     verify_D3_conifold(13, max_r=3, prec=20, D_max=25)
     verify_A3_supersingular(7, max_r=4, prec=24)
     verify_A3_supersingular(11, max_r=3, prec=18)
-    print("\nALL CONIFOLD (D.3) AND SUPERSINGULAR (A.3) AUDITS PASSED 100%!")
+    verify_D3_finite_exceptions()
+    print("\nALL CONIFOLD (D.3), SUPERSINGULAR (A.3), AND FINITE-EXCEPTION AUDITS PASSED 100%!")
 
