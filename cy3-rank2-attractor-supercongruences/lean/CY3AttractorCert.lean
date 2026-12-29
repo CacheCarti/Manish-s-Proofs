@@ -51,43 +51,109 @@ theorem attractor_universal_projector_symplectic (z s3 b1 b2 : Int) :
       | 3, 0 => b3     | 3, 1 => g1 | 3, 2 => g2 | 3, 3 => D
       | _, _ => 0
     (P 0 0 + P 1 1 + P 2 2 + P 3 3 = 2 * D) ∧
-    (P 3 0 * P 0 0 + P 3 1 * P 1 0 + P 3 2 * P 2 0 + P 3 3 * P 3 0 = D * P 3 0) ∧
-    (P 3 0 * P 0 1 + P 3 1 * P 1 1 + P 3 2 * P 2 1 + P 3 3 * P 3 1 = D * P 3 1) ∧
-    (P 3 0 * P 0 2 + P 3 1 * P 1 2 + P 3 2 * P 2 2 + P 3 3 * P 3 2 = D * P 3 2) ∧
+    (∀ i < 4, ∀ j < 4,
+      P i 0 * P 0 j + P i 1 * P 1 j + P i 2 * P 2 j + P i 3 * P 3 j = D * P i j) ∧
     (∀ i < 4, ∀ j < 4,
       P 0 i * Jz z s3 0 j + P 1 i * Jz z s3 1 j + P 2 i * Jz z s3 2 j + P 3 i * Jz z s3 3 j =
       Jz z s3 i 0 * P 0 j + Jz z s3 i 1 * P 1 j + Jz z s3 i 2 * P 2 j + Jz z s3 i 3 * P 3 j) := by
   dsimp only
-  refine ⟨by simp; omega, by simp; grind, by simp; try grind, by simp; try grind, ?_⟩
-  intro i hi j hj
-  match i, j with
-  | 0, 0 | 0, 1 | 0, 2 | 0, 3
-  | 1, 0 | 1, 1 | 1, 2 | 1, 3
-  | 2, 0 | 2, 1 | 2, 2 | 2, 3
-  | 3, 0 | 3, 1 | 3, 2 | 3, 3 => simp [Jz]; try grind
-  | i + 4, _ => omega
-  | _, j + 4 => omega
+  refine ⟨by simp; omega, ?_, ?_⟩
+  · intro i hi j hj
+    match i, j with
+    | 0, 0 | 0, 1 | 0, 2 | 0, 3
+    | 1, 0 | 1, 1 | 1, 2 | 1, 3
+    | 2, 0 | 2, 1 | 2, 2 | 2, 3
+    | 3, 0 | 3, 1 | 3, 2 | 3, 3 => simp; try grind
+    | i + 4, _ => omega
+    | _, j + 4 => omega
+  · intro i hi j hj
+    match i, j with
+    | 0, 0 | 0, 1 | 0, 2 | 0, 3
+    | 1, 0 | 1, 1 | 1, 2 | 1, 3
+    | 2, 0 | 2, 1 | 2, 2 | 2, 3
+    | 3, 0 | 3, 1 | 3, 2 | 3, 3 => simp [Jz]; try grind
+    | i + 4, _ => omega
+    | _, j + 4 => omega
 
-/-- Theorem 3: Commutation Pi_{3,0} * M = M * Pi_{3,0} forces exact Row-0 ratios
-    D * M_{0,1} = g1 * M_{0,3} and D * M_{0,2} = g2 * M_{0,3}. -/
+/-- Theorem 3: Full 4x4 commutation P * M = M * P (for the scaled projector P = D * Pi_{3,0})
+    DERIVES exact Row-0 ratios D * M_{0,1} = M_{0,3} * g1 and D * M_{0,2} = M_{0,3} * g2,
+    transmitting p^3-divisibility from M_{0,3} to D * M_{0,1} and D * M_{0,2}. -/
 theorem attractor_projector_forces_row0_ratios
-    (D g1 g2 m01 m02 m03 p : Int)
-    (h1 : D * m01 = m03 * g1) (h2 : D * m02 = m03 * g2)
-    (hp : p ^ 3 ∣ m03) :
-    (p ^ 3 ∣ D * m01) ∧ (p ^ 3 ∣ D * m02) := by
+    (D b1 b2 b3 g1 g2 p : Int)
+    (M : Nat → Nat → Int)
+    (h_comm :
+      let P : Nat → Nat → Int
+        | 0, 0 => D      | 0, 1 => 0  | 0, 2 => 0  | 0, 3 => 0
+        | 1, 0 => D * b1 | 1, 1 => 0  | 1, 2 => 0  | 1, 3 => 0
+        | 2, 0 => D * b2 | 2, 1 => 0  | 2, 2 => 0  | 2, 3 => 0
+        | 3, 0 => b3     | 3, 1 => g1 | 3, 2 => g2 | 3, 3 => D
+        | _, _ => 0
+      ∀ i < 4, ∀ j < 4,
+        P i 0 * M 0 j + P i 1 * M 1 j + P i 2 * M 2 j + P i 3 * M 3 j =
+        M i 0 * P 0 j + M i 1 * P 1 j + M i 2 * P 2 j + M i 3 * P 3 j)
+    (hp : p ^ 3 ∣ M 0 3) :
+    (D * M 0 1 = M 0 3 * g1) ∧ (D * M 0 2 = M 0 3 * g2) ∧
+    (p ^ 3 ∣ D * M 0 1) ∧ (p ^ 3 ∣ D * M 0 2) := by
+  have h01 := h_comm 0 (by omega) 1 (by omega)
+  have h02 := h_comm 0 (by omega) 2 (by omega)
+  simp only [Int.zero_mul, Int.mul_zero, Int.add_zero, Int.zero_add] at h01 h02
   rcases hp with ⟨k, hk⟩
-  exact ⟨⟨k * g1, by rw [h1, hk]; grind⟩, ⟨k * g2, by rw [h2, hk]; grind⟩⟩
+  refine ⟨h01, h02, ⟨k * g1, by rw [h01, hk]; grind⟩, ⟨k * g2, by rw [h02, hk]; grind⟩⟩
 
-/-- Theorem 4: Fontaine-Laffaille quotient 2x2 trace identity:
-    a_p = tr(Phi_bar) = m00 + d11 with p^3 | d11 implies p^3 | (m00 - a_p). -/
+/-- Theorem 4: Fontaine-Laffaille quotient 2x2 restriction — proves ALL THREE parts of
+    Proposition 3.2 simultaneously! Given a quotient projection q : Z^4 -> Z^2 in basis
+    {e0_bar, w3_bar} (so q0(e_j) = delta_{0,j} and q1(e_0) = 0) intertwining M with
+    Phi = [[a, b], [c, d]] satisfying tr(Phi) = a + d = ap, det(Phi) = a*d - b*c = p^3,
+    and Phi(w3_bar) in p^3 Lbar (so p^3 | b and p^3 | d):
+    (1) p^3 | M 0 1, p^3 | M 0 2, p^3 | M 0 3 (Row-0 Hodge-gap divisibility),
+    (2) p^3 | (M 0 0 - ap) (height-1 trace congruence), AND
+    (3) e_0^T (M^2 - ap * M + p^3 * I_4) = (0, 0, 0, 0) (2x2 Cayley-Hamilton pullback)! -/
 theorem attractor_fl_quotient_trace_and_annihilation
-    (p ap m00 d11 : Int)
-    (htr : m00 + d11 = ap)
-    (hd : p ^ 3 ∣ d11) :
-    p ^ 3 ∣ (m00 - ap) := by
-  rcases hd with ⟨k, hk⟩
-  refine ⟨-k, ?_⟩
-  grind
+    (p ap a b c d : Int)
+    (M : Nat → Nat → Int)
+    (q1 : Nat → Int)
+    (htr : a + d = ap)
+    (hdet : a * d - b * c = p ^ 3)
+    (hb : p ^ 3 ∣ b)
+    (hd : p ^ 3 ∣ d)
+    (hq10 : q1 0 = 0)
+    (hq0 : ∀ j < 4, M 0 j = a * (if j = 0 then 1 else 0) + b * q1 j)
+    (hq1 : ∀ j < 4,
+      q1 0 * M 0 j + q1 1 * M 1 j + q1 2 * M 2 j + q1 3 * M 3 j =
+      c * (if j = 0 then 1 else 0) + d * q1 j) :
+    (p ^ 3 ∣ M 0 1) ∧ (p ^ 3 ∣ M 0 2) ∧ (p ^ 3 ∣ M 0 3) ∧
+    (p ^ 3 ∣ (M 0 0 - ap)) ∧
+    (∀ j < 4,
+      (M 0 0 * M 0 j + M 0 1 * M 1 j + M 0 2 * M 2 j + M 0 3 * M 3 j) -
+      ap * M 0 j + (if j = 0 then p ^ 3 else 0) = 0) := by
+  have hm0 := hq0 0 (by omega)
+  have hm1 := hq0 1 (by omega)
+  have hm2 := hq0 2 (by omega)
+  have hm3 := hq0 3 (by omega)
+  simp only [↓reduceIte, show (1 : Nat) ≠ 0 by omega, show (2 : Nat) ≠ 0 by omega,
+             show (3 : Nat) ≠ 0 by omega, Int.mul_one, Int.mul_zero, Int.zero_add,
+             hq10, Int.add_zero] at hm0 hm1 hm2 hm3
+  rcases hb with ⟨kb, hkb⟩
+  rcases hd with ⟨kd, hkd⟩
+  refine ⟨⟨kb * q1 1, by rw [hm1, hkb]; grind⟩,
+          ⟨kb * q1 2, by rw [hm2, hkb]; grind⟩,
+          ⟨kb * q1 3, by rw [hm3, hkb]; grind⟩,
+          ⟨-kd, by rw [hm0, ← htr, hkd]; grind⟩, ?_⟩
+  intro j hj
+  have h0j := hq0 j hj
+  have h1j := hq1 j hj
+  rw [hm0, hm1, hm2, hm3]
+  have hpull :
+      a * M 0 j + b * q1 1 * M 1 j + b * q1 2 * M 2 j + b * q1 3 * M 3 j =
+      a * M 0 j + b * (q1 0 * M 0 j + q1 1 * M 1 j + q1 2 * M 2 j + q1 3 * M 3 j) := by
+    rw [hq10]; grind
+  rw [hpull, h1j, h0j]
+  by_cases hj0 : j = 0
+  · subst hj0
+    simp only [↓reduceIte, hq10]
+    grind
+  · simp only [hj0, ↓reduceIte]
+    grind
 
 /-- Theorem 5: Exact three-term and height-1 error decompositions for all m >= 1, r >= 1. -/
 theorem attractor_three_term_error_decomposition
