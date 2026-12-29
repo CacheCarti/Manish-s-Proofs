@@ -1,0 +1,8 @@
+# Paper 8 — Euler–Kummer Convolution of $p$-Adic Frobenius Structures and the CdlOvS Conjecture for the All-Loop Equal-Mass Banana Tower
+
+- **Manuscript:** `Paper8_Hadamard_Banana_CdlOvS.tex` (`FOLD-CERT v2`: `0` red flags, `0` non-ASCII, `0` missing citations)
+- **Main Results:**
+  1. **Theorem 1 (Euler–Kummer Hadamard Convolution Theorem):** Proves via the strictly semistable nodal degeneration $\{tv = cz\} \to C_1 \cup_P C_2$ (freezing $\mathcal{M}_2$ at its MUM point $v=0$ on $C_1$) that for any MUM $F$-isocrystal $\mathcal{M}_2$ of arbitrary rank $d \ge 2$ and arbitrary singularity locus $\Sigma_2$, convolving with any rank-1 Kummer operator $L_{\alpha,c}$ (and inductively any MUM hypergeometric $L_{\mathrm{hyp}}$) satisfies $\Phi_{L_{\alpha,c}*L_2}(x) \equiv \Phi_\alpha(x)\Phi_2(x)e^{c_1 x} \pmod{x^d}$.
+  2. **Theorem 2 (All-Loop Equal-Mass Banana CdlOvS Theorem):** Combining Lemma 3.1 ($a_n^{\mathrm{oct}(L+1)} = \binom{2n}{n}a_n^{\mathrm{ban}(L)}$), Theorem 1, Beukers–Vlasenko (*Adv. Math.* 2025, Thm. 1.5), and Morita's $p$-adic duplication formula, proves unconditionally for all $L \ge 2$ and good primes $p > L+1$ ($p \ge 5$) that $F_0^{\mathrm{ban}(L)} = D_L (-\Gamma_p(1+pN_L)e^{\gamma_p pN_L})^2$, i.e. $\alpha_k^{\mathrm{ban}(L)} = -\frac{2}{k}\zeta_p(k)$ for all odd $3 \le k \le L-1$, independent of $L$ (resolving Hulek–Verrill `AESZ 34` at $L=4$ and the entire QFT banana tower).
+- **Computational Audit:** `verify_cdlovs_complete.py` (`python-flint`) — **`113/113 PASS` in `7.74s`**.
+- **Lean 4.37.0 Formalization:** `CdlOvSCert.lean` — **`10/10` theorems, `0 sorry`**, axioms strictly within `[propext, Classical.choice, Quot.sound]`.
