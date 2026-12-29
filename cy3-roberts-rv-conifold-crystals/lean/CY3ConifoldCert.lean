@@ -10,7 +10,7 @@
 
 namespace CY3ConifoldCert
 
-/-! ## 1. Universal FOLD-DUAL Lagrange Concomitant J(1) (Theorem 3.2) -/
+/-! ## 1. Universal FOLD-DUAL Lagrange Concomitant J(1) (Theorem 3.3) -/
 
 /-- For ANY self-dual quartic `Q(θ) = (θ^2 + θ + u)(θ^2 + θ + v) = θ^4 + 2θ^3 + (1+s3)θ^2 + s3 θ + s4`
     with `s3 = u + v` and `s4 = u * v`, the exact Lagrange bilinear concomitant
@@ -99,7 +99,7 @@ theorem cy3_lagrange_differential_identity
   refine ⟨by grind, by grind, by grind, by grind, by grind, by grind, by grind,
           ⟨by grind, by grind, by grind, by grind⟩⟩
 
-/-- Theorem 3.2: Universal symplectic kernel & 2x2 quotient determinant identity.
+/-- Theorem 3.3: Universal symplectic kernel & 2x2 quotient determinant identity.
     Over any commutative ring (stated over `Int` after clearing denominators by `D`):
     Let `J3 = [[0, -s3, -D], [s3, 0, 0], [D, 0, 0]]` and `v_van = (0, D, -s3)`.
     Then (1) `J3 * v_van = 0`;
@@ -117,11 +117,11 @@ theorem cy3_J1_universal_kernel_and_symplectic_det
     (M00 * (D * M22 + s3 * M12) - M02 * (D * M20 + s3 * M10) = D * p ^ 3) := by
   refine ⟨by grind, by grind, by grind⟩
 
-/-! ## 2. Exact Row-0 Modular Annihilation & 3-Term Error Decomposition (Prop 3.3 & Thm 1.1) -/
+/-! ## 2. Exact Row-0 Modular Annihilation & 3-Term Error Decomposition (Prop 3.4 & Thm 1.1) -/
 
-/-- Proposition 3.3: Given `D * M01 = s3 * M02`, `tr(M_bar) = D * a_p`
-    (i.e. `D * M00 + (D * M22 + s3 * M12) = D * a_p`), `det(M_bar) = D * p^3`,
-    and `M * v_van = lam3 * v_van` in rows 1 and 2, the ENTIRE 0-th row of
+/-- Proposition 3.4 (algebraic Cayley-Hamilton step): Given `D * M01 = s3 * M02`,
+    `tr(M_bar) = D * a_p` (i.e. `D * M00 + (D * M22 + s3 * M12) = D * a_p`),
+    `det(M_bar) = D * p^3`, and `M * v_van = lam3 * v_van` in rows 1 and 2, the ENTIRE 0-th row of
     `M^2 - a_p * M + p^3 * I` vanishes identically! -/
 theorem cy3_row0_annihilation_exact
     (D s3 p ap lam3 M00 M01 M02 M10 M11 M12 M20 M21 M22 : Int)
@@ -184,32 +184,122 @@ theorem cy3_three_term_error_decomposition
 
 /-! ## 3. All-Height Roberts-Rodriguez Villegas Unit-Root Induction (Theorem 1.2) -/
 
-/-- Theorem 1.2: Exact inductive step for `u_r := F_r - γ F_{r-1}` given `γ + δ = a_p`,
-    `γ * δ = p^3`, `p^3 | δ`, `p^(3*(r-1)) | u_{r-1}`, and `p^(3*r) | (F_r - a_p F_{r-1} + p^3 F_{r-2})`. -/
+/-- Minimal axiomatized commutative ring (zero external dependencies) so that the
+    unit-root inductive step holds over ANY commutative ring `R` (in particular `ℤ_p`,
+    where `γ_p ∈ ℤ_p^×` is a general `p`-adic unit root and NOT restricted to `±1`). -/
+structure CRing (R : Type) where
+  zero : R
+  one : R
+  add : R → R → R
+  neg : R → R
+  mul : R → R → R
+  add_assoc : ∀ a b c, add (add a b) c = add a (add b c)
+  add_comm : ∀ a b, add a b = add b a
+  add_zero : ∀ a, add a zero = a
+  add_neg : ∀ a, add a (neg a) = zero
+  mul_assoc : ∀ a b c, mul (mul a b) c = mul a (mul b c)
+  mul_comm : ∀ a b, mul a b = mul b a
+  mul_one : ∀ a, mul a one = a
+  left_distrib : ∀ a b c, mul a (add b c) = add (mul a b) (mul a c)
+
+def CRing.sub {R : Type} (c : CRing R) (a b : R) : R := c.add a (c.neg b)
+
+def CRing.npow {R : Type} (c : CRing R) (a : R) : Nat → R
+  | 0 => c.one
+  | n + 1 => c.mul (CRing.npow c a n) a
+
+private theorem CRing.npow_add {R : Type} (c : CRing R) (a : R) (m n : Nat) :
+    c.mul (c.npow a m) (c.npow a n) = c.npow a (m + n) := by
+  induction n with
+  | zero => simp [CRing.npow, c.mul_one]
+  | succ k ih =>
+    change c.mul (c.npow a m) (c.mul (c.npow a k) a) = c.mul (c.npow a (m + k)) a
+    rw [← c.mul_assoc, ih]
+
+private theorem CRing.right_distrib {R : Type} (c : CRing R) (a b d : R) :
+    c.mul (c.add a b) d = c.add (c.mul a d) (c.mul b d) := by
+  rw [c.mul_comm, c.left_distrib, c.mul_comm d a, c.mul_comm d b]
+
+private theorem CRing.mul_zero {R : Type} (c : CRing R) (a : R) : c.mul a c.zero = c.zero := by
+  have h1 : c.add (c.mul a c.zero) (c.mul a c.zero) = c.mul a c.zero := by
+    rw [← c.left_distrib, c.add_zero]
+  have h2 := congrArg (fun x => c.add x (c.neg (c.mul a c.zero))) h1
+  rw [c.add_assoc, c.add_neg, c.add_zero] at h2
+  exact h2
+
+private theorem CRing.mul_neg {R : Type} (c : CRing R) (a b : R) :
+    c.mul a (c.neg b) = c.neg (c.mul a b) := by
+  have h1 : c.add (c.mul a b) (c.mul a (c.neg b)) = c.zero := by
+    rw [← c.left_distrib, c.add_neg, c.mul_zero]
+  have h2 := congrArg (fun x => c.add (c.neg (c.mul a b)) x) h1
+  rw [← c.add_assoc, c.add_comm (c.neg _) (c.mul a b), c.add_neg, c.add_comm c.zero, c.add_zero,
+      c.add_zero] at h2
+  exact h2
+
+private theorem CRing.neg_add {R : Type} (c : CRing R) (a b : R) :
+    c.neg (c.add a b) = c.add (c.neg a) (c.neg b) := by
+  have h1 : c.add (c.add a b) (c.add (c.neg a) (c.neg b)) = c.zero := by
+    rw [c.add_assoc, ← c.add_assoc b, c.add_comm b (c.neg a), c.add_assoc (c.neg a),
+        c.add_neg, c.add_zero, c.add_neg]
+  have h2 := congrArg (fun x => c.add (c.neg (c.add a b)) x) h1
+  rw [← c.add_assoc, c.add_comm (c.neg _) (c.add a b), c.add_neg, c.add_comm c.zero, c.add_zero,
+      c.add_zero] at h2
+  exact h2.symm
+
+/-- Theorem 1.2 (generic commutative ring `R`, e.g. `R = ℤ_p`): Exact inductive step for
+    `u_r := F_r - γ F_{r-1}` given `γ + δ = a_p`, `γ * δ = p^3`, `δ = p^3 * d0`,
+    `p^(3*(r-1)) | u_{r-1}`, and `p^(3*r) | (F_r - a_p F_{r-1} + p^3 F_{r-2})`. -/
 theorem cy3_roberts_rv_unit_root_induction
-    (p ap gam del Fr Frm1 Frm2 : Int) (r : Nat) (hr : r ≥ 2)
-    (h_tr : gam + del = ap)
-    (h_det : gam * del = p ^ 3)
-    (h_del3 : ∃ d0, del = p ^ 3 * d0)
-    (h_3term : ∃ q1, Fr - ap * Frm1 + p ^ 3 * Frm2 = p ^ (3 * r) * q1)
-    (h_ih : ∃ q2, Frm1 - gam * Frm2 = p ^ (3 * (r - 1)) * q2) :
-    ∃ Q, Fr - gam * Frm1 = p ^ (3 * r) * Q := by
-  rcases h_del3 with ⟨d0, rfl⟩
+    {R : Type} (c : CRing R)
+    (p ap gam del Fr Frm1 Frm2 : R) (r : Nat) (hr : r ≥ 2)
+    (h_tr : c.add gam del = ap)
+    (h_det : c.mul gam del = c.npow p 3)
+    (h_del3 : ∃ d0, del = c.mul (c.npow p 3) d0)
+    (h_3term : ∃ q1, c.add (c.sub Fr (c.mul ap Frm1)) (c.mul (c.npow p 3) Frm2) =
+                     c.mul (c.npow p (3 * r)) q1)
+    (h_ih : ∃ q2, c.sub Frm1 (c.mul gam Frm2) = c.mul (c.npow p (3 * (r - 1))) q2) :
+    ∃ Q, c.sub Fr (c.mul gam Frm1) = c.mul (c.npow p (3 * r)) Q := by
+  rcases h_del3 with ⟨d0, hdel⟩
   rcases h_3term with ⟨q1, hq1⟩
   rcases h_ih with ⟨q2, hq2⟩
-  refine ⟨q1 + d0 * q2, ?_⟩
+  refine ⟨c.add q1 (c.mul d0 q2), ?_⟩
   have hexp : 3 + 3 * (r - 1) = 3 * r := by omega
-  have hpow : p ^ 3 * p ^ (3 * (r - 1)) = p ^ (3 * r) := by
-    rw [← Int.pow_add, hexp]
-  have hid : Fr - gam * Frm1 =
-      (Fr - ap * Frm1 + p ^ 3 * Frm2) + (p ^ 3 * d0) * (Frm1 - gam * Frm2) := by
-    have : (gam + p ^ 3 * d0) = ap := h_tr
-    have : gam * (p ^ 3 * d0) = p ^ 3 := h_det
-    grind
-  rw [hid, hq1, hq2]
-  have hmul : p ^ 3 * d0 * (p ^ (3 * (r - 1)) * q2) = (p ^ 3 * p ^ (3 * (r - 1))) * (d0 * q2) := by
-    grind
-  rw [hmul, hpow, Int.mul_add]
+  have hpow : c.mul (c.npow p 3) (c.npow p (3 * (r - 1))) = c.npow p (3 * r) := by
+    rw [c.npow_add, hexp]
+  -- Algebraic identity: Fr - γ Frm1 = (Fr - ap Frm1 + p^3 Frm2) + del * (Frm1 - γ Frm2)
+  have h_mid :
+      c.add (c.add (c.sub Fr (c.mul ap Frm1)) (c.mul (c.npow p 3) Frm2))
+            (c.mul del (c.sub Frm1 (c.mul gam Frm2))) =
+      c.sub Fr (c.mul gam Frm1) := by
+    rw [← h_tr, ← h_det]
+    unfold CRing.sub
+    rw [c.right_distrib gam del Frm1, c.neg_add,
+        c.left_distrib del Frm1 (c.neg (c.mul gam Frm2)), c.mul_neg]
+    have h_gd : c.mul del (c.mul gam Frm2) = c.mul (c.mul gam del) Frm2 := by
+      rw [← c.mul_assoc, c.mul_comm del gam]
+    rw [h_gd]
+    -- Group (+ (γδ Frm2) + -(γδ Frm2)) and (+ -(δ Frm1) + (δ Frm1))
+    have step1 :
+        c.add (c.add (c.add Fr (c.add (c.neg (c.mul gam Frm1)) (c.neg (c.mul del Frm1))))
+                     (c.mul (c.mul gam del) Frm2))
+              (c.add (c.mul del Frm1) (c.neg (c.mul (c.mul gam del) Frm2))) =
+        c.add (c.add (c.add Fr (c.neg (c.mul gam Frm1)))
+                     (c.add (c.neg (c.mul del Frm1)) (c.mul del Frm1)))
+              (c.add (c.mul (c.mul gam del) Frm2) (c.neg (c.mul (c.mul gam del) Frm2))) := by
+      simp only [c.add_assoc]
+      apply congrArg (c.add Fr)
+      apply congrArg (c.add (c.neg (c.mul gam Frm1)))
+      apply congrArg (c.add (c.neg (c.mul del Frm1)))
+      rw [c.add_comm (c.mul (c.mul gam del) Frm2), c.add_assoc,
+          c.add_comm (c.neg (c.mul (c.mul gam del) Frm2))]
+    rw [step1, c.add_comm (c.neg (c.mul del Frm1)), c.add_neg, c.add_neg, c.add_zero, c.add_zero]
+  rw [← h_mid, hq1, hq2, hdel]
+  have hmul :
+      c.mul (c.mul (c.npow p 3) d0) (c.mul (c.npow p (3 * (r - 1))) q2) =
+      c.mul (c.mul (c.npow p 3) (c.npow p (3 * (r - 1)))) (c.mul d0 q2) := by
+    rw [c.mul_assoc, ← c.mul_assoc d0, c.mul_comm d0 (c.npow p (3 * (r - 1))),
+        c.mul_assoc, ← c.mul_assoc]
+  rw [hmul, hpow, ← c.left_distrib]
 
 /-- Exponent inequalities proving `4r - 2 ≥ 3r` (for `p ≥ 5, r ≥ 2`) and `4r - 3 ≥ 3r`
     (for `p = 3, r ≥ 3`), and error propagation `min(4r, 2 + 4(r-1)) = 4r - 2`. -/
@@ -332,6 +422,43 @@ theorem cy3_p3_six_families_r1_r2_exact :
     check_p3_r1_r2 1 10 3 10 1 = true := by
   decide
 
+/-! ## 7. Axiom-Free Exact `p = 5` Height-1 Closure (`r = 1`) for All 12 Families with `5 ∤ m` -/
+
+def cy3_F5_go (a1 d1 a2 d2 : Int) : Nat → Nat → Int × Int → Int × Int → Bool → (Int × Int) × Bool
+  | 0, _, _, acc, ok => (acc, ok)
+  | rem + 1, k, term, acc, ok =>
+    let ok' := ok && (term.2 % 5 != 0)
+    let acc' := ratAddMod 125 acc term
+    let kI : Int := k
+    let n1 := ((a1 + kI * d1) * ((d1 - a1) + kI * d1)) % 125
+    let n2 := ((a2 + kI * d2) * ((d2 - a2) + kI * d2)) % 125
+    let num_step := (n1 * n2) % 125
+    let den_step := (((d1 * d1) % 125) * ((d2 * d2) % 125) * (((kI + 1) ^ 4) % 125)) % 125
+    let term' := ((term.1 * num_step) % 125, (term.2 * den_step) % 125)
+    cy3_F5_go a1 d1 a2 d2 rem (k + 1) term' acc' ok'
+
+def check_p5_r1 (a1 d1 a2 d2 a5 : Int) : Bool :=
+  let (F1, ok1) := cy3_F5_go a1 d1 a2 d2 5 0 (1, 1) (0, 1) true
+  let e1 := ratSubMod 125 F1 (a5, 1)
+  ok1 && (e1.1 % 125 == 0) && (e1.2 % 5 != 0)
+
+/-- Certifies `F_1(α, 1^4 | 1) ≡ a_5(f_N) (mod 5^3)` with 5-adic unit denominators
+    for ALL 12 families in Table 1 with `5 ∤ m` (closing the `p = 5` gap outside LTYZ's `p > 5`). -/
+theorem cy3_p5_twelve_families_r1_exact :
+    check_p5_r1 1 2 1 2 (-2) = true ∧
+    check_p5_r1 1 2 1 3 18 = true ∧
+    check_p5_r1 1 2 1 4 (-2) = true ∧
+    check_p5_r1 1 2 1 6 (-14) = true ∧
+    check_p5_r1 1 3 1 3 (-15) = true ∧
+    check_p5_r1 1 3 1 4 0 = true ∧
+    check_p5_r1 1 3 1 6 (-9) = true ∧
+    check_p5_r1 1 4 1 4 (-10) = true ∧
+    check_p5_r1 1 4 1 6 16 = true ∧
+    check_p5_r1 1 6 1 6 1 = true ∧
+    check_p5_r1 1 8 3 8 6 = true ∧
+    check_p5_r1 1 12 5 12 (-19) = true := by
+  decide
+
 /-! ## Axiom Footprint Verification -/
 
 #print axioms cy3_J1_exact_from_self_dual_Q
@@ -346,5 +473,6 @@ theorem cy3_p3_six_families_r1_r2_exact :
 #print axioms cy3_P1_residue_degree_bound
 #print axioms cy3_all_14_self_dual_and_s3
 #print axioms cy3_p3_six_families_r1_r2_exact
+#print axioms cy3_p5_twelve_families_r1_exact
 
 end CY3ConifoldCert
