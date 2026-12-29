@@ -1,8 +1,22 @@
 \documentclass[11pt,reqno]{amsart}
 
-\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
-\usepackage[margin=1.05in]{geometry}
-\usepackage{hyperref}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=green!45!black,
+  urlcolor=blue!55!black
+]{hyperref}
+
+\linespread{1.08}
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+\setlist[enumerate]{leftmargin=2.2em, itemsep=0.35em, topsep=0.45em}
+\setlist[itemize]{leftmargin=2.0em, itemsep=0.3em, topsep=0.4em}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -30,6 +44,8 @@
 \address{New York University, New York, NY 10012, USA}
 \email{mk9654@stern.nyu.edu}
 \date{December 28, 2026}
+\subjclass[2020]{Primary 11F33, 14F30; Secondary 11A07, 14J32, 33C20, 11B65}
+\keywords{Supercongruences, Swisher's conjectures, Van Hamme supercongruences, Calabi--Yau differential operators, Dwork crystals, Morita $p$-adic Gamma function, Lagrange bilinear concomitant, conifold singularity, supersingular primes}
 
 \begin{document}
 
@@ -60,6 +76,9 @@ Second, for Swisher's \textup{(D.3)}, we prove all-height shifted Piece~2 modulo
 \end{abstract}
 
 \maketitle
+
+\setcounter{tocdepth}{2}
+\tableofcontents
 
 %======================================================================
 \section{Introduction and Main Results}\label{sec:intro}
@@ -138,9 +157,14 @@ Let $p \equiv 1 \pmod 6$ be prime and $e_3(M) := v_p((\frac{1}{3})_M / M!)$.
 \end{enumerate}
 \end{theorem}
 
+\subsection*{Organization of the paper}
+Section~\ref{sec:global-crystal} establishes power-series integrality of Morita $\Gamma_p$-quotients (Lemma~\ref{lem:morita-quot}) and constructs the global overconvergent Morita--Frobenius crystals for $L_5$ and $L_6^{(D.3)}$ over $R$ and $R^\dagger$ (Theorem~\ref{thm:global-crystal}). Section~\ref{sec:A3} resolves both the ordinary and supersingular branches of Swisher's conjecture~\textup{(A.3)} (Theorem~\ref{thm:A3-full}) via the skew-self-adjoint Lagrange bilinear concomitant $J(t)$ and hyperbolic $J$-duality at $z = -1$, coupled with a $4$-line Whipple base-$p$ peel. Section~\ref{sec:D3-r12} proves shifted all-height Piece~2 modulo $p^{6r}$ for all $q \equiv 1 \pmod 6$ and establishes zero-exception height-$1$ half-block bounds via explicit $q \in \{7, 13, 19\}$ determinant audits (Theorem~\ref{thm:D3-r12}). Section~\ref{sec:D3-conifold} constructs the pole-free $5\times 5$ conifold crystal $\cF_{\mathrm{con}}(1)$ at $z = +1$, links it to the residual logarithmic Frobenius and Miyatani's hypergeometric $F$-isocrystal (Proposition~\ref{prop:D3-bridge}), and completes the unconditional all-height proof of Swisher's conjecture~\textup{(D.3)} modulo $p^{6r}$ (Theorem~\ref{thm:D3-conifold}). Section~\ref{sec:verify} presents the $p$-adic verification ledger and summarizes the Lean~4.37.0 formalization scope.
+
 %======================================================================
-\section{Proof of the Global Morita--Frobenius Crystal (Theorem~\ref{thm:global-crystal})}\label{sec:global-crystal}
+\section{Global Overconvergent Morita--Frobenius Crystal}\label{sec:global-crystal}
 %======================================================================
+
+\subsection{Integrality of Morita $\Gamma_p$-Quotients}
 
 \begin{lemma}[Integrality of Morita $\Gamma_p$-Quotients]\label{lem:morita-quot}
 Let $p \ge 3$ be any odd prime and let $\alpha \in \Zp$. Then the $p$-adic analytic function
@@ -153,6 +177,8 @@ is represented by a formal power series $f_\alpha(x) \in 1 + x\,\Zp[[x]]$ with s
 \begin{proof}
 Write $\alpha \equiv -r \pmod p$ with $0 \le r \le p - 1$, and for each $N \ge 1$ choose $M_N \in \Z_{\ge 1}$ with $M_N \equiv -\alpha \pmod{p^N}$ and $M_{N+1} \ge M_N$. By Morita's definition~\cite{Morita1975}, the finite polynomial $P_{M_N}(x) := \prod_{1 \le k \le M_N,\, p \nmid k}(1 + x/k) \in \Zp[x]$ satisfies $P_{M_{N+1}}(x) = P_{M_N}(x) Q_N(x)$, where $Q_N(x)$ is a product of complete $p^N$-blocks $B_a(x) := \prod_{1 \le u \le p^N,\, p \nmid (a+u)}(1 + x/(a+u))$. For every $m \ge 1$, the power sum $S_m(a; N) := \sum_{1 \le u \le p^N,\, p \nmid (a+u)} (a+u)^{-m} \equiv \sum_{v \in (\Z/p^N\Z)^\times} v^m \pmod{p^N}$ vanishes modulo $p^N$ if $(p-1) \nmid m$ and modulo $p^{N-1}$ if $(p-1) \mid m$ (by induction on $N$ using $p$ odd, as $\sum_{t=0}^{p-1}(v + t p^{N-1})^m \equiv p v^m \pmod{p^N}$). Expanding $B_a(x) = \exp(\sum_{m \ge 1} \frac{(-1)^{m-1}}{m} S_m(a; N) x^m)$, for every fixed degree $d \ge 1$ and $L_d := \lfloor \log_p d \rfloor$, every partition $m_1 + \dots + m_k = d$ has valuation $\ge k(N - 1 - L_d) - v_p(k!) \ge (N - 1 - L_d) - v_p(d!) \to +\infty$ as $N \to \infty$. Thus $P_{M_N}(x)$ converges coefficient-by-coefficient to $f_\alpha(x) \in 1 + x\,\Zp[[x]]$, which equals $-\Gamma_p(\alpha+x)/(\Gamma_p(\alpha)\Gamma_p(1+x))$ on $p\Zp$ by continuity of $\Gamma_p$.
 \end{proof}
+
+\subsection{Morita $p$-Block Expansion and Overconvergence on $R^\dagger$}
 
 \begin{proof}[Proof of Theorem~\ref{thm:global-crystal}]
 We give the complete proof for $L_5 = \theta^5 - z(\theta+\frac{1}{2})^5$ at any odd prime $p \ge 3$; replacing $(\frac{1}{2}, 5)$ by $(\frac{1}{3}, 6)$ executes Steps 1--3 verbatim for $L_6^{(D.3)}$ and $p \equiv 1 \pmod 6$.
@@ -178,8 +204,10 @@ satisfying $\cF(z) U(z^p) = U(z) F_0$ and $p^\ell \mid \Col_\ell(\cF(z))$. To ve
 \end{proof}
 
 %======================================================================
-\section{Complete All-Height Proof of Swisher's Conjecture \textup{(A.3)} (Theorem~\ref{thm:A3-full})}\label{sec:A3}
+\section{Complete All-Height Proof of Swisher's Conjecture \textup{(A.3)}}\label{sec:A3}
 %======================================================================
+
+\subsection{Height-$1$ Base Cases}
 
 \begin{lemma}[Height-$1$ Base Cases for \textup{(A.3)}]\label{lem:A3-aux}
 \begin{enumerate}
@@ -193,6 +221,8 @@ satisfying $\cF(z) U(z^p) = U(z) F_0$ and $p^\ell \mid \Col_\ell(\cF(z))$. To ve
 
 (2) This is Van Hamme's supercongruence \textup{(A.2)} for $p \equiv 3 \pmod 4$, proved unconditionally for all $p \ge 5$ by Long and Ramakrishna~\cite[Theorem~2]{LongRamakrishna2016}; at $p = 3$, $S_{(A.3)}(3) = 1 - 5/32 = 27/32 \equiv 0 \pmod{3^3}$ directly.
 \end{proof}
+
+\subsection{Smooth Evaluation, Hyperbolic $J$-Duality, and Closure of Both Branches}
 
 \begin{proof}[Proof of Theorem~\ref{thm:A3-full}]
 \emph{Step 1 (Smooth evaluation and $3 \oplus 2$ anti-symmetric splitting at $z = -1$).} Since $1 - (-1) = 2 \in \Zp^\times$ for every odd prime $p \ge 3$, evaluation at the Teichm\"uller point $z = -1$ ($(-1)^p = -1$) is a continuous homomorphism $R \to \Zp$, so Theorem~\ref{thm:global-crystal}(1) specializes to $Y_r^{\mathrm{half}}(-1) \equiv \cF(-1)\, Y_{r-1}^{\mathrm{half}}(-1) \pmod{p^{5r}}$ (and identically for every shifted block $B_{t+1}^{\mathrm{full}}(M) \equiv \cF(-1)\, B_t^{\mathrm{full}}(M) \pmod{p^{5(t+1) + 5 e_2(M)}}$ where $e_2(M) := v_p((\frac{1}{2})_M / M!)$). Setting $z = -e^t$ ($\theta = \partial_t$) and $f(t) := e^{t/4} y(-e^t)$, the equation $L_5 y = 0$ transforms identically into the anti-symmetric differential equation
@@ -262,8 +292,10 @@ for every $r \ge 2$ and every prime $p \equiv 3 \pmod 4$ ($p \ge 3$).
 \end{proof}
 
 %======================================================================
-\section{Swisher's Conjecture \textup{(D.3)}: Shifted All-Height Piece~2 and Zero-Exception Half-Block Bounds (Theorem~\ref{thm:D3-r12})}\label{sec:D3-r12}
+\section{Swisher \textup{(D.3)}: Shifted Piece~2 and Half-Block Bounds}\label{sec:D3-r12}
 %======================================================================
+
+\subsection{Shifted All-Height Dougall Product and Zero-Exception $q$-Probe Audit}
 
 \begin{proof}[Proof of Theorem~\ref{thm:D3-r12}]
 \emph{Part~(1) (Shifted all-height Piece~2 $\bmod\, p^{6r}$).} Fix any $q \equiv 1 \pmod 6$ with $p \nmid q$, and set $a = \frac{1}{3}$, $N_{q,r} = \frac{q p^r - 1}{3}$, $\varepsilon_{q,r} = \frac{q p^r}{3}$, $\omega = e^{2\pi i/5}$, $b_j = \frac{1}{3} - \omega^j\varepsilon_{q,r}$ ($j = 1,2,3,4$), and $e = -N_{q,r} = \frac{1}{3} - \varepsilon_{q,r}$. Since $1 + 2a = \frac{5}{3} = \sum_{j=1}^4 b_j + e$, Dougall's terminating ${}_7F_6(1)$ summation~\cite[\S 4.3]{Bailey1935} evaluates $W_r^{(q)}$ identically to \eqref{eq:Dougall-q} for every $r \ge 0$. Notice $N_{q,r} = p N_{q,r-1} + \frac{p-1}{3}$ and $N_{q,r} - N_{q,r-1} = \frac{q p^{r-1}(p-1)}{3}$ is even (as $6 \mid (p-1)$), so $(-1)^{N_{q,r} - N_{q,r-1}} = +1$. Extracting all $p$-divisible factors in the four numerator and four denominator Pochhammer products of \eqref{eq:Dougall-q}---specifically $n = pm + \frac{p-4}{3}$ in $(\frac{4}{3})_{N_{q,r}}$ ($N_{q,r-1} + 1$ multiples of $p$, with the extra factor $p/3$ arising from $3n+4 = p$), $n = pm + \frac{p-2}{3}$ in the three $(\frac{2}{3} + (\omega^a+\omega^b)\varepsilon_{q,r})_{N_{q,r}}$ factors ($N_{q,r-1}$ multiples each), and $n = pm + p - 1$ in the four denominator factors ($N_{q,r-1}$ multiples each)---extracts $p \cdot W_{r-1}^{(q)}$ times a $p$-coprime Morita $\Gamma_p$ quotient over $\Q(\omega)$. Using $\Gamma_p(\frac{4}{3}) = -\frac{1}{3}\Gamma_p(\frac{1}{3})$, $\Gamma_p(1) = -1$, and $\Gamma_p(\frac{1}{3})\Gamma_p(\frac{2}{3}) = -1$, the constant term at $\varepsilon_{q,r} = 0$ evaluates to $-\Gamma_p(\frac{1}{3})^9 = \lambda_p$. Expanding the $p$-adic logarithm in powers of $\varepsilon_{q,r} = q p^r / 3$, exact arithmetic in $\Q(\omega)$ shows that the coefficients of $g_k(1)$ and $g_k(\frac{1}{3})$ vanish identically for $k \in \{1, 2, 3, 4, 6\}$, leaving leading term $\frac{g_5(1) + 11 g_5(1/3)}{24 \cdot 3^5} (q p^r)^5 + O(p^{7r-1}) \in p^{5r}\Zp$. Direct rational evaluation at $r = 0$ gives $W_0^{(1)} = 1$, $W_0^{(7)} = \frac{1703212}{3224155}$ (bad denominator/self primes $\equiv 1 \pmod 6$: $\{7, 31, 61\}$), and $W_0^{(13)} = \frac{11391213869672}{99684888016241}$ (bad primes $\{13, 19, 31, 631\}$). Hence whenever $p \nmid q$ and $p \nmid \mathrm{den}(W_0^{(q)})$, induction gives $v_p(W_{r-1}^{(q)}) = (r - 1) + v_p(W_0^{(q)}) \ge r - 1$, and multiplying by $p\lambda_p W_{r-1}^{(q)}$ proves $W_r^{(q)} \equiv p\lambda_p W_{r-1}^{(q)} \pmod{p^{6r}}$ for every $r \ge 1$.
@@ -302,8 +334,10 @@ for every $r \ge 2$ and every prime $p \equiv 3 \pmod 4$ ($p \ge 3$).
 \end{proof}
 
 %======================================================================
-\section{Direct $5\times 5$ Conifold Morita--Frobenius Crystal at $z = +1$ (Theorem~\ref{thm:D3-conifold})}\label{sec:D3-conifold}
+\section{Direct $5\times 5$ Conifold Crystal and Complete Proof of \textup{(D.3)}}\label{sec:D3-conifold}
 %======================================================================
+
+\subsection{Overconvergent Conifold Bridge, Lift Transport, and Miyatani Comparison}
 
 Unlike $z = -1$ for $L_5$, the point $z = +1$ is a conifold singularity of $L_6^{(D.3)} = (1-z)\theta^6 - z\sum_{i=0}^5 \binom{6}{i}3^{i-6}\theta^i$, so $\cF^{(D.3)}(z) \in M_6(R^\dagger)$ develops $(1-z^p)^{-1}$ poles and cannot be specialized at $z = 1$ via $R \to \Zp$. Theorem~\ref{thm:D3-conifold} bypasses $(1-z)^{-1}$ completely by performing the Morita $p$-block reduction directly at $w = 1$, and Proposition~\ref{prop:D3-bridge} links the resulting elementary matrix $\cF_{\mathrm{con}}(1)$ rigorously to the overconvergent Frobenius structure on $R^\dagger$ and Miyatani's hypergeometric $F$-isocrystal.
 
@@ -329,6 +363,8 @@ Let $p \equiv 1 \pmod 6$ be prime ($p \ge 7$), let $\cF^{(D.3)}(z) \in M_6(R^\da
 
 (3) On $(R_U^\dagger{}^6, \nabla_{\mathrm{jet}})$, $\Psi := \cF_{\mathrm{Miy}}(\cF^{(D.3)})^{-1}$ is a horizontal automorphism. Near $z = 0$, $C := U(z)^{-1}\Psi(z)U(z)$ is constant and single-valued on $0 < |z|_p < 1$; transcendence of $\log z$ over $\mathrm{Frac}(\Qp[[z]])$ forces $N C = C N$, so $C = \sum_{k=0}^5 c_k N^k$ ($c_0 \neq 0$). If any $c_k \neq 0$ ($k \ge 1$) with least such $k$, then $\ker(\Psi - c_0 I)$ corresponds to $W_k = \ker(N^k)$, which is preserved by upper-triangular $F_0^{(D.3)}$ and hence by $\cF_{\mathrm{Miy}}$, contradicting irreducibility of $\mathcal{M}_{\mathrm{Miy}}$~\cite{Miyatani2020}. Thus $C = c_0 I_6$ and $\cF_{\mathrm{Miy}} = c_0 \cF^{(D.3)}$.
 \end{proof}
+
+\subsection{Direct Pole-Free Reduction and All-Height Closure}
 
 \begin{proof}[Proof of Theorem~\ref{thm:D3-conifold}]
 \emph{Part~(1).} For $m_r = (p^r-1)/3$, telescoping interior terms gives $L_6^{(D.3)}(Y_{r,0}^{\mathrm{half}})(w) = -a_{m_r}^{(D.3)}(m_r + \frac{1}{3})^6 w^{m_r+1} = -a_{m_r}^{(D.3)}\frac{p^{6r}}{3^6} w^{m_r+1}$. Evaluating at $w = 1$ kills $(1-w)\theta^6$ and leaves
@@ -393,6 +429,8 @@ Combining with \eqref{eq:block-bound} ($t = r - 1 - s \ge 0$), every term on the
 \emph{Corroborating peel derivation of $b = 0$ via Miyatani comparison and $q \in \{1, 7, 13\}$:} Independently of \eqref{eq:N-Phi-comm}, $b = 0$ also follows from \eqref{eq:exact-peel} once $\sigma_2 \le 4$: in Proposition~\ref{prop:D3-bridge}(3), $\cF_{\mathrm{Miy}} = c_0 \cF^{(D.3)}$ matches Katz's $\mathcal{H}((\frac{1}{3})^6; \mathbf{1})|_{U_{\Fp}}$, whose weight-$5$ conifold fiber $H^5_{\mathrm{con}}((\frac{1}{3})^6,(1)^6; 1)$ has $(4,1)$ CM eigenvalue $+p\pi^3 = -p\,\Gamma_p(\frac{1}{3})^9$ (pinning $c_0 = 1$ via $S_{(D.3)}(p) \equiv -p\,\Gamma_p(\frac{1}{3})^9 \pmod{p^6}$) and pure weight-$4$ invariant-cycle eigenvalue $\lambda_{\mathrm{van}} \in \Z[\zeta_3]$ ($|\lambda_{\mathrm{van}}|^2 = p^4$ by~\cite[Thm.~1.8.4]{Deligne1980},~\cite[Thm.~1.5]{BCM2015}), forcing $\sigma_2 = v_p(\lambda_{\mathrm{van}}) \le 4$ for \emph{both} conjugate embeddings ($\pi$ and $\bar{\pi}$) with zero branch ambiguity. Letting $\beta_0^{(q)}$ be the $\lambda_2$-eigencomponent of $(S_0^{(q,1)}, S_0^{(q,3)})^T$, direct evaluation gives $v_p(S_1^{(3)} - S_1^{(1)}) = 1 \implies v_p(\beta_0^{(1)}) = 0$ at all six bad denominator/self primes $p \in \{7, 13, 19, 31, 61, 631\}$ of $q \in \{7, 13\}$, while for all remaining $p \equiv 1 \pmod 6$ we have $\gcd(\mathrm{num}\,\det(1,7), \mathrm{num}\,\det(1,13)) = 560 = 2^4\cdot 5\cdot 7 \in \Zp^\times$, supplying $q \in \{1, 7, 13\}$ with $v_p(\beta_0^{(q)}) = 0$; if $b \neq 0$, then LHS $= v_0 + \sigma_2(r-1) < \min(5r, v_0 + \sigma_2(r-1) + (5-\sigma_2))$ for large $r$, contradiction.
 \end{proof}
 
+\subsection{Clemens--Schmid $\Q(\sqrt{-3})$-Motivic Structure}
+
 \begin{remark}[Clemens--Schmid $\Q(\sqrt{-3})$-Motivic Structure of $\cF_{\mathrm{con}}(1)$]\label{rem:D3-motive}
 Because $\alpha = (\frac{1}{3})^6$ is not $\mathrm{Gal}(\Q(\zeta_3)/\Q)$-invariant (its conjugate is $(\frac{2}{3})^6$), the hypergeometric motive $H((\frac{1}{3})^6, (1)^6; 1)$ has coefficients in $\Q(\sqrt{-3})$. Direct evaluation of $\cF_{\mathrm{con}}(1)$ matches the Beukers--Cohen--Mellit finite-field hypergeometric trace $H_p((\frac{1}{3})^6,(1)^6;1) \in \Z[\sqrt{-3}]$ identically to full precision: $\Tr(\cF_{\mathrm{con}}(1)) = 95 - 60\sqrt{-3} \pmod{7^{22}}$ and $-805 - 420\sqrt{-3} \pmod{13^{18}}$, with $\Tr(\cF_{\mathrm{con}}(1)^2) = 6296 - 20829\sqrt{-3} \pmod{7^{20}}$. Its $5$ eigenvalues decompose over $\Q(\sqrt{-3})$ as
 \[
@@ -412,6 +450,7 @@ Table~\ref{tab:verify} summarizes our exact symbolic and $p$-adic verification a
 \caption{Exact $p$-adic verification ledger for Theorems~\ref{thm:global-crystal}--\ref{thm:D3-conifold}.}
 \label{tab:verify}
 \footnotesize
+\renewcommand{\arraystretch}{1.22}
 \begin{tabular}{@{}llll@{}}
 \toprule
 \textbf{Theorem / Object} & \textbf{Primes \& Heights} & \textbf{Observed Valuation / Identity} & \textbf{Status} \\
