@@ -35,7 +35,7 @@
 \begin{document}
 
 \begin{abstract}
-We prove an exact multiplication law for the $p$-adic Frobenius matrices of maximal unipotent monodromy (MUM) Picard--Fuchs operators under Euler--Kummer (rank-$1$ hypergeometric) Hadamard convolution: if $\cM_2$ is \emph{any} overconvergent MUM $F$-isocrystal of arbitrary rank $d \ge 2$ and arbitrary singularity locus $\Sigma_2 \subset \GG_m$ with MUM Frobenius matrix $F_0^{(2)} = D_d\,\Phi_2(pN_d)$, and $L_{\alpha,c} = \theta - cz(\theta+\alpha)$ is a rank-$1$ Kummer operator with $p$-adic Beta series $\Phi_\alpha(x)$, then the Hadamard product $L_{\alpha,c} * L_2$ carries an overconvergent $p$-adic Frobenius structure whose MUM Frobenius matrix satisfies $F_0^{(L_{\alpha,c}*L_2)} \equiv D_{d'}\,\Phi_\alpha(pN_{d'})\,\Phi_2(pN_{d'}) \pmod{N_{d'}^{\min(d,d')}}$. By induction, every iterated hypergeometric Hadamard twist $L_{\mathrm{hyp}} * L_2$ adds $\log\Phi_{\mathrm{hyp}}$ to $\log\Phi_2$. The proof uses the strictly semistable nodal degeneration $\{t v = cz\} \to C_1 \cup_P C_2$, on which $\cM_2$ freezes at its MUM point $v = 0$ on $C_1$ so that only the rank-$1$ Kummer crystal varies on $\PP^1_t \setminus \{0,1,\infty\}$.
+We prove an exact multiplication law for the $p$-adic Frobenius matrices of maximal unipotent monodromy (MUM) Picard--Fuchs operators under Euler--Kummer (rank-$1$ hypergeometric) Hadamard convolution: if $\cM_2$ is \emph{any} overconvergent MUM $F$-isocrystal of arbitrary rank $d \ge 2$ and arbitrary singularity locus $\Sigma_2 \subset \GG_m$ with MUM Frobenius matrix $F_0^{(2)} = D_d\,\Phi_2(pN_d)$, and $L_{\alpha,c} = \theta - cz(\theta+\alpha)$ is a rank-$1$ Kummer operator with $p$-adic Beta series $\Phi_\alpha(x)$, then the Hadamard product $L_{\alpha,c} * L_2$ carries an overconvergent $p$-adic Frobenius structure whose MUM Frobenius matrix satisfies $F_0^{(L_{\alpha,c}*L_2)} \equiv D_{d'}\,\Phi_\alpha(pN_{d'})\,\Phi_2(pN_{d'}) \pmod{N_{d'}^{\min(d,d')}}$. By induction, every iterated hypergeometric Hadamard twist $L_{\mathrm{hyp}} * L_2$ adds $\log\Phi_{\mathrm{hyp}}$ to $\log\Phi_2$. The proof uses the strictly semistable nodal degeneration $\{s v = cz\} \to C_1 \cup_P C_2$ (with $t = s^{-1}$, $v = czt$), on which $\cM_2$ freezes at its MUM point $v = 0$ on $C_1$ so that only the rank-$1$ Kummer crystal varies on $\PP^1_t \setminus \{0,1,\infty\}$.
 
 Combining this theorem with the exact combinatorial factorization $a_n^{\mathrm{oct}(L+1)} = \binom{2n}{n}\,a_n^{\mathrm{ban}(L)}$, Beukers and Vlasenko's hyperoctahedral theorem (Adv.\ Math.\ 2025), and Morita's $p$-adic duplication formula, we unconditionally prove the Candelas--de la Ossa--van Straten $p$-adic zeta conjecture for the entire all-loop equal-mass banana Feynman integral tower ($L \ge 2$, including the Hulek--Verrill Calabi--Yau threefold \texttt{AESZ~34} at $L = 4$): for every $L \ge 2$ and every good prime $p > L + 1$ ($p \ge 5$),
 \[
@@ -112,7 +112,7 @@ u_n^{(L_1 * L_2)}(\varepsilon) \;=\; u_n^{(L_1)}(\varepsilon)\cdot u_n^{(L_2)}(\
 \end{lemma}
 
 \begin{proof}
-Write $R_i(n, S)\,u^{(i)} = 0$ ($i = 1, 2$) for the $P$-recursive shift equations~\eqref{eq:eps-rec} at $\varepsilon = 0$, where $(S f)(n) = f(n+1)$. The Hadamard product recurrence $R_{1*2}(n, S)$ is obtained by polynomial elimination of $S$ in the tensor product of the two recurrence modules over $\QQ(n)$. Substituting $n \mapsto n + \varepsilon$ (an algebra endomorphism $\QQ(n)[S] \to \QQ(n)[[\varepsilon]][S]$) shows that $v_n(\varepsilon) := u_n^{(L_1)}(\varepsilon) u_n^{(L_2)}(\varepsilon)$ satisfies $R_{1*2}(n + \varepsilon, S)\,v(\varepsilon) = 0$ for all $n \ge 1$, with $v_0(\varepsilon) = 1$. Since $L_{1*2}$ is MUM of order $d$, the leading coefficient of $u_n(\varepsilon)$ in $R_{1*2}(n + \varepsilon, S)$ is $(n + \varepsilon)^d \in \QQ[[\varepsilon]]^\times$ for all $n \ge 1$, so uniqueness in $\QQ[[\varepsilon]]$ gives $v_n(\varepsilon) = u_n^{(L_1 * L_2)}(\varepsilon)$.
+Write $R_i(n, S)\,u^{(i)} = 0$ ($i = 1, 2$) for the $P$-recursive shift equations~\eqref{eq:eps-rec} at $\varepsilon = 0$, where $(S f)(n) = f(n+1)$. The Hadamard product recurrence $R_{1*2}(n, S)$ is obtained by polynomial elimination of $S$ in the tensor product of the two recurrence modules over $\QQ(n)$. Substituting $n \mapsto n + \varepsilon$ (an algebra endomorphism $\QQ(n)[S] \to \QQ(n)[[\varepsilon]][S]$) shows that $v_n(\varepsilon) := u_n^{(L_1)}(\varepsilon) u_n^{(L_2)}(\varepsilon)$ satisfies $R_{1*2}(n + \varepsilon, S)\,v(\varepsilon) = 0$ for all $n \ge 1$, with $v_0(\varepsilon) = 1$. Since $L_{1*2}$ is MUM of order $d$ with $Q_0(\theta) = c_0 \theta^d$ ($c_0 \neq 0$), the leading coefficient of $u_n(\varepsilon)$ in $R_{1*2}(n + \varepsilon, S)$ is $c_0(n + \varepsilon)^d \in \QQ[[\varepsilon]]^\times$ for all $n \ge 1$ (no positive-integer indicial roots), so uniqueness in $\QQ[[\varepsilon]]$ gives $v_n(\varepsilon) = u_n^{(L_1 * L_2)}(\varepsilon)$.
 \end{proof}
 
 \subsection{Semistable nodal degeneration and proof of Theorem~\ref{thm:hadamard}}
@@ -128,30 +128,32 @@ Before giving the proof, we record the explicit $p$-adic Beta series of the bino
 \end{equation}
 
 \begin{proof}[Proof of Theorem~\ref{thm:hadamard}]
-Let $\mu \colon \GG_{m, u} \times \GG_{m, v} \to \GG_{m, z}$ be $\mu(u, v) = u v = z$. Under the change of coordinate $t = c u$ (so $v = c z / t$), the smooth fiber of $\mu$ over $z \neq 0$ with punctures removed is
+The Euler integral realization of $L_{\alpha,c} * L_2$ acts on the $\varepsilon$-deformed Frobenius solution of Lemma~\ref{lem:eps-mult} via
 \[
-X_z \;=\; \PP^1_t \setminus \bigl(\{0, 1, \infty\} \cup c z \cdot \Sigma_2^{-1}\bigr),
+y_L(z; \varepsilon)
+\;=\; \sum_{n=0}^{\infty} c^n \frac{(\alpha+\varepsilon)_n}{(1+\varepsilon)_n}\,u_n^{(2)}(\varepsilon)\,z^{n+\varepsilon}
+\;=\; \frac{1}{\mathrm{B}(\alpha+\varepsilon, 1-\alpha)} \int_0^1 t^{\alpha-1}(1-t)^{-\alpha}\,y_2(czt; \varepsilon)\,\frac{dt}{t},
 \]
-carrying the tensor-product overconvergent $F$-isocrystal $\cF_z := \cK_\alpha(t) \otimes \cM_2(c z / t)$, where $\cK_\alpha(t)$ is the rank-$1$ Kummer crystal of $(1 - t)^{-\alpha}$. By functoriality of rigid cohomology~\cite{Berthelot1997,Caro2006,Kedlaya2022}, the relative cohomology $R^1\mu_*(\cF_z)$ (and hence its irreducible MUM constituent $\cM = \cK_{\alpha,c} * \cM_2$) inherits an overconvergent $F$-isocrystal structure on $\GG_m \setminus (\{0\} \cup c^{-1}\Sigma_2)$.
-
-To compute the limiting MUM Frobenius matrix $F_0^{(L)}$ at $z = 0$, observe that as $z \to 0$ all singularities $c z \cdot \Sigma_2^{-1}$ of $\cM_2(c z / t)$ collide at $t = 0$, while the Kummer punctures $\{1, \infty\}$ remain fixed on $\PP^1_t$. Blowing up $(t = 0, z = 0)$ in $\PP^1_t \times \operatorname{Spec} \ZZ_p[[z]]$ yields a strictly semistable relative log-curve $\mathcal{X} \to \operatorname{Spec} \ZZ_p[[z]]$ whose central fiber over $z = 0$ is a nodal union of two smooth projective lines meeting transversely at a single ordinary double point $P$:
+where $\mathrm{B}(\alpha+\varepsilon, 1-\alpha) = \Gamma(\alpha+\varepsilon)\Gamma(1-\alpha)/\Gamma(1+\varepsilon)$ (with the factor $t^{+\varepsilon}$ from $(czt)^{+\varepsilon}$ matching the sign of $z^{+\varepsilon}$). Setting $s := t^{-1}$ (so $v := czt = cz/s$ and $s \cdot v = cz$), the smooth fiber over $z \neq 0$ with punctures removed is
 \[
-X_0 \;=\; C_1 \;\cup_P\; C_2, \qquad \text{local equation } t \cdot v \;=\; c z \text{ at } P.
+X_z \;=\; \PP^1_t \setminus \bigl(\{0, 1, \infty\} \cup (cz)^{-1}\cdot \Sigma_2\bigr),
+\]
+carrying the tensor-product overconvergent $F$-isocrystal $\cF_z := \cK_\alpha(t) \otimes \cM_2(czt)$, where $\cK_\alpha(t)$ is the rank-$1$ Kummer crystal associated to $t^{\alpha}(1-t)^{-\alpha}$ (monodromy exponent $\alpha$ at $t=0$ and $-\alpha$ at $t=1$). By functoriality of rigid cohomology~\cite{Berthelot1997,Caro2006,Kedlaya2022}, the relative cohomology $R^1\pi_*(\cF_z)$ (and hence its irreducible MUM constituent $\cM = \cK_{\alpha,c} * \cM_2$) inherits an overconvergent $F$-isocrystal structure on $\GG_m \setminus (\{0\} \cup c^{-1}\Sigma_2)$.
+
+As $z \to 0$, every nonzero singularity $(cz)^{-1}\cdot \Sigma_2$ of $\cM_2(czt)$ moves to $t = \infty$ ($s = 0$), while $\{0, 1\}$ remain fixed on $\PP^1_t$. Blowing up $(s = 0, z = 0)$ in $\PP^1_t \times \operatorname{Spec} \ZZ_p[[z]]$ produces a strictly semistable relative log-curve $\mathcal{X} \to \operatorname{Spec} \ZZ_p[[z]]$ whose central fiber over $z = 0$ is a nodal union of two smooth projective lines meeting transversely at a single ordinary double point $P$:
+\[
+X_0 \;=\; C_1 \;\cup_P\; C_2, \qquad \text{local equation } s \cdot v \;=\; c z \text{ at } P \quad (s = t^{-1}).
 \]
 Here:
 \begin{enumerate}
-\item[(i)] On $C_1 = \PP^1_t$ (where $v = 0$), the crystal $\cM_2$ is \emph{frozen} at its MUM point $v = 0$: it restricts to the constant rank-$d$ unipotent log-crystal $\cM_{2,0} = (\QQ_p^d, N_d, F_0^{(2)})$ with Frobenius $F_0^{(2)} = D_d\,\Phi_2(p N_d)$, while only the rank-$1$ Kummer crystal $\cK_\alpha(t)$ varies over $C_1 \setminus \{0, 1, \infty\}$.
-\item[(ii)] On $C_2 = \PP^1_v$ (where $t = 0$), $\cK_\alpha(t)$ is smooth and trivial at $t = 0$, while $\cM_2(v)$ varies over $C_2 \setminus (\{0\} \cup \Sigma_2)$.
+\item[(i)] On $C_1 = \PP^1_t$ (where $v = 0$), the crystal $\cM_2(v)$ is \emph{frozen} at its MUM point $v = 0$: it restricts to the constant rank-$d$ unipotent log-crystal $\cM_{2,0} = (\QQ_p^d, N_d, F_0^{(2)})$ with Frobenius $F_0^{(2)} = D_d\,\Phi_2(p N_d)$, while only the rank-$1$ Kummer crystal $\cK_\alpha(t)$ varies over $C_1 \setminus \{0, 1, \infty\}$.
+\item[(ii)] On $C_2 = \PP^1_v$ (where $s = 0$, i.e.~$t = \infty$), $\cK_\alpha$ is smooth away from $t = 0, 1, \infty$ with local exponent $0$ at $t = \infty$, while $\cM_2(v)$ varies over $C_2 \setminus (\{0\} \cup \Sigma_2)$.
 \end{enumerate}
-Crucially, because $\cM_{2,0}$ is constant on $C_1$ and $C_1 \setminus \{0,1,\infty\} = \PP^1 \setminus \{0,1,\infty\}$ has only three punctures, the log-crystalline cohomology of the rank-$1$ Kummer twist $H^1_{\mathrm{log}}(C_1, \cK_\alpha \otimes \cK_\varepsilon)$ is \emph{genuinely rank $1$} over $\QQ_p[[\varepsilon]]$---regardless of the rank $d$ or number of singularities $|\Sigma_2|$ of $\cM_2$---with exact Frobenius eigenvalue given by the Gross--Koblitz / Boyarsky $p$-adic Beta formula~\cite{Dwork1982,AH2025}:
+Because $\cM_{2,0}$ is constant on $C_1$ and $C_1 \setminus \{0,1,\infty\} = \PP^1 \setminus \{0,1,\infty\}$ has only three punctures, the log-crystalline cohomology $H^1_{\mathrm{log}}(C_1, \cK_\alpha \otimes \cK_\varepsilon)$ (where $\cK_\varepsilon = (\cO[[\varepsilon]], d + \varepsilon \frac{dt}{t})$ carries the positive sign $+\varepsilon$ matching $t^{\alpha+\varepsilon}$ in the Euler integral) is genuinely rank~$1$ over $\QQ_p[[\varepsilon]]$---independent of the rank $d$ and singularity count $|\Sigma_2|$ of $\cM_2$---with Frobenius eigenvalue given by the Gross--Koblitz / Boyarsky $p$-adic Beta formula~\cite{Dwork1982,AH2025}:
 \[
 \varphi_p \big|_{H^1_{\mathrm{log}}(C_1,\, \cK_\alpha \otimes \cK_\varepsilon)} \;=\; \Phi_\alpha(p\varepsilon)\,e^{c_1 p\varepsilon}.
 \]
-By the Hyodo--Kato / log-crystalline specialization theorem~\cite{Kato1989,Shiho2002} and the Mayer--Vietoris sequence of $X_0 = C_1 \cup_P C_2$ (as in~\cite[\S5]{AH2025}), the MUM monodromy-weight quotient of $H^1_{\mathrm{log}}(X_0, \cF_0)$ surjects Frobenius-equivariantly onto the rank-$d$ log-crystal
-\[
-H^1_{\mathrm{log}}\bigl(C_1,\, \cK_\alpha \otimes \cM_{2,0}\bigr),
-\]
-where the monodromy operator $N$ acts diagonally across the node $t \cdot v = c z$ via $\varepsilon = N_d$ and Frobenius acts as the product of the Beta eigenvalue $\Phi_\alpha(p N_d)\,e^{c_1 p N_d}$ and the frozen MUM Frobenius $F_0^{(2)} = D_d\,\Phi_2(p N_d)$. By Lemma~\ref{lem:eps-mult}, the canonical Frobenius basis $y_L(z; \varepsilon) \pmod{\varepsilon^d}$ matches the tensor product of the canonical normalized bases on $C_1$, so comparing the action of $F_0^{(L)}$ on the rank-$d$ quotient modulo $N_{d'}^d$ yields~\eqref{eq:additivity}.
+By the Hyodo--Kato / log-crystalline specialization theorem~\cite{Kato1989,Shiho2002} and the Mayer--Vietoris sequence of $X_0 = C_1 \cup_P C_2$ (as in~\cite[\S5]{AH2025}), the MUM monodromy-weight quotient of $H^1_{\mathrm{log}}(X_0, \cF_0)$ surjects Frobenius-equivariantly onto the rank-$d$ log-crystal $H^1_{\mathrm{log}}(C_1, \cK_\alpha \otimes \cM_{2,0})$, where the monodromy operator $N$ acts across the node via $\varepsilon = N_d$ and Frobenius acts as the commuting product $\Phi_\alpha(p N_d)\,e^{c_1 p N_d}\cdot D_d\,\Phi_2(p N_d)$. By Lemma~\ref{lem:eps-mult}, the canonical Frobenius basis $y_L(z; \varepsilon) \pmod{\varepsilon^d}$ matches the tensor product of the canonical normalized bases on $C_1$, so comparing $F_0^{(L)}$ modulo $N_{d'}^d$ yields~\eqref{eq:additivity}.
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:banana} (All-Loop Equal-Mass Bananas) and Corollary~\ref{cor:aesz}}
@@ -190,7 +192,7 @@ Applying Theorem~\ref{thm:hadamard} to $L_{\mathrm{oct}(L+1)} = L_{\mathrm{bin}}
 \;=\; \bigl(-\Gamma_p(1 + x)\,e^{\gamma_p x}\bigr)^2
 \;=\; \exp\!\left(-2\sum_{k=1}^{\infty} \frac{\zeta_p(2k+1)}{2k+1}\,x^{2k+1}\right).
 \]
-Truncating at $x = p N_L$ (where $N_L^L = 0$) yields~\eqref{eq:banana-F0}, and since $L_{\mathrm{ban}(L)}$ is self-adjoint, the linear gauge vanishes ($\alpha_1 = 0$).
+Truncating at $x = p N_L$ (where $N_L^L = 0$) yields~\eqref{eq:banana-F0}, and since $L_{\mathrm{ban}(L)}$ is self-adjoint, the linear gauge vanishes ($\alpha_1 = 0$); in particular, for $L = 2, 3$ there are no odd $k$ with $3 \le k \le L-1$, so $F_0^{\mathrm{ban}(L)} = D_L$. Note also that while Theorem~\ref{thm:banana} proves $p > L + 1$ unconditionally, Table~\ref{tab:verify} records that the formula holds at $p = 5$ for $L = 5$ as well.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:aesz}]
